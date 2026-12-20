@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import json,sys,base64,hashlib
 from pathlib import Path
 live='--live' in sys.argv
-url=next((x for x in sys.argv if x.startswith('https://')),'http://127.0.0.1:8937/')
+url=next((x for x in sys.argv if x.startswith(('https://','http://127.0.0.1:'))),'http://127.0.0.1:8937/')
 pages=json.loads(Path('server/gui-lab-live/pages.json').read_text('utf8'))
 by_id={k:p for p in pages for k in p['targets']}
 calls=[]
@@ -18,6 +18,8 @@ def mock(route):
  assert 1<=len(set(keys))==len(keys)<=5 and all(k in page['targets'] for k in keys)
  assert hashlib.sha256(base64.b64decode(d['webp'])).hexdigest()==page['digest']
  calls.append((d['model'],tuple(keys)))
+ if len(calls)==1 and '--failure' in sys.argv:
+  route.fulfill(json=dict(state='failed'));return
  route.fulfill(json={'state':'done','cached':False,'data':{'points':{k:[500,500] for k in reversed(keys)},'fractions':[],'ms':200,'at':'2026-12-20'}})
 with sync_playwright() as w:
  b=w.chromium.launch(channel='chrome')
@@ -51,8 +53,8 @@ with sync_playwright() as w:
   if not p.evaluate('!!lab27.job'):break
  print(p.evaluate('lab27.error'),errors)
  d=p.evaluate('lab27.history[0]')
- assert not errors and d and len(d['rows'])==n
- assert len({q['page'] for q in d['rows']})==5
+ assert not errors and d and len(d['rows'])==n-(len(calls[0][1]) if '--failure' in sys.argv else 0)
+ assert len({q['page'] for q in d['rows']})==(4 if '--failure' in sys.argv else 5)
  if not live:assert len(calls)==10 and len(set(keys for _,keys in calls))==5
  print('hits',[sum(row['hits'][i] for row in d['rows']) for i in range(len(d['models']))])
  if live:

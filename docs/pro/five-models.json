@@ -1,0 +1,1417 @@
+{
+  "title": "五模型选型 · 7 场景 · 16 题",
+  "rows": [
+    {
+      "id": "WC2-0153",
+      "page": "052f0582becd4be0e460462c77e8944a3e2c99596a71f6891fc49aad5d4d1940",
+      "scene": "日历操作",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "select BBQ lunch event",
+      "hits": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        681,
+        557,
+        1926,
+        894,
+        1981
+      ],
+      "pageMs": [
+        3406,
+        2785,
+        9632,
+        4471,
+        9906
+      ],
+      "tokens": [
+        744,
+        1183,
+        2241,
+        1403,
+        1452
+      ],
+      "evidence": {
+        "q": "select BBQ lunch event",
+        "size": [
+          1096,
+          837
+        ],
+        "box": [
+          222,
+          331,
+          236,
+          345
+        ],
+        "points": [
+          [
+            229,
+            340
+          ],
+          null,
+          [
+            230,
+            335
+          ],
+          [
+            225,
+            338
+          ],
+          [
+            188,
+            303
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WC3-0135",
+      "page": "052f0582becd4be0e460462c77e8944a3e2c99596a71f6891fc49aad5d4d1940",
+      "scene": "日历操作",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "Select event at Elderton Wines",
+      "hits": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        681,
+        557,
+        1926,
+        894,
+        1981
+      ],
+      "pageMs": [
+        3406,
+        2785,
+        9632,
+        4471,
+        9906
+      ],
+      "tokens": [
+        744,
+        1183,
+        2241,
+        1403,
+        1452
+      ],
+      "evidence": {
+        "q": "Select event at Elderton Wines",
+        "size": [
+          1096,
+          837
+        ],
+        "box": [
+          222,
+          361,
+          236,
+          375
+        ],
+        "points": [
+          [
+            229,
+            363
+          ],
+          null,
+          [
+            230,
+            365
+          ],
+          [
+            225,
+            367
+          ],
+          [
+            188,
+            332
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WC1-0453",
+      "page": "052f0582becd4be0e460462c77e8944a3e2c99596a71f6891fc49aad5d4d1940",
+      "scene": "日历操作",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "Select all events",
+      "hits": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        681,
+        557,
+        1926,
+        894,
+        1981
+      ],
+      "pageMs": [
+        3406,
+        2785,
+        9632,
+        4471,
+        9906
+      ],
+      "tokens": [
+        744,
+        1183,
+        2241,
+        1403,
+        1452
+      ],
+      "evidence": {
+        "q": "Select all events",
+        "size": [
+          1096,
+          837
+        ],
+        "box": [
+          217,
+          181,
+          241,
+          195
+        ],
+        "points": [
+          [
+            229,
+            190
+          ],
+          null,
+          [
+            230,
+            187
+          ],
+          [
+            225,
+            189
+          ],
+          [
+            188,
+            184
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WC0-0387",
+      "page": "052f0582becd4be0e460462c77e8944a3e2c99596a71f6891fc49aad5d4d1940",
+      "scene": "日历操作",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "Switch to tiles view",
+      "hits": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        681,
+        557,
+        1926,
+        894,
+        1981
+      ],
+      "pageMs": [
+        3406,
+        2785,
+        9632,
+        4471,
+        9906
+      ],
+      "tokens": [
+        744,
+        1183,
+        2241,
+        1403,
+        1452
+      ],
+      "evidence": {
+        "q": "Switch to tiles view",
+        "size": [
+          1096,
+          837
+        ],
+        "box": [
+          1001,
+          64,
+          1044,
+          94
+        ],
+        "points": [
+          [
+            1021,
+            77
+          ],
+          null,
+          [
+            1024,
+            78
+          ],
+          [
+            1022,
+            77
+          ],
+          [
+            1082,
+            64
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WC2-0431",
+      "page": "052f0582becd4be0e460462c77e8944a3e2c99596a71f6891fc49aad5d4d1940",
+      "scene": "日历操作",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "View calendar day by day",
+      "hits": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        681,
+        557,
+        1926,
+        894,
+        1981
+      ],
+      "pageMs": [
+        3406,
+        2785,
+        9632,
+        4471,
+        9906
+      ],
+      "tokens": [
+        744,
+        1183,
+        2241,
+        1403,
+        1452
+      ],
+      "evidence": {
+        "q": "View calendar day by day",
+        "size": [
+          1096,
+          837
+        ],
+        "box": [
+          742,
+          64,
+          780,
+          94
+        ],
+        "points": [
+          [
+            760,
+            77
+          ],
+          null,
+          [
+            761,
+            77
+          ],
+          [
+            763,
+            77
+          ],
+          [
+            889,
+            64
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WC0-0399",
+      "page": "e593e645a5ec471859f3c322309e61551086738fa2196a22af7a0a35682b338a",
+      "scene": "智能体浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "View the list of members",
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        933,
+        803,
+        1446,
+        1147,
+        1830
+      ],
+      "pageMs": [
+        3730,
+        3213,
+        5785,
+        4589,
+        7321
+      ],
+      "tokens": [
+        922,
+        1417,
+        2195,
+        1772,
+        1774
+      ],
+      "evidence": {
+        "q": "View the list of members",
+        "size": [
+          1096,
+          1096
+        ],
+        "box": [
+          49,
+          638,
+          145,
+          660
+        ],
+        "points": [
+          [
+            97,
+            648
+          ],
+          [
+            95,
+            651
+          ],
+          [
+            96,
+            648
+          ],
+          [
+            95,
+            649
+          ],
+          [
+            99,
+            680
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WC3-0057",
+      "page": "e593e645a5ec471859f3c322309e61551086738fa2196a22af7a0a35682b338a",
+      "scene": "智能体浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "Donate to arXiv",
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        933,
+        803,
+        1446,
+        1147,
+        1830
+      ],
+      "pageMs": [
+        3730,
+        3213,
+        5785,
+        4589,
+        7321
+      ],
+      "tokens": [
+        922,
+        1417,
+        2195,
+        1772,
+        1774
+      ],
+      "evidence": {
+        "q": "Donate to arXiv",
+        "size": [
+          1096,
+          1096
+        ],
+        "box": [
+          49,
+          711,
+          156,
+          733
+        ],
+        "points": [
+          [
+            103,
+            722
+          ],
+          [
+            99,
+            721
+          ],
+          [
+            103,
+            721
+          ],
+          [
+            100,
+            721
+          ],
+          [
+            99,
+            733
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WC2-0087",
+      "page": "e593e645a5ec471859f3c322309e61551086738fa2196a22af7a0a35682b338a",
+      "scene": "智能体浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "View information about Our Supporters",
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        933,
+        803,
+        1446,
+        1147,
+        1830
+      ],
+      "pageMs": [
+        3730,
+        3213,
+        5785,
+        4589,
+        7321
+      ],
+      "tokens": [
+        922,
+        1417,
+        2195,
+        1772,
+        1774
+      ],
+      "evidence": {
+        "q": "View information about Our Supporters",
+        "size": [
+          1096,
+          1096
+        ],
+        "box": [
+          49,
+          675,
+          158,
+          696
+        ],
+        "points": [
+          [
+            104,
+            686
+          ],
+          [
+            100,
+            686
+          ],
+          [
+            103,
+            685
+          ],
+          [
+            101,
+            686
+          ],
+          [
+            104,
+            749
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WC0-0320",
+      "page": "e593e645a5ec471859f3c322309e61551086738fa2196a22af7a0a35682b338a",
+      "scene": "智能体浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Navigate to the Institutional Membership Program page",
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        933,
+        803,
+        1446,
+        1147,
+        1830
+      ],
+      "pageMs": [
+        3730,
+        3213,
+        5785,
+        4589,
+        7321
+      ],
+      "tokens": [
+        922,
+        1417,
+        2195,
+        1772,
+        1774
+      ],
+      "evidence": {
+        "q": "Navigate to the Institutional Membership Program page",
+        "size": [
+          1096,
+          1096
+        ],
+        "box": [
+          49,
+          603,
+          285,
+          625
+        ],
+        "points": [
+          [
+            166,
+            615
+          ],
+          [
+            164,
+            617
+          ],
+          [
+            166,
+            614
+          ],
+          [
+            165,
+            614
+          ],
+          [
+            169,
+            672
+          ]
+        ]
+      }
+    },
+    {
+      "id": "W279",
+      "page": "0232d6e1e7a0c24c89c53a7388f205176ae0519b5e02dc5b9d2c9f8e4482c63b",
+      "scene": "在线工具",
+      "site": "ScreenSpot-v2",
+      "kind": "文字控件",
+      "area": "小目标",
+      "target": "open wikidata article upon earth item",
+      "hits": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        6378,
+        5375,
+        16066,
+        4529,
+        11823
+      ],
+      "pageMs": [
+        6378,
+        5375,
+        16066,
+        4529,
+        11823
+      ],
+      "tokens": [
+        1062,
+        2614,
+        4588,
+        4319,
+        4908
+      ],
+      "evidence": {
+        "q": "open wikidata article upon earth item",
+        "size": [
+          2560,
+          1440
+        ],
+        "box": [
+          1743,
+          887,
+          1901,
+          928
+        ],
+        "points": [
+          [
+            1807,
+            901
+          ],
+          [
+            1774,
+            902
+          ],
+          [
+            1779,
+            885
+          ],
+          [
+            1776,
+            639
+          ],
+          [
+            1989,
+            1222
+          ]
+        ]
+      }
+    },
+    {
+      "id": "W101",
+      "page": "2d78b6ab11dfd6e203d37d2b14b8f9c40545e1f560d9900d138a6617805841c4",
+      "scene": "电商购物",
+      "site": "ScreenSpot-v2",
+      "kind": "图标",
+      "area": "小目标",
+      "target": "delete carnation breakfast essentials nutritional drink in cart",
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        4651,
+        3967,
+        8604,
+        3959,
+        10243
+      ],
+      "pageMs": [
+        4651,
+        3967,
+        8604,
+        3959,
+        10243
+      ],
+      "tokens": [
+        1064,
+        2628,
+        3468,
+        4320,
+        4892
+      ],
+      "evidence": {
+        "q": "delete carnation breakfast essentials nutritional drink in cart",
+        "size": [
+          2560,
+          1440
+        ],
+        "box": [
+          2448,
+          700,
+          2523,
+          792
+        ],
+        "points": [
+          [
+            2480,
+            740
+          ],
+          [
+            2489,
+            747
+          ],
+          [
+            2516,
+            757
+          ],
+          [
+            2483,
+            744
+          ],
+          [
+            2406,
+            774
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WC3-0026",
+      "page": "34589720c5bce37e396a92914da758f3df868d43ec7a82a3cda5d3a50e926fee",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Start free trial for Premium",
+      "hits": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        1216,
+        1441,
+        1611,
+        1159,
+        3259
+      ],
+      "pageMs": [
+        3649,
+        4323,
+        4833,
+        3476,
+        9778
+      ],
+      "tokens": [
+        1025,
+        1670,
+        2460,
+        2069,
+        2214
+      ],
+      "evidence": {
+        "q": "Start free trial for Premium",
+        "size": [
+          1710,
+          854
+        ],
+        "box": [
+          1140,
+          557,
+          1299,
+          601
+        ],
+        "points": [
+          [
+            1215,
+            581
+          ],
+          [
+            1229,
+            582
+          ],
+          [
+            1220,
+            607
+          ],
+          [
+            1217,
+            579
+          ],
+          [
+            1198,
+            584
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WC0-0369",
+      "page": "34589720c5bce37e396a92914da758f3df868d43ec7a82a3cda5d3a50e926fee",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Sign up for free tier",
+      "hits": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        1216,
+        1441,
+        1611,
+        1159,
+        3259
+      ],
+      "pageMs": [
+        3649,
+        4323,
+        4833,
+        3476,
+        9778
+      ],
+      "tokens": [
+        1025,
+        1670,
+        2460,
+        2069,
+        2214
+      ],
+      "evidence": {
+        "q": "Sign up for free tier",
+        "size": [
+          1710,
+          854
+        ],
+        "box": [
+          428,
+          557,
+          555,
+          601
+        ],
+        "points": [
+          [
+            489,
+            581
+          ],
+          [
+            517,
+            582
+          ],
+          [
+            492,
+            607
+          ],
+          [
+            490,
+            579
+          ],
+          [
+            480,
+            584
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WC1-0340",
+      "page": "34589720c5bce37e396a92914da758f3df868d43ec7a82a3cda5d3a50e926fee",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Start free trial for standard tier",
+      "hits": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        1216,
+        1441,
+        1611,
+        1159,
+        3259
+      ],
+      "pageMs": [
+        3649,
+        4323,
+        4833,
+        3476,
+        9778
+      ],
+      "tokens": [
+        1025,
+        1670,
+        2460,
+        2069,
+        2214
+      ],
+      "evidence": {
+        "q": "Start free trial for standard tier",
+        "size": [
+          1710,
+          854
+        ],
+        "box": [
+          777,
+          557,
+          935,
+          601
+        ],
+        "points": [
+          [
+            851,
+            582
+          ],
+          [
+            861,
+            582
+          ],
+          [
+            855,
+            607
+          ],
+          [
+            853,
+            579
+          ],
+          [
+            851,
+            584
+          ]
+        ]
+      }
+    },
+    {
+      "id": "W054",
+      "page": "2b9c699052cfbd49f7d18e951d31b1c766e080bcb584283ac975bdb38e556f19",
+      "scene": "后台管理",
+      "site": "ScreenSpot-v2",
+      "kind": "文字控件",
+      "area": "普通目标",
+      "target": "check whether installed gitlab",
+      "hits": [
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        2942,
+        3474,
+        7158,
+        6182,
+        8153
+      ],
+      "pageMs": [
+        2942,
+        3474,
+        7158,
+        6182,
+        8153
+      ],
+      "tokens": [
+        1060,
+        2610,
+        3459,
+        4408,
+        4906
+      ],
+      "evidence": {
+        "q": "check whether installed gitlab",
+        "size": [
+          2560,
+          1440
+        ],
+        "box": [
+          1938,
+          805,
+          2270,
+          902
+        ],
+        "points": [
+          [
+            1871,
+            792
+          ],
+          [
+            2096,
+            853
+          ],
+          [
+            2094,
+            846
+          ],
+          [
+            2099,
+            911
+          ],
+          [
+            2170,
+            871
+          ]
+        ]
+      }
+    },
+    {
+      "id": "W196",
+      "page": "05a5197cf2401ad5af16e5d508bf63149b1e50142cca4b0f227e6d91b5b7aa69",
+      "scene": "社区论坛",
+      "site": "ScreenSpot-v2",
+      "kind": "文字控件",
+      "area": "普通目标",
+      "target": "create a new page",
+      "hits": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "times": [
+        3462,
+        3047,
+        5331,
+        3225,
+        8029
+      ],
+      "pageMs": [
+        3462,
+        3047,
+        5331,
+        3225,
+        8029
+      ],
+      "tokens": [
+        1059,
+        2608,
+        3504,
+        4315,
+        4886
+      ],
+      "evidence": {
+        "q": "create a new page",
+        "size": [
+          2560,
+          1440
+        ],
+        "box": [
+          96,
+          372,
+          393,
+          458
+        ],
+        "points": [
+          [
+            2012,
+            453
+          ],
+          [
+            2012,
+            455
+          ],
+          [
+            2009,
+            449
+          ],
+          [
+            253,
+            411
+          ],
+          [
+            614,
+            599
+          ]
+        ]
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash",
+      "rev": "deepseek-v4.1-flash-1017",
+      "date": "2026-12-20T15:09:36.315Z",
+      "cache": 2,
+      "regions": 0
+    },
+    {
+      "id": "qwen3.5-flash",
+      "name": "千问 3.5 Flash",
+      "rev": "qwen3.5-flash",
+      "date": "2026-12-20T15:09:41.607Z",
+      "cache": 2,
+      "regions": 0
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "rev": "minimax-m4",
+      "date": "2026-12-20T15:09:57.149Z",
+      "cache": 0,
+      "regions": 0
+    },
+    {
+      "id": "kimi-k2.5",
+      "name": "Kimi K2.5",
+      "rev": "kimi-k2.5",
+      "date": "2026-12-20T15:10:02.800Z",
+      "cache": 0,
+      "regions": 0
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM 5.3 Flash",
+      "rev": "glm-5.3-flash",
+      "date": "2026-12-20T15:10:14.020Z",
+      "cache": 0,
+      "regions": 0
+    }
+  ],
+  "task": "控件定位",
+  "type": "CloseAI · 同页多目标",
+  "pageSeed": 32,
+  "finger": "cloud-v3 · 32 · first complete per scene",
+  "subsetNote": "首轮 7 页，另测 3 页。共同集每场景取首张全员完成页，补入日历操作、电商购物。首轮失败保留在交付指标。",
+  "audit": {
+    "attempts": 50,
+    "cached": 8,
+    "originalPages": 7,
+    "supplement": [
+      "日历操作",
+      "电商购物",
+      "日历操作"
+    ],
+    "used": [
+      "日历操作",
+      "电商购物"
+    ],
+    "stats": [
+      {
+        "model": "DeepSeek V4.1 Flash",
+        "hits": 14,
+        "total": 16,
+        "macro": 71.43,
+        "perfect": 5,
+        "pages": 7,
+        "valid": 16,
+        "smallHits": 10,
+        "smallN": 10,
+        "p50ms": 3649,
+        "p90ms": 6378,
+        "tokens": 6936,
+        "tokensPerHit": 495.4,
+        "primaryDone": 7,
+        "primaryHits": 14,
+        "primaryN": 16,
+        "failed": []
+      },
+      {
+        "model": "千问 3.5 Flash",
+        "hits": 10,
+        "total": 16,
+        "macro": 71.43,
+        "perfect": 5,
+        "pages": 7,
+        "valid": 11,
+        "smallHits": 5,
+        "smallN": 10,
+        "p50ms": 3474,
+        "p90ms": 5375,
+        "tokens": 14730,
+        "tokensPerHit": 1473.0,
+        "primaryDone": 6,
+        "primaryHits": 12,
+        "primaryN": 16,
+        "failed": [
+          "电商购物 #1",
+          "日历操作 #2"
+        ]
+      },
+      {
+        "model": "MiniMax M4",
+        "hits": 11,
+        "total": 16,
+        "macro": 57.14,
+        "perfect": 4,
+        "pages": 7,
+        "valid": 16,
+        "smallHits": 9,
+        "smallN": 10,
+        "p50ms": 7158,
+        "p90ms": 16066,
+        "tokens": 21915,
+        "tokensPerHit": 1992.3,
+        "primaryDone": 6,
+        "primaryHits": 6,
+        "primaryN": 16,
+        "failed": [
+          "日历操作 #1"
+        ]
+      },
+      {
+        "model": "Kimi K2.5",
+        "hits": 14,
+        "total": 16,
+        "macro": 71.43,
+        "perfect": 5,
+        "pages": 7,
+        "valid": 16,
+        "smallHits": 9,
+        "smallN": 10,
+        "p50ms": 4471,
+        "p90ms": 6182,
+        "tokens": 22606,
+        "tokensPerHit": 1614.7,
+        "primaryDone": 7,
+        "primaryHits": 12,
+        "primaryN": 16,
+        "failed": []
+      },
+      {
+        "model": "GLM 5.3 Flash",
+        "hits": 4,
+        "total": 16,
+        "macro": 28.57,
+        "perfect": 2,
+        "pages": 7,
+        "valid": 16,
+        "smallHits": 0,
+        "smallN": 10,
+        "p50ms": 9778,
+        "p90ms": 11823,
+        "tokens": 25032,
+        "tokensPerHit": 6258.0,
+        "primaryDone": 7,
+        "primaryHits": 4,
+        "primaryN": 16,
+        "failed": []
+      }
+    ]
+  }
+}

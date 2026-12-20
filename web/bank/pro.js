@@ -299,7 +299,7 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
     const fmt=x=>round(x*100)+'%'
     return fmt(point)+'<br><small>'+fmt(Math.max(0,point-radius))+' – '+fmt(Math.min(1,point+radius))+'</small>'
    }
-   const byPage=sampled?panel('网页等权得分 · 95% 保守置信区间','抽样编号 '+E(String(d.pageSeed)),table(['场景','网页数',...m.map(key)],each([['综合',scenePages],...scenePages.map(part=>[part[0],[part]])],([name,parts])=>'<tr><td>'+E(name)+'</td><td>'+sum(parts.map(([,pages])=>pages.length))+'</td>'+each(m,i=>'<td>'+score20(parts,i)+'</td>')+'</tr>'))+'<small>先算每页命中率，再对网页和场景分别等权平均。区间按独立网页假设使用 Hoeffding 界，单项区间不代表模型差异显著。同站页面可能相关，结果仅供当前题库参考。下方图表按元素计分。</small>',12):''
+   const byPage=sampled&&!d.audit?panel('网页等权得分 · 95% 保守置信区间','抽样编号 '+E(String(d.pageSeed)),table(['场景','网页数',...m.map(key)],each([['综合',scenePages],...scenePages.map(part=>[part[0],[part]])],([name,parts])=>'<tr><td>'+E(name)+'</td><td>'+sum(parts.map(([,pages])=>pages.length))+'</td>'+each(m,i=>'<td>'+score20(parts,i)+'</td>')+'</tr>'))+'<small>先算每页命中率，再对网页和场景分别等权平均。区间按独立网页假设使用 Hoeffding 界，单项区间不代表模型差异显著。同站页面可能相关，结果仅供当前题库参考。下方图表按元素计分。</small>',12):''
    const header=()=>`<div class="eTitle"><b role="heading" aria-level="1">模型对比实验报告</b><small>${E(d.type)}　·　同题计分　 /　 ${n} 题</small>${host?'<button id="save6">下载交互报告 ↓</button>':'<button id="pdf9">打印 / PDF</button>'}</div>
     <div class="ePick">${sel('index','数据集 · 实验',sets.map((s,i)=>[i,s.title]),state.index)}${pick}<button id="reset9">重置</button></div>
 
@@ -394,8 +394,36 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
    const hero34=`<div class="hero34"><div><div class="tag34">同题对比　 /　${m.length} 个模型 · ${scenes.length} 个场景 · ${pages34.length} 张网页 · ${n} 个目标</div><h2>${title34}</h2>
    <p>${m.length>1?'最高与最低相差 '+edge34+' 个百分点。'+hitAll34+' 题全部命中，'+split34+' 题有分歧，'+missAll34+' 题全部未中。':stats[0]+' 题命中，'+(n-stats[0])+' 题未中。'}
    ${full34&&new Set(med34).size>1&&med34.filter(v=>v===med34[fastest34]).length===1?E(models[fastest34].name)+' 的每页耗时中位数最低，为 '+sec34(med34[fastest34])+'。':''}</p>
-   <div class="tag34">${pages34.length<10?'网页样本较少，结果仅供复核，不足以推断总体优劣。':'仅反映当前筛选样本，同页目标并非独立观测。'}</div></div>
+   <div class="tag34">${d.audit?E(d.subsetNote)+" ":""}${pages34.length<10?'网页样本较少，结果仅供复核，不足以推断总体优劣。':'仅反映当前筛选样本，同页目标并非独立观测。'}</div></div>
    <div class="rank34"><div class="tag34">${method34}得分</div>${each(m,i=>`<div><div class="line34"><b>${E(models[i].name)}</b><strong>${round(totals34[i]*100)}%</strong></div><div class="track34"><div style="width:${totals34[i]*100}%;background:${colors[i]}"></div></div></div>`)}</div></div>`
+   function selection35(){
+    if(!cloud34||!full34||!multi||state.id)return ''
+    const small=rows.filter(q=>q.area==='小目标')
+    const line=(i)=>{
+     const times=latency34[i],tokens=pages34.map(([,qs])=>qs[0].tokens?.[i])
+     const clean=pages34.filter(([,qs])=>count(qs,i)===qs.length).length
+     const valid=rows.filter(q=>!q.invalid[i]).length
+     const bar=v=>'<td style="background:linear-gradient(90deg,#d4e7ff '+v+'%,#f5f8fe '+v+'%)"><b>'+round(v)+'%</b></td>'
+     return '<tr><td>'+key(i)+'</td>'+bar(totals34[i]*100)+bar(stats[i]*100/n)+
+      each([valid+'/'+n,small.length?count(small,i)+'/'+small.length:'—',clean+'/'+times.length,sec34(med34[i]),sec34(times[Math.ceil(.9*times.length)-1]),stats[i]&&tokens.every(v=>v>0)?round(sum(tokens)/stats[i]):'—'],v=>'<td>'+v+'</td>')+'</tr>'
+    }
+    const score=panel('选型指标 · 共同样本','只统计当前筛选范围',table(['模型','等权分','命中率','有效点','小目标命中','全中页','P50','P90','Token / 命中'],each(m,line))+
+     '<small>先算每页命中比例，再对场景等权。有效点只代表坐标可用。全中页要求该页所选目标全部命中。P50 / P90 按原始整页请求统计，少于 10 页时 P90 就是最大值。Token 按整页去重，除以命中数，仅反映用量。</small>',12)
+    if(!d.audit||rows.length!==d.rows.length)return score
+    const a=d.audit
+    const original=panel('服务交付 · 首轮固定样本','失败保留在分母 · 与上表分开阅读',
+      table(['模型','首轮请求完成','首轮交付命中','首轮交付率','所有失败记录（含补测）'],each(m,i=>{
+       const s=a.stats[i]
+       return '<tr><td>'+key(i)+'</td><td>'+s.primaryDone+'/'+a.originalPages+'</td><td>'+s.primaryHits+'/'+s.primaryN+'</td><td>'+pct(s.primaryHits,s.primaryN)+'</td><td>'+E(s.failed.join('、')||'无')+'</td></tr>'
+      }))+'<small>'+E(d.subsetNote)+' 首轮交付率 = 首轮实际命中数 ÷ 原定目标数。请求失败代表没有交付，不归为点错。共 '+a.attempts+' 条模型网页记录，其中 '+a.cached+' 条来自已有记录（含失败）。</small>',12)
+    const matrix=panel('场景 × 模型','每格为命中数 / 标注数 · 颜色越深命中率越高',
+      table(['场景',...m.map(key)],each(scenes,([name,qs])=>'<tr><td>'+E(name)+'</td>'+each(m,i=>'<td style="background:rgba(37,99,235,'+(.03+.24*count(qs,i)/qs.length)+')"><b>'+count(qs,i)+' / '+qs.length+'</b></td>')+'</tr>')),12)
+    const candidates=m.filter(i=>a.stats[i].primaryDone===a.originalPages&&stats[i]/n>=.8&&med34[i]<=5000)
+    const shortlist=panel('选型演示 · 交互型助手','示例门槛，非行业标准',
+      '<div class="ePair">'+(candidates.length?each(candidates,key):'本轮无符合条件的模型')+'</div><p>先要求首轮请求全部完成，再要求共同样本命中率 ≥ 80%、单页 P50 ≤ 5 秒。通过者进入下一轮复验，不能据此直接上线。</p><small>仅限单步定位。每场景一页，补测存在选择偏差，不能从本次结果推断长期稳定性或任务成功率。</small>',12)
+    return score+shortlist+matrix+original
+   }
+
    function insights34(){
     const errors=panel('定位结果构成','按目标计数 · 含无效输出',each(m,i=>{
      const bad=rows.filter(q=>q.invalid[i]).length
@@ -438,6 +466,7 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
     <div class="ePair" style="margin:12px 0">${state.id?'<button id="back11">← 返回对比</button>':diff?'<button id="diff11">'+(diff.hits.some(Boolean)?'查看分歧题':'查看错例')+' →</button>':''}${state.page?'<button id="all34">全部网页</button>':''}<small>${E(d.task)}　·　${E(uniq(rows.map(q=>q.site).filter(Boolean)).slice(0,3).join(' / '))}　·　${sampled?'抽样编号 '+E(d.pageSeed):'当前实验'}</small></div>
     ${state.id?evidence(rows[0]):''}
     <div class="eGrid">
+     ${selection35()}
      ${multi&&!state.id?insights34():''}
      ${panel('场景命中率','同一组网页 · 按场景拆分',legend34+plot(scenes),m.length>1?8:12)}${overlap()}
      ${kindsUnknown()?'':panel('视觉元素识别','按标注类型',legend34+plot(kinds),areas[0][0]==='未标注'?12:6)}

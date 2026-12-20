@@ -6,17 +6,17 @@
 
 同一张网页、同一句指令，哪些模型能准确找到目标？如果页面上有三个同名按钮，它们能点对指定订单的那一个吗？工作台把这两个问题拆成公开网页定位和受控对象消歧实验，让用户从场景得分回到单题证据。
 
-## 读懂一次模型对比
+## 历史双模型示例
 
-[打开交互报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html) · 5 张 WebClick 人工浏览网页，22 个目标。千问和 DeepSeek 共同命中 18 题。点击 4 道分歧题，可以查看同一截图上的目标框和两款模型的落点。抽样编号 32，结果仅供样本复核。
+[打开历史交互报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/pair.html) · 5 张 WebClick 人工浏览网页，22 个目标。千问和 DeepSeek 共同命中 18 题。点击 4 道分歧题，可以查看同一截图上的目标框和两款模型的落点。抽样编号 32，结果仅供样本复核。
 
 ![同题对比摘要与逐题复核](../docs/pro/report34.png)
 
-网页等权得分先按页平均，再按场景平均。逐题命中率按目标统计。耗时和 Token 用量按网页去重。示例由已验证的[实测记录](../docs/pro/cloud-comparison.json)和公开截图构建，无需调用模型。构建后运行 python report_check.py 可断网验证内嵌证据、筛选和移动端宽度。
+网页等权得分先按页平均，再按场景平均。逐题命中率按目标统计。耗时和 Token 用量按网页去重。示例由已验证的[实测记录](../docs/pro/cloud-comparison.json)和公开截图构建，无需调用模型。新版五模型报告构建后运行 python report_check.py 可断网验证内嵌证据、筛选和移动端宽度。
 
 ## 在云端对比五个模型
 
-[进入工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=34) → 勾选 DeepSeek、千问、MiniMax、Kimi、GLM 中的一款或多款 → 选择场景 → 开始云端评测 → 在报告中复核落点、下载结果。建议先选人工浏览和快速模式，查看多目标落点。
+[进入工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=35) → 勾选 DeepSeek、千问、MiniMax、Kimi、GLM 中的一款或多款 → 选择场景 → 开始云端评测 → 在报告中复核落点、下载结果。建议先选人工浏览和快速模式，查看多目标落点。
 
 ![云端模型选择](../docs/pro/cloud31.png)
 
@@ -30,7 +30,7 @@
 
 ## 浏览器本地推理
 
-[打开在线工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=34) → 切换到 **浏览器本地推理** → 勾选 **Florence-2 Base FT** 与 **Florence-2 Base** → 选择一个场景 → 样本量选 **试用 · 每场景 1 张** → **开始浏览器实测**。完成后点逐题命中图，查看公开答案框和模型落点。下载报告可以离线查看指标。刷新会清除本次测试记录。
+[打开在线工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=35) → 切换到 **浏览器本地推理** → 勾选 **Florence-2 Base FT** 与 **Florence-2 Base** → 选择一个场景 → 样本量选 **试用 · 每场景 1 张** → **开始浏览器实测**。完成后点逐题命中图，查看公开答案框和模型落点。下载报告可以离线查看指标。刷新会清除本次测试记录。
 
 ![浏览器视觉模型选择](../docs/pro/vision30.png)
 
@@ -61,7 +61,7 @@
 
 | 版本 | 建议操作 | 数据范围 |
 | --- | --- | --- |
-| [GitHub Pages](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=34) | 选择云端模型与场景，或在浏览器运行视觉模型和 OCR，查看错例，导出报告 | 公开标注截图现场识别、归档实测 |
+| [GitHub Pages](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=35) | 选择云端模型与场景，或在浏览器运行视觉模型和 OCR，查看错例，导出报告 | 公开标注截图现场识别、归档实测 |
 | [离线体验](../public/index.html) | 下载仓库后双击 `public/index.html` | 只读归档与交互报告，无需网络和密钥 |
 | 本地工作台 | 运行 `start.cmd`，恢复截图与推理环境，选择场景并提交任务 | 支持实际推理、队列、失败复核、同题比较与本机报告 |
 

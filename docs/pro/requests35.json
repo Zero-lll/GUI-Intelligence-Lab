@@ -1,0 +1,1572 @@
+{
+  "models": [
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash"
+    },
+    {
+      "id": "qwen3.5-flash",
+      "name": "千问 3.5 Flash"
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4"
+    },
+    {
+      "id": "kimi-k2.5",
+      "name": "Kimi K2.5"
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM 5.3 Flash"
+    }
+  ],
+  "seed": 32,
+  "pages": [
+    {
+      "scene": "日历操作",
+      "source": "WebClick",
+      "kind": "未标注类型",
+      "sha": "ba214723e48eb7987dd79b7d6ece390acb9b329828adc956df328d39d030f4f6",
+      "w": 1096,
+      "h": 867,
+      "targets": [
+        {
+          "id": "WC1-0192",
+          "question": "Go to the two previous months",
+          "box": [
+            144,
+            322,
+            188,
+            366
+          ],
+          "fine": false
+        },
+        {
+          "id": "WC1-0157",
+          "question": "Click on April 9th to select the starting date",
+          "box": [
+            320,
+            443,
+            358,
+            481
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC1-0225",
+          "question": "Select the 12th on the right calendar sheet.",
+          "box": [
+            579,
+            493,
+            629,
+            531
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC0-0101",
+          "question": "Select 12.4 as starting date.",
+          "box": [
+            481,
+            452,
+            497,
+            473
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC0-0494",
+          "question": "The trip starts at 21.4",
+          "box": [
+            231,
+            552,
+            247,
+            573
+          ],
+          "fine": true
+        }
+      ],
+      "ordinal": 1,
+      "results": [
+        {
+          "state": "done",
+          "cached": true,
+          "data": {
+            "points": {
+              "WC0-0101": [
+                447,
+                536
+              ],
+              "WC0-0494": [
+                219,
+                641
+              ],
+              "WC1-0157": [
+                308,
+                536
+              ],
+              "WC1-0192": [
+                150,
+                395
+              ],
+              "WC1-0225": [
+                549,
+                592
+              ]
+            },
+            "ms": 4474,
+            "tokens": 790,
+            "at": "2026-12-20T13:45:03.357Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": true,
+          "data": {
+            "points": {
+              "WC0-0101": [
+                173,
+                608
+              ],
+              "WC0-0494": [
+                214,
+                659
+              ],
+              "WC1-0157": [
+                304,
+                542
+              ],
+              "WC1-0192": [
+                154,
+                400
+              ],
+              "WC1-0225": [
+                596,
+                611
+              ]
+            },
+            "ms": 6161,
+            "tokens": 1228,
+            "at": "2026-12-20T13:45:10.729Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "failed",
+          "cached": false,
+          "data": null
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0101": [
+                307,
+                533
+              ],
+              "WC0-0494": [
+                214,
+                672
+              ],
+              "WC1-0157": [
+                307,
+                533
+              ],
+              "WC1-0192": [
+                149,
+                397
+              ],
+              "WC1-0225": [
+                550,
+                590
+              ]
+            },
+            "ms": 4035,
+            "tokens": 1454,
+            "at": "2026-12-20T15:08:23.804Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0101": [
+                236,
+                461
+              ],
+              "WC0-0494": [
+                271,
+                562
+              ],
+              "WC1-0157": [
+                342,
+                461
+              ],
+              "WC1-0192": [
+                165,
+                344
+              ],
+              "WC1-0225": [
+                603,
+                511
+              ]
+            },
+            "ms": 7877,
+            "tokens": 1511,
+            "at": "2026-12-20T15:08:32.976Z",
+            "boxes": [],
+            "fractions": []
+          }
+        }
+      ]
+    },
+    {
+      "scene": "智能体浏览",
+      "source": "WebClick",
+      "kind": "未标注类型",
+      "sha": "e593e645a5ec471859f3c322309e61551086738fa2196a22af7a0a35682b338a",
+      "w": 1096,
+      "h": 1096,
+      "targets": [
+        {
+          "id": "WC0-0399",
+          "question": "View the list of members",
+          "box": [
+            49,
+            638,
+            145,
+            660
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC3-0057",
+          "question": "Donate to arXiv",
+          "box": [
+            49,
+            711,
+            156,
+            733
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC2-0087",
+          "question": "View information about Our Supporters",
+          "box": [
+            49,
+            675,
+            158,
+            696
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC0-0320",
+          "question": "Navigate to the Institutional Membership Program page",
+          "box": [
+            49,
+            603,
+            285,
+            625
+          ],
+          "fine": false
+        }
+      ],
+      "ordinal": 1,
+      "results": [
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0320": [
+                152,
+                562
+              ],
+              "WC0-0399": [
+                89,
+                592
+              ],
+              "WC2-0087": [
+                95,
+                626
+              ],
+              "WC3-0057": [
+                94,
+                659
+              ]
+            },
+            "ms": 3730,
+            "tokens": 922,
+            "at": "2026-12-20T15:05:42.643Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0320": [
+                150,
+                563
+              ],
+              "WC0-0399": [
+                87,
+                594
+              ],
+              "WC2-0087": [
+                92,
+                626
+              ],
+              "WC3-0057": [
+                91,
+                658
+              ]
+            },
+            "ms": 3213,
+            "tokens": 1417,
+            "at": "2026-12-20T15:05:46.007Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0320": [
+                152,
+                561
+              ],
+              "WC0-0399": [
+                88,
+                592
+              ],
+              "WC2-0087": [
+                94,
+                625
+              ],
+              "WC3-0057": [
+                94,
+                658
+              ]
+            },
+            "ms": 5785,
+            "tokens": 2195,
+            "at": "2026-12-20T15:05:52.072Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0320": [
+                151,
+                561
+              ],
+              "WC0-0399": [
+                87,
+                593
+              ],
+              "WC2-0087": [
+                93,
+                626
+              ],
+              "WC3-0057": [
+                92,
+                658
+              ]
+            },
+            "ms": 4589,
+            "tokens": 1772,
+            "at": "2026-12-20T15:05:57.674Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0320": [
+                155,
+                614
+              ],
+              "WC0-0399": [
+                91,
+                621
+              ],
+              "WC2-0087": [
+                95,
+                684
+              ],
+              "WC3-0057": [
+                91,
+                669
+              ]
+            },
+            "ms": 7321,
+            "tokens": 1774,
+            "at": "2026-12-20T15:06:05.136Z",
+            "boxes": [],
+            "fractions": []
+          }
+        }
+      ]
+    },
+    {
+      "scene": "在线工具",
+      "source": "ScreenSpot-v2",
+      "kind": "text",
+      "sha": "0232d6e1e7a0c24c89c53a7388f205176ae0519b5e02dc5b9d2c9f8e4482c63b",
+      "w": 2560,
+      "h": 1440,
+      "targets": [
+        {
+          "id": "W279",
+          "question": "open wikidata article upon earth item",
+          "box": [
+            1743,
+            887,
+            1901,
+            928
+          ],
+          "fine": true
+        }
+      ],
+      "ordinal": 1,
+      "results": [
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W279": [
+                706,
+                626
+              ]
+            },
+            "ms": 6378,
+            "tokens": 1062,
+            "at": "2026-12-20T15:06:11.809Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W279": [
+                693,
+                627
+              ]
+            },
+            "ms": 5375,
+            "tokens": 2614,
+            "at": "2026-12-20T15:06:17.540Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W279": [
+                695,
+                615
+              ]
+            },
+            "ms": 16066,
+            "tokens": 4588,
+            "at": "2026-12-20T15:06:33.893Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W279": [
+                694,
+                444
+              ]
+            },
+            "ms": 4529,
+            "tokens": 4319,
+            "at": "2026-12-20T15:06:38.909Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W279": [
+                777,
+                849
+              ]
+            },
+            "ms": 11823,
+            "tokens": 4908,
+            "at": "2026-12-20T15:06:51.024Z",
+            "boxes": [],
+            "fractions": []
+          }
+        }
+      ]
+    },
+    {
+      "scene": "电商购物",
+      "source": "ScreenSpot-v2",
+      "kind": "text",
+      "sha": "ba1aa435c2361387ed4729ef00177fbca3c5cd4ec0e5c0892d4a4b58e9715b69",
+      "w": 1920,
+      "h": 1080,
+      "targets": [
+        {
+          "id": "W381",
+          "question": "add wikipedia to wishlist",
+          "box": [
+            627,
+            644,
+            769,
+            684
+          ],
+          "fine": false
+        }
+      ],
+      "ordinal": 1,
+      "results": [
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W381": [
+                367,
+                609
+              ]
+            },
+            "ms": 3940,
+            "tokens": 1060,
+            "at": "2026-12-20T15:06:55.247Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "failed",
+          "cached": false,
+          "data": null
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W381": [
+                363,
+                612
+              ]
+            },
+            "ms": 8822,
+            "tokens": 3230,
+            "at": "2026-12-20T15:08:43.510Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W381": [
+                362,
+                608
+              ]
+            },
+            "ms": 3407,
+            "tokens": 2794,
+            "at": "2026-12-20T15:08:48.182Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W381": [
+                399,
+                658
+              ]
+            },
+            "ms": 9279,
+            "tokens": 2794,
+            "at": "2026-12-20T15:08:58.621Z",
+            "boxes": [],
+            "fractions": []
+          }
+        }
+      ]
+    },
+    {
+      "scene": "人工浏览",
+      "source": "WebClick",
+      "kind": "未标注类型",
+      "sha": "34589720c5bce37e396a92914da758f3df868d43ec7a82a3cda5d3a50e926fee",
+      "w": 1710,
+      "h": 854,
+      "targets": [
+        {
+          "id": "WC3-0026",
+          "question": "Start free trial for Premium",
+          "box": [
+            1140,
+            557,
+            1299,
+            601
+          ],
+          "fine": false
+        },
+        {
+          "id": "WC0-0369",
+          "question": "Sign up for free tier",
+          "box": [
+            428,
+            557,
+            555,
+            601
+          ],
+          "fine": false
+        },
+        {
+          "id": "WC1-0340",
+          "question": "Start free trial for standard tier",
+          "box": [
+            777,
+            557,
+            935,
+            601
+          ],
+          "fine": false
+        }
+      ],
+      "ordinal": 1,
+      "results": [
+        {
+          "state": "done",
+          "cached": true,
+          "data": {
+            "points": {
+              "WC0-0369": [
+                286,
+                681
+              ],
+              "WC1-0340": [
+                498,
+                682
+              ],
+              "WC3-0026": [
+                711,
+                681
+              ]
+            },
+            "ms": 3649,
+            "tokens": 1025,
+            "at": "2026-12-20T13:43:38.985Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": true,
+          "data": {
+            "points": {
+              "WC0-0369": [
+                302.5,
+                682.5
+              ],
+              "WC1-0340": [
+                504,
+                682.5
+              ],
+              "WC3-0026": [
+                719,
+                682.5
+              ]
+            },
+            "ms": 4323,
+            "tokens": 1670,
+            "at": "2026-12-20T13:42:46.396Z",
+            "boxes": [
+              "WC0-0369",
+              "WC1-0340",
+              "WC3-0026"
+            ],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0369": [
+                288,
+                711
+              ],
+              "WC1-0340": [
+                500,
+                711
+              ],
+              "WC3-0026": [
+                714,
+                711
+              ]
+            },
+            "ms": 4833,
+            "tokens": 2460,
+            "at": "2026-12-20T15:07:04.713Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0369": [
+                287,
+                678
+              ],
+              "WC1-0340": [
+                499,
+                678
+              ],
+              "WC3-0026": [
+                712,
+                678
+              ]
+            },
+            "ms": 3476,
+            "tokens": 2069,
+            "at": "2026-12-20T15:07:08.348Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0369": [
+                281,
+                685
+              ],
+              "WC1-0340": [
+                498,
+                685
+              ],
+              "WC3-0026": [
+                701,
+                685
+              ]
+            },
+            "ms": 9778,
+            "tokens": 2214,
+            "at": "2026-12-20T15:07:18.241Z",
+            "boxes": [],
+            "fractions": []
+          }
+        }
+      ]
+    },
+    {
+      "scene": "后台管理",
+      "source": "ScreenSpot-v2",
+      "kind": "text",
+      "sha": "2b9c699052cfbd49f7d18e951d31b1c766e080bcb584283ac975bdb38e556f19",
+      "w": 2560,
+      "h": 1440,
+      "targets": [
+        {
+          "id": "W054",
+          "question": "check whether installed gitlab",
+          "box": [
+            1938,
+            805,
+            2270,
+            902
+          ],
+          "fine": false
+        }
+      ],
+      "ordinal": 1,
+      "results": [
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W054": [
+                731,
+                550
+              ]
+            },
+            "ms": 2942,
+            "tokens": 1060,
+            "at": "2026-12-20T15:07:21.500Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W054": [
+                819,
+                593
+              ]
+            },
+            "ms": 3474,
+            "tokens": 2610,
+            "at": "2026-12-20T15:07:25.115Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W054": [
+                818,
+                588
+              ]
+            },
+            "ms": 7158,
+            "tokens": 3459,
+            "at": "2026-12-20T15:07:32.548Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W054": [
+                820,
+                633
+              ]
+            },
+            "ms": 6182,
+            "tokens": 4408,
+            "at": "2026-12-20T15:07:38.981Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W054": [
+                848,
+                605
+              ]
+            },
+            "ms": 8153,
+            "tokens": 4906,
+            "at": "2026-12-20T15:07:47.357Z",
+            "boxes": [],
+            "fractions": []
+          }
+        }
+      ]
+    },
+    {
+      "scene": "社区论坛",
+      "source": "ScreenSpot-v2",
+      "kind": "text",
+      "sha": "05a5197cf2401ad5af16e5d508bf63149b1e50142cca4b0f227e6d91b5b7aa69",
+      "w": 2560,
+      "h": 1440,
+      "targets": [
+        {
+          "id": "W196",
+          "question": "create a new page",
+          "box": [
+            96,
+            372,
+            393,
+            458
+          ],
+          "fine": false
+        }
+      ],
+      "ordinal": 1,
+      "results": [
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W196": [
+                786,
+                315
+              ]
+            },
+            "ms": 3462,
+            "tokens": 1059,
+            "at": "2026-12-20T15:07:51.011Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W196": [
+                786,
+                316
+              ]
+            },
+            "ms": 3047,
+            "tokens": 2608,
+            "at": "2026-12-20T15:07:54.188Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W196": [
+                785,
+                312
+              ]
+            },
+            "ms": 5331,
+            "tokens": 3504,
+            "at": "2026-12-20T15:07:59.689Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W196": [
+                99,
+                286
+              ]
+            },
+            "ms": 3225,
+            "tokens": 4315,
+            "at": "2026-12-20T15:08:03.119Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W196": [
+                240,
+                416
+              ]
+            },
+            "ms": 8029,
+            "tokens": 4886,
+            "at": "2026-12-20T15:08:11.316Z",
+            "boxes": [],
+            "fractions": []
+          }
+        }
+      ]
+    },
+    {
+      "scene": "日历操作",
+      "source": "WebClick",
+      "kind": "未标注类型",
+      "sha": "475efd07bf6566a85e6a95fa94f40f5ea6c47d86c36a1d61691c117b6e20bf13",
+      "w": 1710,
+      "h": 852,
+      "targets": [
+        {
+          "id": "WC2-0454",
+          "question": "Click on next month icon",
+          "box": [
+            1278,
+            287,
+            1297,
+            306
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC2-0287",
+          "question": "Click on 18th of April",
+          "box": [
+            878,
+            452,
+            918,
+            496
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC3-0094",
+          "question": "Click on 1st of may 2025",
+          "box": [
+            1135,
+            356,
+            1175,
+            400
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC2-0438",
+          "question": "Click on 19th of April",
+          "box": [
+            918,
+            452,
+            958,
+            496
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC1-0326",
+          "question": "Click on exact dates",
+          "box": [
+            730,
+            626,
+            806,
+            645
+          ],
+          "fine": true
+        }
+      ],
+      "ordinal": 2,
+      "results": [
+        {
+          "state": "done",
+          "cached": true,
+          "data": {
+            "points": {
+              "WC1-0326": [
+                448,
+                753
+              ],
+              "WC2-0287": [
+                524,
+                559
+              ],
+              "WC2-0438": [
+                551,
+                560
+              ],
+              "WC2-0454": [
+                754,
+                358
+              ],
+              "WC3-0094": [
+                678,
+                434
+              ]
+            },
+            "ms": 3761,
+            "tokens": 1076,
+            "at": "2026-12-20T13:45:14.757Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "failed",
+          "cached": true,
+          "data": null
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC1-0326": [
+                449,
+                746
+              ],
+              "WC2-0287": [
+                524,
+                558
+              ],
+              "WC2-0438": [
+                548,
+                558
+              ],
+              "WC2-0454": [
+                736,
+                348
+              ],
+              "WC3-0094": [
+                675,
+                446
+              ]
+            },
+            "ms": 10923,
+            "tokens": 2813,
+            "at": "2026-12-20T15:09:13.243Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC1-0326": [
+                447,
+                745
+              ],
+              "WC2-0287": [
+                524,
+                556
+              ],
+              "WC2-0438": [
+                546,
+                556
+              ],
+              "WC2-0454": [
+                751,
+                345
+              ],
+              "WC3-0094": [
+                673,
+                443
+              ]
+            },
+            "ms": 4596,
+            "tokens": 2124,
+            "at": "2026-12-20T15:09:19.095Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC1-0326": [
+                445,
+                744
+              ],
+              "WC2-0287": [
+                523,
+                555
+              ],
+              "WC2-0438": [
+                547,
+                555
+              ],
+              "WC2-0454": [
+                751,
+                348
+              ],
+              "WC3-0094": [
+                673,
+                443
+              ]
+            },
+            "ms": 9839,
+            "tokens": 2260,
+            "at": "2026-12-20T15:09:30.194Z",
+            "boxes": [],
+            "fractions": []
+          }
+        }
+      ]
+    },
+    {
+      "scene": "电商购物",
+      "source": "ScreenSpot-v2",
+      "kind": "icon",
+      "sha": "2d78b6ab11dfd6e203d37d2b14b8f9c40545e1f560d9900d138a6617805841c4",
+      "w": 2560,
+      "h": 1440,
+      "targets": [
+        {
+          "id": "W101",
+          "question": "delete carnation breakfast essentials nutritional drink in cart",
+          "box": [
+            2448,
+            700,
+            2523,
+            792
+          ],
+          "fine": true
+        }
+      ],
+      "ordinal": 2,
+      "results": [
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W101": [
+                969,
+                514
+              ]
+            },
+            "ms": 4651,
+            "tokens": 1064,
+            "at": "2026-12-20T15:09:36.315Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W101": [
+                972.5,
+                519
+              ]
+            },
+            "ms": 3967,
+            "tokens": 2628,
+            "at": "2026-12-20T15:09:41.607Z",
+            "boxes": [
+              "W101"
+            ],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W101": [
+                983,
+                526
+              ]
+            },
+            "ms": 8604,
+            "tokens": 3468,
+            "at": "2026-12-20T15:09:51.553Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W101": [
+                970,
+                517
+              ]
+            },
+            "ms": 3959,
+            "tokens": 4320,
+            "at": "2026-12-20T15:09:56.823Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "W101": [
+                940,
+                538
+              ]
+            },
+            "ms": 10243,
+            "tokens": 4892,
+            "at": "2026-12-20T15:10:08.315Z",
+            "boxes": [],
+            "fractions": []
+          }
+        }
+      ]
+    },
+    {
+      "scene": "日历操作",
+      "source": "WebClick",
+      "kind": "未标注类型",
+      "sha": "052f0582becd4be0e460462c77e8944a3e2c99596a71f6891fc49aad5d4d1940",
+      "w": 1096,
+      "h": 837,
+      "targets": [
+        {
+          "id": "WC2-0153",
+          "question": "select BBQ lunch event",
+          "box": [
+            222,
+            331,
+            236,
+            345
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC3-0135",
+          "question": "Select event at Elderton Wines",
+          "box": [
+            222,
+            361,
+            236,
+            375
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC1-0453",
+          "question": "Select all events",
+          "box": [
+            217,
+            181,
+            241,
+            195
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC0-0387",
+          "question": "Switch to tiles view",
+          "box": [
+            1001,
+            64,
+            1044,
+            94
+          ],
+          "fine": true
+        },
+        {
+          "id": "WC2-0431",
+          "question": "View calendar day by day",
+          "box": [
+            742,
+            64,
+            780,
+            94
+          ],
+          "fine": true
+        }
+      ],
+      "ordinal": 3,
+      "results": [
+        {
+          "state": "done",
+          "cached": true,
+          "data": {
+            "points": {
+              "WC0-0387": [
+                932,
+                92
+              ],
+              "WC1-0453": [
+                209,
+                228
+              ],
+              "WC2-0153": [
+                209,
+                407
+              ],
+              "WC2-0431": [
+                694,
+                92
+              ],
+              "WC3-0135": [
+                209,
+                434
+              ]
+            },
+            "ms": 3406,
+            "tokens": 744,
+            "at": "2026-12-20T13:45:21.680Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": true,
+          "data": {
+            "points": {
+              "WC0-0387": null,
+              "WC1-0453": null,
+              "WC2-0153": null,
+              "WC2-0431": null,
+              "WC3-0135": null
+            },
+            "ms": 2785,
+            "tokens": 1183,
+            "at": "2026-12-20T13:45:24.615Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0387": [
+                935,
+                94
+              ],
+              "WC1-0453": [
+                210,
+                224
+              ],
+              "WC2-0153": [
+                210,
+                401
+              ],
+              "WC2-0431": [
+                695,
+                93
+              ],
+              "WC3-0135": [
+                210,
+                437
+              ]
+            },
+            "ms": 9632,
+            "tokens": 2241,
+            "at": "2026-12-20T15:09:57.149Z",
+            "boxes": [],
+            "fractions": []
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0387": [
+                933,
+                93
+              ],
+              "WC1-0453": [
+                206,
+                226
+              ],
+              "WC2-0153": [
+                206,
+                404
+              ],
+              "WC2-0431": [
+                697,
+                93
+              ],
+              "WC3-0135": [
+                206,
+                439
+              ]
+            },
+            "ms": 4471,
+            "tokens": 1403,
+            "at": "2026-12-20T15:10:02.800Z",
+            "boxes": [],
+            "fractions": [
+              "WC1-0453",
+              "WC2-0153",
+              "WC2-0431",
+              "WC3-0135"
+            ]
+          }
+        },
+        {
+          "state": "done",
+          "cached": false,
+          "data": {
+            "points": {
+              "WC0-0387": [
+                988,
+                77
+              ],
+              "WC1-0453": [
+                172,
+                220
+              ],
+              "WC2-0153": [
+                172,
+                363
+              ],
+              "WC2-0431": [
+                812,
+                77
+              ],
+              "WC3-0135": [
+                172,
+                397
+              ]
+            },
+            "ms": 9906,
+            "tokens": 1452,
+            "at": "2026-12-20T15:10:14.020Z",
+            "boxes": [],
+            "fractions": []
+          }
+        }
+      ]
+    }
+  ]
+}

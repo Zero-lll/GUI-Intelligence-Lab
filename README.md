@@ -1,8 +1,8 @@
-[![GUI Intelligence Lab · 5 款云端模型 · 7 个场景 · 585 张真实网页 · 1,763 个标注目标](docs/pro/overview.svg)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=34)
+[![GUI Intelligence Lab · 5 款云端模型 · 7 个场景 · 585 张真实网页 · 1,763 个标注目标](docs/pro/overview.svg)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=35)
 
 <div align="center">
 
-### [进入在线工作台 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=34)　｜　[打开真实实验报告 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html)　｜　[浏览公开题库 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/datasets)
+### [进入在线工作台 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=35)　｜　[打开真实实验报告 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=35)　｜　[浏览公开题库 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/datasets)
 
 </div>
 
@@ -10,7 +10,7 @@
 
 **给五款视觉模型看同一批网页，谁点得准，谁响应快，谁更容易点错？** 在浏览器中选择模型和场景，工作台会自动匹配公开标注、运行同题评测、生成可下载的对比报告。每一道错题都能回到原网页截图，查看模型实际点在了哪里。
 
-> **30 秒看成果**　[打开双模型实测报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html)，点击「优先复核」里的 **contact sales**。两款模型在同一张网页上只差几十像素，结果却是一命中、一落空。直接查看报告无需密钥，也不消耗推理额度。
+> **30 秒看成果**　[五模型实测报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=35) · DeepSeek 和 Kimi 都命中 14/16。为什么首轮交付率不同？下滑查看「服务交付」，再点开论坛题 W196，复核同一网页上的两个创建入口。无需密钥和新推理。
 
 ## 01　选模型　·　五款云端视觉模型自由组合
 
@@ -22,46 +22,71 @@
 | **Kimi K2.5** | `kimi-k2.5` |
 | **GLM 5.3 Flash** | `glm-5.3-flash` |
 
-[![在线工作台实拍，完整展示五款模型和可多选的模型列表](docs/pro/select-models.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=34)
+[![在线工作台实拍，完整展示五款模型和可多选的模型列表](docs/pro/select-models.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=35)
 
-可单独测试一款，也可以多选做横向对比。下面用 **DeepSeek V4.1 Flash × 千问 3.5 Flash** 跑一轮，从选题到复核都使用同一组样本。
+本次选择 **全部五款模型**，沿用同一套英文目标指令、网页截图、坐标格式和评分规则。每页目标合并请求，每个模型各答一次。
 
-## 02　选场景　·　从七个场景中抽取真实网页
+## 02　选场景　·　七个场景，同一批题
 
-选择 **人工浏览 → 快速模式 → 控件定位**，保留抽样编号 **32**。本轮抽到 **5 张网页、22 个目标**。每页的多个目标合并成一次推理，两款模型合计对应 10 次网页请求。
+在「全部场景」选择 **试用 · 每场景 1 张** 和 **控件定位**，抽样编号 **32**。首轮 7 张网页共 16 个目标，其中日历一页有 5 题，社区论坛一页只有 1 题。仅看总命中率会让日历场景的影响放大五倍。
 
-[![七场景选择与实际样本预览，右侧显示目标数量、抽样编号和预算](docs/pro/select-scenes.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=34)
+[![五模型与全部七场景，首轮配置、选图、元素量与请求记录](docs/pro/select-scenes.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=35)
 
-点击「开始云端评测」前，可预览截图和请求预估。相同请求会复用已有实测，页面中的额度与缓存状态以访问时为准。项目设置了全站累计 **10 元**预留上限，超额会阻止新增调用。额度不足时仍能查看报告或选择浏览器本地推理。
+**为什么保留两套分母？** 首轮有两次请求失败。固定首轮全部 16 个目标衡量实际交付，未返回也算未交付。为了比较定位能力，再按同一顺序补测 3 页，每个场景取首张五款模型均完成请求的网页。日历取第 3 页，电商取第 2 页，其余取首张。共同集也是 7 页 16 题，**题目发生了变化**。报告保留全部失败，未按分数选页。
 
-## 03　读报告　·　准确率、速度和用量一起看
+在线重跑首轮只会展示首轮共同完成页。要复核包含补测的实验，请打开[五模型交互报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=35)。全站累计预留上限为 10 元，额度不足时可直接查看报告或使用浏览器本地推理。
 
-**千问多命中 2 个目标，DeepSeek 的单页耗时中位数少约 0.67 秒。** 在这组网页上，两个模型各有优势。点击大图可进入交互报告，切换网页、筛选小目标或打印 PDF。
+## 03　选型指标　·　准不准、能否交付、等多久、用多少
 
-[![双模型报告全宽实拍，展示网页等权分、命中率、错误类型和四道分歧题](docs/pro/scoreboard.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html)
+**首轮交付率**回答用户最终拿到了多少个正确落点。**共同样本命中率**回答在相同、已完成的题上，哪个模型定位更准。两者一起看，避免只统计成功请求带来的偏差。
 
-| WebClick 人工浏览 | 逐题命中率 | 网页等权分 | 单页耗时中位数 | 总 Token |
-| :--- | ---: | ---: | ---: | ---: |
-| 千问 3.5 Flash | **21 / 22（95.45%）** | **96%** | 4.32 秒 | 6,855 |
-| DeepSeek V4.1 Flash | 19 / 22（86.36%） | 86% | **3.65 秒** | **4,309** |
+| 产品问题 | 量化指标 | 判定方法 |
+| :--- | :--- | :--- |
+| 用户拿到正确结果了吗 | 首轮交付率 | 首轮命中数 ÷ 16 个原定目标。失败、缺答均未交付 |
+| 请求能跑完吗 | 请求完成率 | 首轮返回已完成状态的页数 ÷ 7。一次完成不代表坐标有效 |
+| 点击落在控件内吗 | Click Accuracy | 预测点位于答案框内记 1，否则记 0。无有效点也计 0 |
+| 各场景是否均衡 | 场景等权分 | 先算每页命中率，场景内按页平均，再对场景平均 |
+| 能否稳定输出坐标 | 有效落点率 | 可解析且在图内的坐标数 ÷ 目标数。框外点也可能有效 |
+| 难点在哪里 | 小目标命中、全中页 | 面积小于截图 0.2% 的目标单列；一页所有目标均命中才算全中 |
+| 用户要等多久 | 单页 P50 / P90 | 取每页原始推理请求耗时的中位数和第 90 百分位。7 页时 P90 等于最大值 |
+| 用量是否可控 | Token / 命中 | 共同集逐页去重后的总 Token ÷ 命中数。不同模型计量和单价有差异，不能直接换算为账单 |
 
-### 差距集中在哪一页？
+定位判定参考 [WinSpot §4.1 的 Click Accuracy](https://aclanthology.org/2025.acl-short.85/) 与 [WebClick 的边界框标注](https://huggingface.co/datasets/Machivelli/WebClick)。交付、等权和效率指标由本项目为选型补充。
 
-第 4 张网页最值得看。千问命中 **4/4**，DeepSeek 命中 **2/4**，两道分歧题分别是联系销售和拒绝 Cookie。再看第 5 张网页，DeepSeek 找对了千问漏掉的自行车入口。只看总分，容易忽略这种差异。
+### 五款模型实测
 
-[![逐页命中率差值、逐页领先次数、网页热力图与推理耗时和用量](docs/pro/page-breakdown.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html)
+[![五模型完整成绩、请求耗时、有效点、小目标、全中页和单位命中用量](docs/pro/scoreboard.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=35)
 
-这份报告来自 **5 次新推理和 5 次实测复用**，耗时和用量按原始请求逐页统计。它只覆盖一个场景的两款模型。其余三款可在工作台自行选择，未参与本次对比。[逐题原始记录](docs/pro/cloud-comparison.json) · [指标复算代码](tests/test_distribution.py)
+| 模型 | 首轮交付 | 共同集命中 | 场景等权 | P50 / P90 秒 | Token / 命中 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| DeepSeek V4.1 Flash | **14/16** | **87.5%** | **71.4%** | 3.65 / 6.38 | **495.4** |
+| 千问 3.5 Flash | 12/16 | 62.5% | **71.4%** | **3.47 / 5.38** | 1,473.0 |
+| MiniMax M4 | 6/16 | 68.8% | 57.1% | 7.16 / 16.07 | 1,992.3 |
+| Kimi K2.5 | 12/16 | **87.5%** | **71.4%** | 4.47 / 6.18 | 1,614.7 |
+| GLM 5.3 Flash | 4/16 | 25.0% | 28.6% | 9.78 / 11.82 | 6,258.0 |
 
-## 04　查错例　·　把每个分数还原到截图
+### 产品决策　·　先定门槛，再看错例
 
-**任务 `WC1-0433`　找到「Contact sales」按钮。** 绿色方框是公开答案。千问的落点 `(206, 671)` 位于框内，DeepSeek 的落点 `(215, 619)` 在按钮上方。横向位置只差 9 像素，纵向却相差 52 像素。
+以交互型网页助手为例，设定一组演示门槛，要求 **首轮 7 页请求全部完成、共同集命中率 ≥ 80%、单页 P50 ≤ 5 秒**。DeepSeek 和 Kimi 入围下一轮。这些门槛用于演示，正式上线前需结合业务的失败代价和等待容忍度确定。
 
-[![Stripe 网页上 Contact sales 的公开答案框、千问命中点和 DeepSeek 框外落点](docs/pro/evidence.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html)
+[![场景 × 模型命中矩阵、首轮服务交付与补测失败记录](docs/pro/page-breakdown.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=35)
 
-22 个目标中，双方共同命中 **18** 个，仅千问命中 **3** 个，仅 DeepSeek 命中 **1** 个。工作台保留每个有效落点，支持下载 HTML 报告，方便产品与评测团队复核分歧。
+- **优先复验 DeepSeek**。与 Kimi 同为 14/16，但小目标 10/10，单页中位数快约 0.82 秒。Kimi 的 P90 则略低，两者都要扩大样本复核。
+- **千问的速度需要结合可用性解读**。共同集日历请求返回完成状态，5 个目标都没有可用坐标。按页等权它与前两者并列，按元素计分只有 10/16。当前证据不能区分模型输出与解析适配的责任。
+- **进一步排查**。MiniMax 的 P90 达 16.07 秒。GLM 有效点 16/16，但小目标 0/10。应优先核对坐标格式、缩放与提示适配，再判断视觉能力。
 
----
+共 **10 张独立截图、50 条模型页记录**。42 条为新请求，8 条来自历史记录（含 1 条失败），最终 47 条完成、3 条失败。单场景只有 1 张共同评测页，补测还会引入选择偏差。结果仅用于初筛，无法推断总体排名或长期可用率。
+
+[原始请求结果与答案框](docs/pro/requests35.json) · [逐题得分与指标](docs/pro/five-models.json) · [离线复算](scripts/release/measure.py) · [历史双模型报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/pair.html)
+
+## 04　查错例　·　点在框外，业务一定失败吗？
+
+**社区论坛 · W196 · create a new page**。Kimi 的预测点 `(253, 411)` 命中左侧答案框。DeepSeek、千问和 MiniMax 的点集中在右侧「Create page」链接附近。按原始标注，只有 Kimi 得分。
+
+[![论坛页左侧标注按钮与右侧同名入口，五款模型预测点叠加展示](docs/pro/evidence.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=35)
+
+**评测边界**　截图无法证明两个入口是否执行相同动作。保留原始判分，并把它列为多入口复核案例。若要测业务成功率，还要在可交互环境中检查点击后的实际状态。
+
 
 ## 05　题库与评测方法
 
@@ -101,6 +126,7 @@
 Windows + Python 3.12，在仓库根目录运行 `start.cmd`，首次启动需要联网安装依赖。按终端提示打开[本机工作台](http://127.0.0.1:8768/#6)。仅查看历史归档可下载仓库后双击 [public/index.html](public/index.html)。当前公开实测入口在本页顶部。
 
 ```powershell
+python scripts/release/measure.py     # 从归档预测离线复算五模型实验
 python lab.py build                 # 生成兼容运行目录，无需安装依赖
 python -m unittest discover -s tests # 检查构建、报告数值和文档链接
 node server/parse.test.js           # 校验云端题号和坐标解析

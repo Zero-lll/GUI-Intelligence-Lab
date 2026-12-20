@@ -3,7 +3,9 @@ import base64,json
 from pathlib import Path
 
 def build_sample(site,renderer):
- d=json.loads(Path('docs/pro/cloud-comparison.json').read_text('utf8'))
+ from measure import measure
+ d=measure(json.loads(Path('docs/pro/requests35.json').read_text('utf8')))
+ assert d==json.loads(Path('docs/pro/five-models.json').read_text('utf8'))
  d['pictures']={}
  for q in d['rows']:
   evidence=q['evidence']
