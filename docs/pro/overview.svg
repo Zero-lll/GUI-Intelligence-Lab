@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 286" role="img" aria-labelledby="title">
+<title id="title">GUI Intelligence Lab · WebClick 22 个目标的同题对比</title>
+<defs>
+<linearGradient id="night" x2="1" y2=".35"><stop stop-color="#0a1733"/><stop offset="1" stop-color="#253e79"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#95bcff" opacity=".25"/></pattern>
+</defs>
+<rect width="1120" height="286" rx="24" fill="url(#night)"/>
+<rect width="1120" height="286" rx="24" fill="url(#grid)"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="white">
+<g transform="translate(48 51)" fill="none" stroke="#61e6cb" stroke-width="3"><path d="M0 10V0h10m9 0h10v10m0 9v10H19m-9 0H0V19"/><circle cx="14.5" cy="14.5" r="5"/></g>
+<text x="94" y="73" fill="#80ead8" font-size="17" letter-spacing="3">MULTIMODAL EVALUATION</text>
+<text x="46" y="150" font-weight="700" font-size="53" letter-spacing="-1.6">GUI Intelligence Lab</text>
+<text x="50" y="211" font-size="20" fill="#cadbff">7 SCENES　 /　 585 PAGES　 /　 1,763 TARGETS</text>
+<rect x="632" y="32" width="450" height="222" rx="18" fill="#0d193b" opacity=".82" stroke="#5974aa"/>
+<g transform="translate(662 69)" font-size="17">
+<text fill="#b3caff" letter-spacing="1.3">WEBCLICK　 /　 5 PAGES　 /　 22 TARGETS</text>
+<text y="47">Qwen 3.5 Flash</text><text x="385" y="47" text-anchor="end">21 / 22</text>
+<rect y="60" width="386" height="12" rx="6" fill="#314469"/><rect y="60" width="368.45" height="12" rx="6" fill="#55e0c5"/>
+<text y="115">DeepSeek V4.1 Flash</text><text x="385" y="115" text-anchor="end">19 / 22</text>
+<rect y="128" width="386" height="12" rx="6" fill="#314469"/><rect y="128" width="333.36" height="12" rx="6" fill="#8ca7ff"/>
+</g></g></svg>

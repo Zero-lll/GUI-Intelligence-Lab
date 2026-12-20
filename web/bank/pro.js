@@ -504,7 +504,7 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
       try{
        const uri=host.image(q.id)
        if(!/^web\/[a-f0-9]{64}\.webp$/.test(uri))continue
-       const response=await fetch(uri,{signal:AbortSignal.timeout(5000)})
+       const response=await host.publicImages(uri)
        if(!response.ok)continue
        const blob=await response.blob()
        pictures[q.page]=await new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsDataURL(blob)})
