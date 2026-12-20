@@ -1,18 +1,242 @@
+window.pairedWeb=[{"id":"P01","scene":"后台管理","type":"text","a":true,"validA":true,"timeA":10070.98,"b":true,"validB":true,"timeB":11390.6,"c":false,"validC":true,"timeC":11590.91},{"id":"P02","scene":"后台管理","type":"icon","a":true,"validA":true,"timeA":14151.76,"b":false,"validB":false,"timeB":6802.24,"c":false,"validC":true,"timeC":24942.22},{"id":"P03","scene":"购物来源","type":"text","a":true,"validA":true,"timeA":10875.52,"b":false,"validB":false,"timeB":5600.73,"c":false,"validC":true,"timeC":40199.45},{"id":"P04","scene":"购物来源","type":"icon","a":true,"validA":true,"timeA":11234.16,"b":false,"validB":false,"timeB":8081.09,"c":false,"validC":true,"timeC":32104.67},{"id":"P05","scene":"论坛来源","type":"text","a":false,"validA":true,"timeA":10128.65,"b":true,"validB":true,"timeB":6518.6,"c":false,"validC":true,"timeC":35649.65},{"id":"P06","scene":"论坛来源","type":"icon","a":false,"validA":true,"timeA":8625.73,"b":false,"validB":false,"timeB":16027.29,"c":false,"validC":true,"timeC":26635.78},{"id":"P07","scene":"工具来源","type":"text","a":true,"validA":true,"timeA":10358.42,"b":true,"validB":true,"timeB":15627.74,"c":false,"validC":true,"timeC":28976.05},{"id":"P08","scene":"工具来源","type":"icon","a":false,"validA":true,"timeA":9996.66,"b":false,"validB":false,"timeB":18564.44,"c":false,"validC":true,"timeC":26968.29},{"id":"P09","scene":"后台管理","type":"text","a":true,"validA":true,"timeA":10165.35,"b":true,"validB":true,"timeB":21889.86,"c":false,"validC":true,"timeC":19910.44},{"id":"P10","scene":"后台管理","type":"icon","a":false,"validA":true,"timeA":10361.93,"b":false,"validB":true,"timeB":17845.24,"c":false,"validC":true,"timeC":22163.85},{"id":"P11","scene":"购物来源","type":"text","a":true,"validA":true,"timeA":8655.79,"b":false,"validB":true,"timeB":6418.38,"c":false,"validC":true,"timeC":25527.31},{"id":"P12","scene":"购物来源","type":"icon","a":true,"validA":true,"timeA":9111.93,"b":false,"validB":true,"timeB":15201.3,"c":false,"validC":true,"timeC":32136.26}];
 window.studio=function(host,page,live){
 const D=window.RESULTS
 if(!D){host.innerHTML='<p>报告资源未恢复，请从完整压缩包重新解压。</p>';return}
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),n=(a,k)=>a.filter(x=>x[k]).length,unique=a=>[...new Set(a)],fmt=(h,t)=>t?h+'/'+t+' · '+(100*h/t).toFixed(1)+'%':'无样本',sec=x=>x==null?'未知':(x/1000).toFixed(2)+' s',select=(id,options,label)=>'<select aria-label="'+label+'" id="'+id+'">'+options.map(x=>'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>').join('')+'</select>',pic=id=>window.PICTURES?.[id]||window.casePath?.(id)||'',link=(to,title,strong=false)=>'<a class="'+(strong?'cta':'')+'" href="#6'+(to?'/'+to:'')+'">'+title+'</a>',panel=(s)=>'<div class="panel">'+s+'</div>',split=(a,b)=>'<div class="split">'+panel(a)+panel(b)+'</div>',heading=(a,b)=>'<div class="eyebrow">'+a+'</div><h2>'+b+'</h2>',btn=(id,label)=>'<button id="'+id+'">'+label+'</button>',meter=(label,h,t,b=false)=>'<div class="between"><span>'+label+'</span><b class="number">'+h+' / '+t+'</b></div><div class="meter"><div style="width:'+100*h/t+'%;'+(b?'background:#82a6ea':'')+'"></div></div>',table=(header,body)=>'<div class="scroll"><table><thead><tr>'+header.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const F=D.holdout,H=D.history,B=D.business,base=D.cases.filter(x=>x.group==='Pair'&&x.arm==='B'),spot=base.find(x=>x.base.label==='对象错误'&&x.policy.hit)||base.find(x=>!x.base.hit)||base[0]
-const nav=[['','研究首页'],['study','真实对照'],['pair','业务错例'],['choose','选型助手'],['method','方法与贡献']]
-host.innerHTML='<div id="studio"><div class="bar">'+nav.map(([to,title])=>link(to,title,page===to)).join('')+'</div><div id="desk"></div></div>'
+const nav=[['','开始评测'],['study','实验数据'],['pair','业务错例'],['choose','选型助手'],['method','方法与贡献']]
+document.body.classList.add('reading')
+host.innerHTML='<div id="studio"><div class="mast"><a class="wordmark" href="#6"><span>◒</span> GUI Intelligence Lab</a><div class="bar">'+nav.map(([to,title])=>link(to,title,page===to)).join('')+(live?link('runs','任务记录'):'')+'</div></div><div id="desk"></div></div>'
 const el=$('desk')
 function download(filename,s){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function home(){
- el.innerHTML='<div class="lead"><div><div class="eyebrow">GUI INTELLIGENCE LAB　 /　 '+(live?'本机工作台':'离线只读 · 实验快照')+'</div><h1>网页界面理解评测<br>与模型选型工作台</h1><p>模型能找到按钮，也能选对业务对象吗？从真实网页对照出发，逐题检查点错一行会带来什么风险。</p>'+link('study','查看真实实验　→',true)+link(live?'new':'method',live?'新建评测':'查看方法与数据')+'</div><div class="plot"><div class="eyebrow">独立复验　 /　 SCREENSPOT-V2 WEB</div>'+meter('GoClick',F.g.h,F.g.n)+meter('RapidOCR',F.o.h,F.o.n,true)+'<small>同图同题 · CPU 真推理 · 无效答案计错</small></div></div>'+
- split(heading('01　/　公开网页','优势来自哪里？')+'<p>历史百题中，GoClick 多命中 40 题，其中 33 题的净优势来自图标。独立复验另抽 40 张，按文字和图标核对变化。</p>'+meter('历史 · GoClick',75,100)+meter('历史 · RapidOCR',35,100,true)+link('study','查看同题差异'),heading('02　/　自有受控页面','同名按钮，选的是哪一行？')+'<div class="preview"><img alt="自建受控业务页面" src="'+pic(spot.id)+'"></div><p>同一目标，干扰按钮改成同名后，'+B.ab[1]+' 题由对转错，'+B.ab[2]+' 题由错转对。</p>'+link('pair','体验错例　→',true))+
- panel(heading('03　/　决策','先设硬约束，再看候选')+'<p>比较准确率、P95 和关键误选。公开网页缺少业务风险标注，设置敏感操作上限时将提示补测。</p>'+link('choose','生成选型决策单',true)+' '+link('method','查看实验限制'))
+ const models={a:'GoClick Base',b:'RapidOCR',c:'SmolVLM 256M'}
+ const ids={a:'GoClick',b:'RapidOCR',c:'SmolVLM'}
+ const names={'购物来源':'电商购物','工具来源':'在线工具','后台管理':'后台管理','论坛来源':'社区论坛',Orders:'订单',Invoices:'发票',Tickets:'工单'}
+ const scene=x=>names[x]||x
+ const describe={a:'专项视觉模型，按指令找按钮或图标。',b:'识别文字再匹配位置，作为对照基线。',c:'轻量视觉语言模型。同题记录限 12 页。'}
+ const q=window.guided ||= {mode:'review',step:1,keys:['a','b'],pool:'history',scope:'',kind:'',count:3}
+ const pools={history:'历史网页 · 100 页',holdout:'独立复验 · 40 页',paired:'三种方法同题 · 12 页'}
+ const data={history:H.rows,holdout:F.rows,paired:window.pairedWeb}
+ const isRun=()=>q.mode==='run'
+ const keys=()=>q.keys.map(k=>models[k])
+ const act=(id,t,primary=false)=>'<button type="button" id="'+id+'" class="'+(primary?'cta':'quiet')+'">'+esc(t)+'</button>'
+ const bind=(id,fn)=>{if($(id))$(id).onclick=fn}
+ const change=(id,fn)=>{if($(id))$(id).onchange=fn}
+ const hint=(s)=>'<p class="hint">'+s+'</p>'
+ const field=(t,html)=>'<label class="field">'+t+html+'</label>'
+ const note='<details class="rules"><summary>怎么算对？</summary><p>定位题只看预测点是否落在正确控件框内。模型返回 0–1000 的横、纵坐标，按原图宽高映射至像素，左上边界计入、右下边界不计入。每题 1 分，未命中、无坐标和超时记 0 分。</p><p>命中率 = 命中题数 ÷ 应评题数。有效坐标只代表格式合格。P50 为中位耗时，P95 表示约 95% 的任务用时在此以内。小样本仅供参考。</p><p>文字和图标都测“找到位置”。状态、语义等问答单独在本机受控页测，不能从定位分数推断。敏感误选只在有完整控件标注的自建网页上判断。</p></details>'
+ let ver=0, busy=false
+ function reset(){q.scope='';q.kind='';q.set='test';q.qa='';q.pool=q.keys.includes('c')?'paired':'history'}
+ function step(i){
+  if(busy||!el.isConnected)return
+  q.step=i; ver++
+  const steps=['选模型','选网页与任务',isRun()?'运行与结果':'看结果']
+  el.innerHTML='<div class="flow"><div class="rail">'+steps.map((s,j)=>'<button id="st'+j+'" '+(j+1>=i?'disabled':'')+(i===j+1?' aria-current="step"':'')+'><i>'+(j+1)+'</i>'+s+'</button>').join('')+'</div><div id="leaf"></div></div>'
+  for(let j=0;j<i-1;j++)bind('st'+j,()=>step(j+1))
+  if(i===1)first()
+  else if(i===2)second()
+  else if(isRun())execute()
+  else results()
+  if(i>1)window.scrollTo(0,0)
+ }
+ function portable(){
+  const label={Orders:'订单退款',Access:'后台权限',Files:'文件共享',Messages:'社交回复',Articles:'内容管理'}
+  const signature='gui-pair-b-'+D.controls
+  const packet=()=>({suite:signature,format:'Return center as JSON [x,y] from 0 to 1000. One prediction per id.',tasks:base.map(r=>({id:r.id,scene:label[r.scene],instruction:r.question,image:pic(r.id)}))})
+  bind('exportTasks',()=>download('GUI-tasks.json',JSON.stringify(packet())))
+  bind('exampleFormat',()=>download('GUI-predictions.json',JSON.stringify({suite:signature,model:'填写模型与版本',rows:base.map(r=>({id:r.id,point:null}))},null,2)))
+  change('predFile',async e=>{
+   const box=$('externalScores')
+   try{
+    const file=e.target.files[0]
+    if(!file)return
+    if(file.size>262144)throw Error('结果文件不得超过 256 KB。')
+    const obj=JSON.parse(await file.text())
+    if(obj.suite!==signature||typeof obj.model!=='string'||!obj.model.trim()||obj.model.length>80||obj.model==='填写模型与版本')throw Error('请核对题库指纹和模型版本名。')
+    if(!Array.isArray(obj.rows)||obj.rows.length!==base.length||new Set(obj.rows.map(x=>x.id)).size!==base.length)throw Error('需要 30 个不同的题号，不能删除未答的题。')
+    const hits=base.map(r=>{
+     const v=obj.rows.find(x=>x.id===r.id)
+     if(!v)throw Error('缺少题号 '+r.id)
+     const p=v.point
+     if(p===null)return {...r,answer:'无回答',ok:false}
+     if(!Array.isArray(p)||p.length!==2||!p.every(x=>Number.isFinite(x)&&x>=0&&x<=1000))throw Error('请检查 '+r.id+' 的坐标。')
+     const [x,y]=p.map((v,i)=>Math.round(v*((i?r.h:r.w)-1)/1000)),[l,t,a,b]=r.box.map(Math.ceil)
+     const ok=x>=l&&x<a&&y>=t&&y<b
+     return {...r,answer:ok?'命中':'未中',ok}
+    })
+    const roll=(name,rs)=>[name,fmt(n(rs,'ok'),rs.length),fmt(rs.filter(x=>x.base.hit).length,rs.length)]
+    box.innerHTML='<p>外部自报 · '+esc(obj.model)+'，未核实模型来源。仅本页计算，不进入实测档案。</p>'+table(['同名按钮','导入预测','GoClick'],[...Object.keys(label).map(s=>roll(label[s],hits.filter(r=>r.scene===s))),roll('全部',hits)])+
+     '<details><summary>逐题明细</summary>'+table(['题号','任务','结果'],hits.map(r=>[r.id,esc(r.question),r.answer]))+'</details>'
+   }catch(err){box.textContent='无法计分。'+err.message}
+   finally{e.target.value=''}
+  })
+ }
+ function first(){
+  const run=isRun()
+  $('leaf').innerHTML='<div class="intro"><div><h1>想测哪个模型？</h1><p>看它能否在网页上找到指定按钮。选一个看表现，选多个做对比。</p></div>'+landscape()+'</div>'+
+   (live?'<div class="switcher">'+act('archiveMode','看已有成绩',!run)+act('runMode','在本机评测',run)+'</div>':'')+
+   hint(run?'会调用本机模型。缺少权重时可以先看已有成绩。':'已保存的本机实测记录 · 查看无需调用模型'+(live?'':'。下载本地工作台可以重新测试。'))+
+   '<div class="choices">'+Object.keys(models).map(k=>{
+    const status=run?(q.local?.models[ids[k]]?(q.local.models[ids[k]].reason||'可运行'):'未接入'):({a:'100 页 + 40 页',b:'100 页 + 40 页',c:'12 页子集'})[k]
+    return '<label class="choice"><input type="checkbox" value="'+k+'" id="pick'+k+'" '+(q.keys.includes(k)?'checked':'')+' '+(run&&status!=='可运行'?'disabled':'')+'><span><b>'+models[k]+'</b><small>'+describe[k]+'</small></span><em>'+esc(status)+'</em></label>'
+   }).join('')+'</div><div class="actions"><span id="chosen" aria-live="polite"></span>'+act('next','下一步 · 选网页 →',true)+'</div>'+
+   '<details class="cloud"><summary>云端模型　GPT-4.1 mini、Gemini 3.5 Flash-Lite</summary><p>这两个是候选接口，没有预置成绩。需要本地服务端授权和预算，仅用 3 张自建工单页做定位试测。与公开网页不混排。</p>'+
+   (live?act('inspectCloud','检查配置与试测记录')+'<div id="cloudInfo"></div>':'<p>静态体验不上传图片、不收集密钥，也不会发起推理。</p>')+'</details>'+
+   '<div class="shortcuts">'+link('study','查看真实实验　→')+link('pair','看看点错一行的例子')+(live?'<a href="#6/overview">实验档案</a>':'')+'</div>'
+  if(!live){
+   $('leaf').insertAdjacentHTML('beforeend','<details><summary>用其他模型答题 · 导入坐标评分</summary><p>另有 30 道自建网页定位题，涵盖订单、权限、共享、回复和内容管理。下载题包给你的视觉模型，按模板填入 0–1000 的 [x,y]，未答保留 null。导入后按场景与 GoClick 对照。</p><div class="actions">'+act('exportTasks','下载题包（含图）')+act('exampleFormat','下载作答模板')+'<label>导入作答 <input type="file" id="predFile" accept=".json"></label></div><div id="externalScores" aria-live="polite"></div></details>')
+   portable()
+  }
+  bind('archiveMode',()=>{q.mode='review';q.keys=['a','b'];reset();step(1)})
+  bind('runMode',async()=>{
+   const b=$('runMode');b.disabled=true
+   try{const info=await lx();if(!b.isConnected)return
+    q.local=info;q.mode='run';q.keys=Object.keys(ids).filter(k=>info.models[ids[k]]&&!info.models[ids[k]].reason).slice(0,1);reset();step(1)
+   }catch(e){b.disabled=false;$('chosen').textContent=e.message}
+  })
+  bind('inspectCloud',cloud)
+  function sync(){
+   q.keys=Object.keys(models).filter(k=>$('pick'+k).checked&&!$('pick'+k).disabled)
+   $('chosen').textContent=q.keys.length?'已选 '+q.keys.length+' 项'+(!run&&q.keys.includes('c')?' · 限同题 12 页':''):run?'选择可用模型，或切换到已有成绩':'请至少选择一项'
+   $('next').disabled=!q.keys.length
+  }
+  for(const k in models)change('pick'+k,sync)
+  sync();bind('next',()=>{if(q.keys.length){reset();step(2)}})
+ }
+ async function cloud(){
+  const box=$('cloudInfo')
+  if(!box)return
+  box.textContent='正在读取本地配置…'
+  try{
+   const rows=await lx({op:'cloudStatus'})
+   if(!box.isConnected)return
+   box.innerHTML=rows.map((r,i)=>'<h3>'+esc(r.model)+'</h3>'+hint(esc(r.state)+' · '+esc(r.issues.join('，')||'预检通过，供应商可用性待实测'))+
+    (r.records.length?table(['工单','命中','时延'],r.records.map(x=>[esc(x.id),x.hit?'是':'否',sec(x.ms)])):'')+
+    (r.ready?'<label><input type="checkbox" id="consent'+i+'"> 我确认向该供应商发送三张自建截图，预留 USD '+(r.worst/1e6).toFixed(6)+'</label>'+act('paid'+i,'确认并发起 3 题付费试测'):'')).join('')
+   rows.forEach((r,i)=>bind('paid'+i,async()=>{
+    if(!$('consent'+i).checked)return $('consent'+i).focus()
+    $('paid'+i).disabled=true
+    try{await lx({op:'cloudStart',provider:r.provider,model:r.model,amount:r.worst,confirm:true});await cloud()}
+    catch(e){box.textContent=e.message}
+   }))
+   if(rows.some(r=>r.running))setTimeout(()=>{if(box.isConnected)cloud()},2500)
+  }catch(e){box.textContent=e.message}
+ }
+ function second(){
+  const run=isRun(),qa=run&&!!q.qa
+  const rows=run?Object.values(q.local.samples).filter(x=>x.split===q.set).map(x=>({scene:x.business_scene,type:x.target_type})):data[q.pool]
+  const scopes=unique(rows.map(x=>x.scene))
+  const options=(id,title,list,value)=>field(title,select(id,list,title).replace('value="'+esc(value)+'"','value="'+esc(value)+'" selected'))
+  const choose=run?options('bankSel','网页来源',[['test','公开网页 · 定位'],['control','自建网页 · 订单、发票、工单']],q.set):
+   options('bankSel','网页来源',Object.entries(pools).filter(([k])=>!q.keys.includes('c')||k==='paired'),q.pool)
+  const group=rows.filter(x=>!q.scope||x.scene===q.scope)
+  const filtered=group.filter(x=>!q.kind||x.type===q.kind)
+  $('leaf').innerHTML='<h1>在哪些网页上测？</h1>'+hint(esc(keys().join('  /  ')))+
+   '<div class="fields">'+choose+options('scopeSel','网页类型',[['','全部类型'],...scopes.map(s=>[s,scene(s)+' · '+rows.filter(x=>x.scene===s).length+' 页'])],q.scope)+
+   (q.set==='control'&&q.keys.join('')==='c'?options('taskSel','评测任务',[['','控件定位'],...['文字读取','图标语义','状态判断','空间关系','目标存在'].map(s=>[s,s])],q.qa):'')+
+   (!qa?options('kindSel','找什么',[['','全部控件'],...unique(group.map(r=>r.type)).map(t=>[t,t==='icon'?'图标按钮':'文字控件'])],q.kind):'')+
+   (run?field('样本量（最多 '+filtered.length+'）','<input id="howMany" type="number" min="1" max="'+filtered.length+'" value="'+Math.min(q.count,filtered.length)+'">'):'')+'</div>'+
+   '<div class="explain"><b>'+ (qa?'看图回答问题':'根据一句指令，找到控件的位置')+'</b>'+hint(qa?'每页有五个 A/B 问题，五个选项都要合法，只计所选维度的答案。':'比如“找到购物车”。预测点落在目标框内得 1 分。'+(q.set==='test'?' 使用 ScreenSpot-v2 的网页截图，题库不含业务风险标注。':' 使用自建的重复控件网页。'))+note+'</div>'+
+   (run?'<label><input id="again" type="checkbox" checked> 优先复用相同请求的缓存</label>':'')+
+   '<p id="estimate" aria-live="polite"></p><div class="actions">'+act('back','← 重新选模型')+act('showScores',run?'开始本机评测':'查看结果 →',true)+'</div>'+
+   (run?'<div class="shortcuts"><a href="#6/new">高级设置 · 种子与输入协议</a></div>':'')
+  change('bankSel',e=>{if(run)q.set=e.target.value;else q.pool=e.target.value;q.kind=q.scope=q.qa='';step(2)})
+  change('scopeSel',e=>{q.scope=e.target.value;q.kind='';step(2)})
+  change('taskSel',e=>{q.qa=e.target.value;q.kind='';step(2)})
+  change('kindSel',e=>{q.kind=e.target.value;step(2)})
+  bind('back',()=>step(1))
+  if(!run){$('estimate').textContent=filtered.length+' 张截图 · 每种方法 '+filtered.length+' 道题 · 读取归档';bind('showScores',()=>step(3));return}
+  const nonce=crypto.randomUUID()
+  async function preview(){
+   const token=++ver,go=$('showScores'),line=$('estimate')
+   go.disabled=true
+   if(!$('howMany').value||!$('howMany').checkValidity()){line.textContent='请输入有效的样本量';return}
+   q.count=Number($('howMany').value)
+   const payload={set:q.set,models:q.keys.map(k=>ids[k]),scene:q.scope,kind:q.kind,count:q.count,dimension:q.qa,scheme:'标准',mode:'截图',seed:0,reuse:$('again').checked,nonce}
+   try{
+    const v=await lx({...payload,op:'preview'})
+    if(token!==ver||!go.isConnected)return
+    line.textContent=v.ready?v.n+' 页 · 最多 '+v.max_calls+' 次推理 · 预计 '+v.seconds+' 秒（不含加载） · 外部费用 ¥0':'缺少原图，请按 README 恢复。也可返回查看已有成绩。'
+    go.disabled=!v.ready
+    go.onclick=()=>{q.payload=payload;step(3)}
+   }catch(e){if(token===ver)line.textContent=e.message}
+  }
+  $('howMany').oninput=preview;change('again',preview);preview()
+ }
+ async function execute(){
+  const root=$('leaf')
+  busy=true
+  root.innerHTML='<h1>正在创建任务</h1><p id="sending">请稍候…</p>'
+  try{
+   const tasks=await lx({...q.payload,op:'start'})
+   q.step=1
+   if(!root.isConnected)return
+   chosenRuns=new Set(tasks)
+   const poll=async()=>{
+    if(!root.isConnected)return
+    try{
+     const info=await lx()
+     if(!root.isConnected)return
+     const rs=tasks.map(id=>info.runs.find(r=>r.id===id))
+     const active=rs.some(r=>r&&['排队','运行中','停止中'].includes(r.status))
+     root.innerHTML='<h1>'+(active?'正在评测':'评测记录')+'</h1>'+table(['模型','状态','进度','报告'],rs.filter(Boolean).map(r=>[esc(r.model),esc(r.status),r.done+'/'+r.ids.length,'<a href="#6/report/'+esc(r.id)+'">查看结果</a>']))+'<div class="actions"><a href="#6/runs">任务管理与重试</a>'+(!active&&tasks.length>1?'<a class="cta" href="#6/report/'+tasks.join('/')+'">对比本批结果</a>':'')+'</div>'
+     if(active)setTimeout(poll,1600)
+     else if(rs.every(r=>r&&r.status==='已完成')){
+      const detail=await lx({op:'compare',ids:tasks,limits:{}})
+      if(!root.isConnected)return
+      const groups=unique(detail.runs.flatMap(r=>r.rows.map(x=>x.scene)))
+      const scores=groups.map(g=>[esc(scene(g)),...detail.runs.map(r=>{
+       const rows=r.rows.filter(x=>x.scene===g)
+       return fmt(n(rows,'hit'),rows.length)
+      })])
+      root.insertAdjacentHTML('beforeend','<h3>本批各类网页的成绩</h3>'+table(['网页类型',...detail.runs.map(r=>esc(r.model))],scores)+'<a href="#6">开始下一次评测</a>')
+     }
+    }catch(e){root.innerHTML=hint(esc(e.message))+'<a href="#6/runs">查看任务</a>'}
+   }
+   await poll()
+  }catch(e){root.innerHTML=hint(esc(e.message))+'<a href="#6/runs">查看已有任务</a>'+act('redo','返回设置');bind('redo',()=>step(2))}
+  finally{busy=false}
+ }
+ function results(){
+  const list=data[q.pool].filter(r=>(!q.scope||r.scene===q.scope)&&(!q.kind||r.type===q.kind))
+  const buckets=unique(list.map(x=>x.scene))
+  const score=(rs,k)=>fmt(n(rs,k),rs.length)
+  const line=(title,rs)=>[title,rs.length,...q.keys.map(k=>score(rs,k))]
+  const rows=buckets.map(s=>line(esc(scene(s)),list.filter(r=>r.scene===s)))
+  const times=(k,p)=>{
+   const sorted=list.map(r=>r['time'+k.toUpperCase()]).filter(Number.isFinite).sort((a,b)=>a-b)
+   if(!sorted.length)return '—'
+   if(p===.95)return sec(sorted[Math.ceil(sorted.length*.95)-1])
+   const i=(sorted.length-1)*p
+   return sec(sorted[Math.floor(i)]+(sorted[Math.ceil(i)]-sorted[Math.floor(i)])*(i%1))
+  }
+  $('leaf').innerHTML='<h1>模型找对了多少次？</h1>'+hint('实测归档 · '+pools[q.pool]+' · '+(q.kind==='text'?'文字控件':q.kind==='icon'?'图标按钮':'全部控件')+' · 本地 CPU')+
+   table(['网页类型','题数',...keys()],[...rows,line('合计',list)])+
+   hint('每格显示命中数 / 应评题数和命中率。'+(buckets.some(s=>list.filter(x=>x.scene===s).length<5)?'不足 5 题的分类请只看个案，不能用于排名。':'')+(q.pool==='paired'?' 这 12 页来自历史百题，不能重复计入样本量。':''))+
+   '<h3>按控件看差异</h3>'+table(['模型','文字','图标','坐标有效','P50','P95'],q.keys.map(k=>[models[k],score(list.filter(r=>r.type==='text'),k),score(list.filter(r=>r.type==='icon'),k),n(list,'valid'+k.toUpperCase())+'/'+list.length,times(k,.5),times(k,.95)]))+
+   hint('P50 取中位数，P95 按升序取第 ⌈0.95×题数⌉ 个耗时，仅供同批参考。无效坐标计错，定位准确率不等于操作成功率。')+note+
+   '<details><summary>逐题查看 · '+list.length+' 题</summary>'+table(['题号','场景','控件',...keys()],list.map(r=>[esc(r.id),esc(scene(r.scene)),r.type==='icon'?'图标':'文字',...q.keys.map(k=>r[k]?'命中':r['valid'+k.toUpperCase()]?'未中':'无效')]))+'</details>'+
+   '<div class="actions">'+act('againBank','← 更换题库')+act('saveTable','导出表格')+act('resetLab','重新选择',true)+'</div>'+
+   '<div class="shortcuts">'+link('pair','下一步 · 复核受控错例')+link('choose','独立复验选型助手')+'</div>'
+  bind('againBank',()=>step(2));bind('resetLab',()=>step(1))
+  bind('saveTable',()=>download('GUI-'+q.pool+'.csv','\uFEFF'+[['样本组','网页类型','控件','题数',...keys()],...[...rows,line('合计',list)].map(([s,...xs])=>[pools[q.pool],s,q.kind||'全部',...xs])].map(cols=>cols.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')))
+ }
+ function landscape(){
+  return `<svg class="hills" viewBox="0 0 300 116" aria-hidden="true">
+   <circle cx="188" cy="40" r="24" fill="#dca76b"/>
+   <path d="M0 94Q53 83 84 59T147 56Q189 87 238 62L300 71V115H0" fill="#dae1d0"/>
+   <path d="M0 100Q43 66 94 79T168 76Q220 52 250 63L300 83V115H0" fill="#acc3b1"/>
+   <path d="M0 112Q32 78 102 96T215 90T300 78V115H0" fill="#678977"/>
+   <path d="M6 113Q51 95 105 107T226 98T300 100V115H6" fill="#3a6457"/>
+   <g fill="none" stroke="#f7f5eb" stroke-width="1.4"><path d="M175 77Q113 87 158 93T119 115"/><path d="M180 77Q121 87 166 93T139 115"/></g>
+   <g fill="#244c40"><path d="M233 110l10-57 10 57M251 110l8-44 8 44M51 111l7-40 7 40"/></g>
+   <path d="M84 32q5-1 9 4q1-5 8-7m-40 16q5 0 7 3q2-5 7-5" fill="none" stroke="#536d61" stroke-width="1.6"/></svg>`
+ }
+ if(isRun()&&(!live||q.step===3))q.step=1
+ step(q.step)
 }
 function study(){
  el.innerHTML=panel(heading('01　/　真实模型 · 本地 CPU','相同页面，两种定位方法')+'<div class="bar">'+select('cohort',[['holdout','独立复验 · 40 页'],['history','历史对照 · 100 页']],'实验组')+select('dimension',[['scene','场景 × 类型'],['area','面积 × 类型']],'切片')+link('choose','去选型 →')+'</div><div id="scores"></div><div id="slices"></div><div id="drill"></div>')

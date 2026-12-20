@@ -17,10 +17,11 @@ function go(s){if(location.hash=='#'+s)load();else location.hash=s}
 const tabs=['模拟演示','模拟题库','模拟记录','模拟比较','早期实验']
 async function load(){
  clearTimeout(timer);modal.close();db=await api();let [v,...ids]=location.hash.slice(1).split('/');view=v===''&&db.v3?6:+v||0
+ document.body.classList.toggle('reading',view===6&&['','study','pair','choose','method'].includes(ids[0]||''))
  crumb.innerText=view==5?'真实网页':view==4?'评测报告':tabs[view]
  $('nav').innerHTML=tabs.map((s,i)=>btn(['▦','▤','◷','⇄','◎'][i]+'　'+s,'go('+(i===4?5:i)+')',view==(i===4?5:i)?'active':'')).join('')
  if(db.v3){
- let pages=[['','研究首页'],['new','新建评测'],['runs','任务与历史'],['study','真实对照'],['pair','业务错例'],['choose','选型助手'],['method','方法与贡献'],['overview','实验档案']]
+ let pages=[['','评测向导'],['new','高级评测'],['runs','任务与历史'],['study','实验数据'],['pair','业务错例'],['choose','选型助手'],['method','方法与贡献'],['overview','实验档案']]
  let route=ids[0]||''
  $('nav').insertAdjacentHTML('afterbegin',pages.map(([k,label])=>btn(label,"go('6/"+k+"')",view==6&&route===k?'active':'')).join(''))
  if(view==6){crumb.innerText=pages.find(x=>x[0]===route)?.[1]||'实验中心'
