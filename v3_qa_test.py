@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
-import json,time,urllib.request as u
-root='http://127.0.0.1:8767/'
+import os,json,time,urllib.request as u
+root='http://127.0.0.1:'+os.getenv('LAB_PORT','8768')+'/'
 with sync_playwright() as w:
  b=w.chromium.launch(channel='chrome')
  p=b.new_page(viewport={'width':1440,'height':1000})
@@ -12,7 +12,7 @@ with sync_playwright() as w:
  p.fill('#num3','1')
  p.press('#num3','Tab')
  p.wait_for_timeout(500)
- p.screenshot(path='output/v3/new.png')
+ p.screenshot(path='.v3/regression/new.png')
  p.get_by_text('开始真实评测').click()
  p.wait_for_selector('#labHistory')
  for i in range(100):
@@ -35,7 +35,7 @@ with sync_playwright() as w:
  p.wait_for_selector('#rows3 .row')
  p.locator('#rows3 .row').first.click()
  p.wait_for_function("document.querySelector('#zoom3 img').naturalWidth>0")
- p.screenshot(path='output/v3/control-proof.png')
+ p.screenshot(path='.v3/regression/control-proof.png')
  assert not errors,errors
  print('PASS controlled QA, screenshot+DOM, review persists, overlay')
  b.close()

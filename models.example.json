@@ -1,0 +1,19 @@
+{
+  "LocalVision": {
+    "provider": "OpenAI Compatible",
+    "max_tokens": 64,
+    "temperature": 0,
+    "timeout": 45,
+    "base": "http://127.0.0.1:11434/v1",
+    "model": "your-vision-model",
+    "revision": "",
+    "env": "LAB_VISION_KEY",
+    "enabled": false,
+    "allow": [],
+    "limit": 3,
+    "fixed": false,
+    "date": "",
+    "price": null,
+    "budget": 0
+  }
+}

@@ -45,6 +45,50 @@ def install(app,home,jobs,lock,models,denial):
    for sid,features in read(out/'features.json').items():catalogue[sid]['features']=features
  configs={k:v for k,v in models.items() if not v.get('demo') and k not in [*versions,'Hybrid']}
  names={**versions,**{k:v.get('revision') for k,v in configs.items()}}
+ cloud_state={}
+ def cloud_info(k):
+  from commercial import checks,ledger,providers
+  from v3_store import connect
+  data=checks(k)
+  state=cloud_state.get(k,'尚未实测')
+  records=[]
+  for sid in ('Dev50B','Dev51B','Dev52B'):
+   path=Path('state/paid')/(k+'-'+sid+'.json')
+   if not path.exists():continue
+   saved=read(path)
+   if saved.get('model')!=data['model']:continue
+   row=saved['result']
+   records.append(dict(id=sid,hit=row['hit'],ms=row.get('ms')))
+  if ledger.is_file():
+   try:
+    with connect(ledger) as db:
+     if db.execute('select 1 from hold where batch=? limit 1',(k,)).fetchone():
+      data['issues'].append('账本已有记录，禁止重复扣费')
+   except Exception:data['issues'].append('无法确认历史预留')
+  running=state in ('排队','运行中')
+  if records and not running:state=f'已记录 {len(records)}/3 题'
+  return dict(**data,provider=k,records=records,state=state,running=running,
+              ready=not running and not data['issues'] and not records)
+ def cloud_action(x):
+  from commercial import providers,run
+  if x['op']=='cloudStatus':return [cloud_info(k) for k in providers]
+  k=x.get('provider')
+  if not isinstance(k,str) or k not in providers:raise HTTPException(400,'未知渠道')
+  d=cloud_info(k)
+  if (not d['ready'] or x.get('confirm') is not True or type(x.get('amount')) is not int
+      or x['amount']!=d['worst'] or x.get('model')!=d['model']):
+   raise HTTPException(409,'请重新检查授权、预留上限和模型')
+  cloud_state[k]='排队'
+  def execute_cloud():
+   with lock:cloud_state[k]='运行中'
+   try:
+    run(k)
+   except Exception:
+    with lock:cloud_state[k]='试测中断，请核对本地账本与供应商记录'
+   else:
+    with lock:cloud_state[k]='已完成'
+  jobs.put(execute_cloud)
+  return True
  def enqueue(r):
   def task():execute(r)
   def recover(reason):
@@ -66,6 +110,7 @@ def install(app,home,jobs,lock,models,denial):
   return runs.get(k) or frozen[k]
  def info(model):
   if model in configs:return denial(configs[model],0,0)
+  if model=='GoClick' and not Path('.click/Scripts/python.exe').is_file():return '需恢复推理环境'
   if not Path({'GoClick':'.weights/click/model.safetensors','RapidOCR':'.vision/Scripts/python.exe','SmolVLM':'.weights/llama/llama-server.exe'}[model]).exists():return '需恢复模型'
   return ''
  def select(x):
@@ -153,6 +198,7 @@ def install(app,home,jobs,lock,models,denial):
  def act(x:dict):
   with lock:
    op=x['op']
+   if op in ('cloudStatus','cloudStart'):return cloud_action(x)
    if op=='check':
     from commercial import checks,providers
     return [checks(m) for m in providers]

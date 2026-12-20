@@ -1,0 +1,506 @@
+{
+ "b37c1b2aa8ae658a4b0c21ed42f5aa3db7a5fe7341f4d0626716bdb016054e30": {
+  "scene": "数据分析",
+  "host": "echarts.apache.org",
+  "targets": [
+   {
+    "kind": "分类入口",
+    "name": "Scatter in the left sidebar",
+    "box": [
+     0,
+     185,
+     200,
+     227
+    ]
+   },
+   {
+    "kind": "开关",
+    "name": "Dark Mode switch",
+    "box": [
+     1198,
+     84,
+     1244,
+     109
+    ]
+   },
+   {
+    "kind": "图表卡片",
+    "name": "Basic area chart preview in the first row",
+    "box": [
+     797,
+     153,
+     1055,
+     346
+    ]
+   },
+   {
+    "kind": "图标",
+    "name": "GitHub logo in the upper right",
+    "box": [
+     1328,
+     10,
+     1355,
+     38
+    ]
+   },
+   {
+    "kind": "导航菜单",
+    "name": "Download menu in the top navigation",
+    "box": [
+     353,
+     2,
+     445,
+     48
+    ]
+   }
+  ]
+ },
+ "72e4fc4b5c2cbb16c758e910a82314525c4d66b3da86cebd02fadc1e7c2bb8a0": {
+  "scene": "金融服务",
+  "host": "www.xe.com",
+  "targets": [
+   {
+    "kind": "选项卡",
+    "name": "Convert",
+    "box": [
+     687,
+     565,
+     921,
+     626
+    ]
+   },
+   {
+    "kind": "按钮",
+    "name": "Register",
+    "box": [
+     1190,
+     113,
+     1284,
+     155
+    ]
+   },
+   {
+    "kind": "下拉框",
+    "name": "USD currency selector",
+    "box": [
+     458,
+     758,
+     597,
+     823
+    ]
+   },
+   {
+    "kind": "输入框",
+    "name": "amount field displaying $1.00",
+    "box": [
+     656,
+     758,
+     910,
+     823
+    ]
+   },
+   {
+    "kind": "图标",
+    "name": "XE logo at top left",
+    "box": [
+     80,
+     113,
+     135,
+     157
+    ]
+   }
+  ]
+ },
+ "1e9f3125cc85e3c6d43187f4fd1d8bd453f28f403cfa83ccdb1faa9f67370519": {
+  "scene": "办公协作",
+  "host": "excalidraw.com",
+  "targets": [
+   {
+    "kind": "按钮",
+    "name": "Share",
+    "box": [
+     1248,
+     15,
+     1303,
+     53
+    ]
+   },
+   {
+    "kind": "工具图标",
+    "name": "rectangle tool in the top toolbar",
+    "box": [
+     544,
+     19,
+     582,
+     55
+    ]
+   },
+   {
+    "kind": "缩放控件",
+    "name": "100% zoom indicator",
+    "box": [
+     36,
+     788,
+     72,
+     825
+    ]
+   },
+   {
+    "kind": "导航菜单",
+    "name": "hamburger menu at top left",
+    "box": [
+     15,
+     15,
+     52,
+     52
+    ]
+   },
+   {
+    "kind": "操作入口",
+    "name": "Open beside the folder icon in the center",
+    "box": [
+     540,
+     422,
+     626,
+     452
+    ]
+   }
+  ]
+ },
+ "96ca16f3022b48cc1f17e14451cab1b8a207cc0d003bf70cd0ed7c615cc20e5c": {
+  "scene": "AI创作",
+  "host": "www.bing.com",
+  "targets": [
+   {
+    "kind": "选项卡",
+    "name": "Videos in the top navigation",
+    "box": [
+     689,
+     11,
+     755,
+     42
+    ]
+   },
+   {
+    "kind": "图标",
+    "name": "plus sign for adding an image to the prompt",
+    "box": [
+     383,
+     187,
+     448,
+     252
+    ]
+   },
+   {
+    "kind": "输入框",
+    "name": "prompt field saying Describe the image you want to create",
+    "box": [
+     456,
+     181,
+     1137,
+     250
+    ]
+   },
+   {
+    "kind": "下拉框",
+    "name": "Aspect Ratio selector",
+    "box": [
+     382,
+     273,
+     525,
+     307
+    ]
+   },
+   {
+    "kind": "按钮",
+    "name": "disabled Generate button",
+    "box": [
+     1082,
+     271,
+     1166,
+     311
+    ]
+   }
+  ]
+ },
+ "fe318084e9783d4234d48d64bc2a07de6f5026992f7b86a2c8b8b762965d0f8f": {
+  "scene": "搜索资讯",
+  "host": "www.nasa.gov",
+  "targets": [
+   {
+    "kind": "导航菜单",
+    "name": "Multimedia",
+    "box": [
+     1055,
+     19,
+     1204,
+     69
+    ]
+   },
+   {
+    "kind": "输入框",
+    "name": "Search field",
+    "box": [
+     160,
+     29,
+     361,
+     61
+    ]
+   },
+   {
+    "kind": "图标",
+    "name": "NASA logo centered in the black header",
+    "box": [
+     645,
+     15,
+     704,
+     71
+    ]
+   },
+   {
+    "kind": "箭头控件",
+    "name": "red right arrow on the white event row",
+    "box": [
+     1286,
+     241,
+     1320,
+     275
+    ]
+   },
+   {
+    "kind": "按钮",
+    "name": "red International Space Station button",
+    "box": [
+     25,
+     752,
+     357,
+     798
+    ]
+   }
+  ]
+ },
+ "2ffe0a91ca195f99da92a6b6c9830cb0e6c480a3704af44b18f82f32828c87d0": {
+  "scene": "购物来源",
+  "host": "www.apple.com",
+  "targets": [
+   {
+    "kind": "导航菜单",
+    "name": "iPhone in the topmost navigation bar",
+    "box": [
+     427,
+     2,
+     481,
+     42
+    ]
+   },
+   {
+    "kind": "图标",
+    "name": "shopping bag icon at the top right",
+    "box": [
+     1152,
+     4,
+     1183,
+     38
+    ]
+   },
+   {
+    "kind": "商品缩略图",
+    "name": "AirPods product image in the horizontal category row",
+    "box": [
+     1005,
+     378,
+     1116,
+     470
+    ]
+   },
+   {
+    "kind": "文字链接",
+    "name": "Find an Apple Store",
+    "box": [
+     1105,
+     279,
+     1257,
+     309
+    ]
+   },
+   {
+    "kind": "商品卡片",
+    "name": "blue Apple Watch Series 12 product card",
+    "box": [
+     532,
+     655,
+     946,
+     836
+    ]
+   }
+  ]
+ },
+ "1a3775a5559ff1812b276da1ae7d981d4b93582f727a334e95dee5feb2d722d9": {
+  "scene": "工具来源",
+  "host": "www.openstreetmap.org",
+  "targets": [
+   {
+    "kind": "导航菜单",
+    "name": "Export",
+    "box": [
+     357,
+     11,
+     414,
+     44
+    ]
+   },
+   {
+    "kind": "输入框",
+    "name": "Search field at top left",
+    "box": [
+     10,
+     63,
+     176,
+     97
+    ]
+   },
+   {
+    "kind": "缩放控件",
+    "name": "plus zoom button on the right map toolbar",
+    "box": [
+     1326,
+     65,
+     1366,
+     107
+    ]
+   },
+   {
+    "kind": "图标",
+    "name": "map layers icon on the right toolbar",
+    "box": [
+     1326,
+     197,
+     1366,
+     239
+    ]
+   },
+   {
+    "kind": "按钮",
+    "name": "Start Mapping",
+    "box": [
+     179,
+     431,
+     334,
+     470
+    ]
+   }
+  ]
+ },
+ "ff928340d2b946af0bf12e2bceae9b08d819a73d9ec3db5dae4646fcbbf560ee": {
+  "scene": "后台管理",
+  "host": "github.com",
+  "targets": [
+   {
+    "kind": "侧栏入口",
+    "name": "Assigned to me",
+    "box": [
+     15,
+     218,
+     238,
+     250
+    ]
+   },
+   {
+    "kind": "按钮",
+    "name": "New issue",
+    "box": [
+     1250,
+     191,
+     1343,
+     225
+    ]
+   },
+   {
+    "kind": "输入框",
+    "name": "issue filter field showing is:issue state:open",
+    "box": [
+     282,
+     323,
+     1341,
+     359
+    ]
+   },
+   {
+    "kind": "下拉框",
+    "name": "Labels dropdown in the table header",
+    "box": [
+     794,
+     378,
+     866,
+     414
+    ]
+   },
+   {
+    "kind": "图标",
+    "name": "GitHub logo at top left",
+    "box": [
+     13,
+     17,
+     52,
+     53
+    ]
+   }
+  ]
+ },
+ "7a74d5863170fa03b97c80ca67caac5d4db1b0f03fabb02e00a53f9ac65d4b16": {
+  "scene": "论坛来源",
+  "host": "discuss.python.org",
+  "targets": [
+   {
+    "kind": "选项卡",
+    "name": "Latest",
+    "box": [
+     462,
+     69,
+     527,
+     103
+    ]
+   },
+   {
+    "kind": "按钮",
+    "name": "Log In",
+    "box": [
+     1019,
+     10,
+     1099,
+     42
+    ]
+   },
+   {
+    "kind": "图标",
+    "name": "magnifying glass in the top right",
+    "box": [
+     1149,
+     10,
+     1183,
+     42
+    ]
+   },
+   {
+    "kind": "下拉框",
+    "name": "Tags dropdown next to Categories",
+    "box": [
+     263,
+     67,
+     336,
+     105
+    ]
+   },
+   {
+    "kind": "分类入口",
+    "name": "Python Help in the first category row",
+    "box": [
+     151,
+     164,
+     279,
+     195
+    ]
+   }
+  ]
+ }
+}

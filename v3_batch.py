@@ -1,5 +1,7 @@
 import subprocess,sys,json,time,os,hashlib,contextlib,threading,queue
 from pathlib import Path
+from contextvars import ContextVar
+shared_click=ContextVar('shared_click',default=False)
 def read(p):return json.loads(Path(p).read_text(encoding='utf8'))
 def save(p,d):
  p=Path(p);p.parent.mkdir(exist_ok=True,parents=True)
@@ -16,21 +18,22 @@ class Worker:
  def __init__(self,m):self.m=m;self.proc=None
  def close(self):
   if self.proc:
-   self.proc.stdin.close()
+   with contextlib.suppress(OSError):self.proc.stdin.close()
    try:self.proc.wait(15)
    except subprocess.TimeoutExpired:self.proc.terminate()
    self.log.close()
- def run(self,t,use=True):
+ def run(self,t,use=True,timeout=240):
   m=self.m;f=Path('.v3/cache',key(m,t)+'.json')
   if use and f.exists():return read(f),True
   if self.proc is None:
    exe={'RapidOCR':'.vision','GoClick':'.click','SmolVLM':'.lab'}[m]+'/Scripts/python.exe'
    self.log=open('.v3/'+m+'.log','a',encoding='utf8')
-   self.proc=subprocess.Popen([exe,'-u','v3_engine.py',m],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.log,text=True,encoding='utf8',env={**os.environ,'PYTHONUTF8':'1'})
+   script='pro_click.py' if m=='GoClick' and shared_click.get() else 'v3_engine.py'
+   self.proc=subprocess.Popen([exe,'-u',script,m],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.log,text=True,encoding='utf8',env={**os.environ,'PYTHONUTF8':'1'})
   self.proc.stdin.write(json.dumps(t)+'\n');self.proc.stdin.flush()
   result=queue.Queue()
   threading.Thread(target=lambda:result.put(self.proc.stdout.readline()),daemon=True).start()
-  try:line=result.get(timeout=240)
+  try:line=result.get(timeout=timeout)
   except queue.Empty:
    self.proc.terminate()
    raise TimeoutError()

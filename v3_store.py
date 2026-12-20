@@ -2,7 +2,7 @@ from pathlib import Path
 import sqlite3,time,json,hashlib,os,socket,urllib.request,contextlib
 from fastapi import HTTPException
 def identity():
- return hashlib.sha256((str(Path.cwd())+' M4 '+str(os.environ.get('LAB_STATE','state'))).encode()).hexdigest()
+ return hashlib.sha256((str(Path.cwd())+' M5 '+str(os.environ.get('LAB_STATE','state'))).encode()).hexdigest()
 @contextlib.contextmanager
 def connect(f):
  with contextlib.closing(sqlite3.connect(f,timeout=5)) as db:
@@ -22,7 +22,7 @@ def install(app,home):
  f=home/'reviews.db'
  migrate(f)
  @app.get('/health')
- def health():return {'workspace':identity(),'version':4}
+ def health():return {'workspace':identity(),'version':5}
  @app.post('/review')
  def review(x:dict):
   scope=x.get('scope')

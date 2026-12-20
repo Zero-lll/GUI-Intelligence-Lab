@@ -1,0 +1,3403 @@
+[
+ {
+  "id": "R00496a1c",
+  "scene": "数据分析",
+  "host": "www.gapminder.org",
+  "url": "https://www.gapminder.org/tools/",
+  "sha": "9616c90597430d7815a0207246202e85439208e6f4ab56fe768dde1b42af733c",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible OPTIONS control",
+    [
+     1134,
+     740,
+     1192,
+     797
+    ]
+   ]
+  },
+  "media": "5b07a93848161a6efd206a271a3da83caaa691054147b4cd9f6beab33926539b"
+ },
+ {
+  "id": "R81bada21",
+  "scene": "金融服务",
+  "host": "www.xe.com",
+  "url": "https://www.xe.com/currencyconverter/",
+  "sha": "b2929c1f3ee7f8ce3b17eea6b66b83860b3378ff7f3b73628f5f96e8352fcaed",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Convert control",
+    [
+     687,
+     571,
+     920,
+     618
+    ]
+   ]
+  },
+  "media": "72e4fc4b5c2cbb16c758e910a82314525c4d66b3da86cebd02fadc1e7c2bb8a0"
+ },
+ {
+  "id": "R85794320",
+  "scene": "办公协作",
+  "host": "excalidraw.com",
+  "url": "https://excalidraw.com/",
+  "sha": "4cfc63d1126bf94907bbf686294665e006bffe9c2ab798707e0f577157431a4c",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Share control",
+    [
+     1248,
+     16,
+     1302,
+     52
+    ]
+   ]
+  },
+  "media": "1e9f3125cc85e3c6d43187f4fd1d8bd453f28f403cfa83ccdb1faa9f67370519"
+ },
+ {
+  "id": "Rb897f314",
+  "scene": "AI创作",
+  "host": "www.bing.com",
+  "url": "https://www.bing.com/images/create",
+  "sha": "c4d7e8f0e839371b438b18c46a0bc1286ac90c9be0850107b599cda49f0ddf84",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Videos control",
+    [
+     689,
+     11,
+     756,
+     41
+    ]
+   ]
+  },
+  "media": "96ca16f3022b48cc1f17e14451cab1b8a207cc0d003bf70cd0ed7c615cc20e5c"
+ },
+ {
+  "id": "R1c0e60a2",
+  "scene": "搜索资讯",
+  "host": "www.nasa.gov",
+  "url": "https://www.nasa.gov/",
+  "sha": "57dd6299d0ef2647c84534a4efb16f9438afaa1c4d1d0ff76ecc5d39f397127e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Multimedia control",
+    [
+     1056,
+     20,
+     1205,
+     69
+    ]
+   ]
+  },
+  "media": "fe318084e9783d4234d48d64bc2a07de6f5026992f7b86a2c8b8b762965d0f8f"
+ },
+ {
+  "id": "R17f9f2c9",
+  "scene": "购物来源",
+  "host": "www.apple.com",
+  "url": "https://www.apple.com/store",
+  "sha": "c6fe3483f11796a3bbae33dbce116319149e9cbce0e6ac7299dffc2bdfd21b1d",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible iPhone control",
+    [
+     426,
+     0,
+     480,
+     44
+    ]
+   ]
+  },
+  "media": "2ffe0a91ca195f99da92a6b6c9830cb0e6c480a3704af44b18f82f32828c87d0"
+ },
+ {
+  "id": "R8ca8987a",
+  "scene": "工具来源",
+  "host": "www.openstreetmap.org",
+  "url": "https://www.openstreetmap.org/",
+  "sha": "f32a6817d83b11414ddca142ad09d258fb652fb38f7d53adf462855d713fcbf3",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Export control",
+    [
+     358,
+     13,
+     410,
+     42
+    ]
+   ]
+  },
+  "media": "1a3775a5559ff1812b276da1ae7d981d4b93582f727a334e95dee5feb2d722d9"
+ },
+ {
+  "id": "Rbcaf8e56",
+  "scene": "后台管理",
+  "host": "github.com",
+  "url": "https://github.com/microsoft/vscode/issues",
+  "sha": "af760df61ae937b10fe5fdbb16c909327c11e9bbd07f70cf860139035b5d0fd5",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Assigned to me control",
+    [
+     16,
+     216,
+     239,
+     248
+    ]
+   ]
+  },
+  "media": "ff928340d2b946af0bf12e2bceae9b08d819a73d9ec3db5dae4646fcbbf560ee"
+ },
+ {
+  "id": "R97fe7bf1",
+  "scene": "论坛来源",
+  "host": "discuss.python.org",
+  "url": "https://discuss.python.org/",
+  "sha": "8de37784a4ffca6d8ed1ba8509a13d35c3c3562d5d44dbfe2f4c04d10fd1c94b",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Latest control",
+    [
+     462,
+     68,
+     526,
+     104
+    ]
+   ]
+  },
+  "media": "7a74d5863170fa03b97c80ca67caac5d4db1b0f03fabb02e00a53f9ac65d4b16"
+ },
+ {
+  "id": "Rbfd8aa0e",
+  "scene": "数据分析",
+  "host": "www.chartjs.org",
+  "url": "https://www.chartjs.org/docs/latest/samples/bar/vertical.html",
+  "sha": "8ef30fdb635c53c0aabfbea1c623ded245d25a10f50dee702c60cd897b4f6a91",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Floating Bars control",
+    [
+     28,
+     219,
+     319,
+     251
+    ]
+   ]
+  },
+  "media": "99574e1d88c18444ce3d3f3a88f558c3988b0b8a28c3ed719c531fb8d8dad883"
+ },
+ {
+  "id": "R5752c33f",
+  "scene": "数据分析",
+  "host": "observablehq.com",
+  "url": "https://observablehq.com/plot/",
+  "sha": "35b2e8a8d1d5c9b607b641d689d85e270eb612aa7525dc0f37b2773adb4dc866",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started control",
+    [
+     107,
+     480,
+     225,
+     520
+    ]
+   ]
+  },
+  "media": "79c25a2b2f6f641a43ab54730e5d8d46123f2ce5d102dd37bd75d30f14207899"
+ },
+ {
+  "id": "R7f1d92a4",
+  "scene": "数据分析",
+  "host": "echarts.apache.org",
+  "url": "https://echarts.apache.org/examples/en/index.html",
+  "sha": "6f1b35e8fbf98cca43a9d649b7c930e9fc5afefe69c79ff02ec6c3331aba2ba5",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Scatter control",
+    [
+     0,
+     185,
+     200,
+     230
+    ]
+   ]
+  },
+  "media": "b37c1b2aa8ae658a4b0c21ed42f5aa3db7a5fe7341f4d0626716bdb016054e30"
+ },
+ {
+  "id": "R83aaa258",
+  "scene": "数据分析",
+  "host": "plotly.com",
+  "url": "https://plotly.com/python/line-charts/",
+  "sha": "3f272140e6d2eb6662cda8d60c7cc1490de83846f31064c71d5d311eafa6cfe2",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Download Studio control",
+    [
+     549,
+     12,
+     697,
+     48
+    ]
+   ]
+  },
+  "media": "81d5638dab9514a9292b38daad425f470e1d024529e688d4d2ab57ab4c822f93"
+ },
+ {
+  "id": "R78021bd9",
+  "scene": "金融服务",
+  "host": "www.ecb.europa.eu",
+  "url": "https://www.ecb.europa.eu/home/html/index.en.html",
+  "sha": "83e822d064be924f4b378a437cec4ca111e4b83dd5c392e375b909c938b70e04",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Statistics control",
+    [
+     531,
+     124,
+     646,
+     180
+    ]
+   ]
+  },
+  "media": "220ec8a1c61f938997319319e62ffefa92916391cec0df2c783a373b6121c0da"
+ },
+ {
+  "id": "R7669c846",
+  "scene": "AI创作",
+  "host": "www.canva.com",
+  "url": "https://www.canva.com/ai-image-generator/",
+  "sha": "00d03ff2b291f662ebb38a4098db234906f68b70c964b7ebd2c0b3c28701c8fc",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Education control",
+    [
+     753,
+     24,
+     838,
+     56
+    ]
+   ]
+  },
+  "media": "19d351d3189c4894e475c3133d8c03673dc233c70483520ab2d539f0cda82062"
+ },
+ {
+  "id": "R042d877c",
+  "scene": "办公协作",
+  "host": "www.overleaf.com",
+  "url": "https://www.overleaf.com/",
+  "sha": "81b43b6bf92254e0790c603a1770de2b99fa055da6749aa3af430c77518e0836",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Templates control",
+    [
+     776,
+     16,
+     887,
+     52
+    ]
+   ]
+  },
+  "media": "a1fe1fdc8ae137187d8d112075d7a6edbcb81b60b8464e0aa88317cfb78180bc"
+ },
+ {
+  "id": "R5d5635bf",
+  "scene": "办公协作",
+  "host": "www.drawio.com",
+  "url": "https://www.drawio.com/",
+  "sha": "42b186f28abdfc05a9f7a180710c37cb043398d4af16ff70c6ed9fc52ba5538b",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Start Diagramming control",
+    [
+     137,
+     494,
+     326,
+     542
+    ]
+   ]
+  },
+  "media": "fe55cde7d5ee11b68d15c2b7b7bdf7d1975159859842b8b2ab4698b1f0fd6809"
+ },
+ {
+  "id": "Rb04d19f2",
+  "scene": "办公协作",
+  "host": "www.notion.com",
+  "url": "https://www.notion.com/",
+  "sha": "5e4972d7b3c2fc612fde46d889e7b8da14a35fa0654fc183845a629293af296b",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Pricing control",
+    [
+     968,
+     16,
+     1037,
+     48
+    ]
+   ]
+  },
+  "media": "3e3c632123252bf5cdff6015fe0a7d437d4e6e4269f2f2d88a2cdfa65e7611cc"
+ },
+ {
+  "id": "R80df8c76",
+  "scene": "办公协作",
+  "host": "www.libreoffice.org",
+  "url": "https://www.libreoffice.org/",
+  "sha": "c861e8ee9b88c06e2fb0b71ed84ef30240fb00643860889d49fee4929d8e534d",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Community control",
+    [
+     683,
+     165,
+     779,
+     208
+    ]
+   ]
+  },
+  "media": "6f2d68d4328425c872a66169a0982bfddcd549879289c31b783d2c1c47cec151"
+ },
+ {
+  "id": "Rc3d835cd",
+  "scene": "办公协作",
+  "host": "www.zotero.org",
+  "url": "https://www.zotero.org/",
+  "sha": "c0d3a0138a35e939d8ca52eb39397644dd11de12f7d8060830d81a5d69109afe",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Forums control",
+    [
+     833,
+     24,
+     919,
+     72
+    ]
+   ]
+  },
+  "media": "961d5cddff76d11fa2c58e9d5f44a69137f469d99931148ac5487f44328ebf7e"
+ },
+ {
+  "id": "R9a9d50ec",
+  "scene": "搜索资讯",
+  "host": "www.wikipedia.org",
+  "url": "https://www.wikipedia.org/",
+  "sha": "ac66d525862a7e7b4c8293fae30842b6e908a2d7f3da03912eaa2daf3b83a6e0",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible English control",
+    [
+     472,
+     137,
+     628,
+     183
+    ]
+   ]
+  },
+  "media": "b9801b75307b317da511b01021c5fe72d38d83c0e3e144a13562260332b4cf29"
+ },
+ {
+  "id": "R0f63a2a5",
+  "scene": "搜索资讯",
+  "host": "news.ycombinator.com",
+  "url": "https://news.ycombinator.com/",
+  "sha": "d6a17f9408f3b06e67e1271617e75dd6ad87fd7d1edb058c22ebe648256351f7",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible jobs control",
+    [
+     499,
+     12,
+     527,
+     28
+    ]
+   ]
+  },
+  "media": "9367bef94f7d46edc1fe790a1140ea89170faf24ced9975b12c2a941e242d824"
+ },
+ {
+  "id": "R78e6c575",
+  "scene": "搜索资讯",
+  "host": "www.bbc.com",
+  "url": "https://www.bbc.com/news",
+  "sha": "b48f5ab1445d98c5158bcf9d59b2a69e4cd38aa2ca1ed6ec7e8b21cff120ccc7",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Technology control",
+    [
+     539,
+     81,
+     631,
+     123
+    ]
+   ]
+  },
+  "media": "7de9cd165765ad1b025c71fdd474296fa2a835762f04aabfff38a1fe9e22be9f"
+ },
+ {
+  "id": "Rf26d1e40",
+  "scene": "搜索资讯",
+  "host": "developer.mozilla.org",
+  "url": "https://developer.mozilla.org/en-US/",
+  "sha": "326a11e6917a733e50c364e2e922a409ebacc8202ca6b50a29247a90d5204757",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Blog control",
+    [
+     1010,
+     106,
+     1066,
+     142
+    ]
+   ]
+  },
+  "media": "f8d589dc305b87bf0983a6bcb55000a968a82690db28a95db9767b86deace33e"
+ },
+ {
+  "id": "R873756fb",
+  "scene": "工具来源",
+  "host": "www.photopea.com",
+  "url": "https://www.photopea.com/",
+  "sha": "214e5d48ee32a53b0536e9d3a250cf991ad8dfd1109ba1e8c2fea414d6a29a1e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Templates control",
+    [
+     414,
+     23,
+     483,
+     44
+    ]
+   ]
+  },
+  "media": "f42215039a4f36496d772125e64adcfc651f413f96c22b738c9fbed43d9596c4"
+ },
+ {
+  "id": "R1ab5308c",
+  "scene": "AI创作",
+  "host": "pika.art",
+  "url": "https://pika.art",
+  "sha": "5226957c84a0804cbe7528420928128dc41d021f6230140043bde2c24848d2da",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible AI Video control",
+    [
+     358,
+     24,
+     430,
+     72
+    ]
+   ]
+  },
+  "media": "156ce2539f69850f6c77c638d30fd8d2370f1e320c45e688fa6f5ff2af2be44e"
+ },
+ {
+  "id": "Rb52f2ca5",
+  "scene": "AI创作",
+  "host": "fal.ai",
+  "url": "https://fal.ai/models",
+  "sha": "579370b8aa4b7c671eac34b5570e3ca16c48d0345f032062b43dd0809c86bac3",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Try it now! control",
+    [
+     32,
+     460,
+     133,
+     496
+    ]
+   ]
+  },
+  "media": "20382e3fcd48558198eec39a3507c271790bf568b177ee4e04d0e4957a6dc30a"
+ },
+ {
+  "id": "R170a1fb1",
+  "scene": "办公协作",
+  "host": "www.zoom.com",
+  "url": "https://zoom.us",
+  "sha": "cb03233f185c9becbd43b0b86040f6e2723ffcf583c87d4065b9baa9956f064e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Contact Sales control",
+    [
+     1019,
+     16,
+     1155,
+     62
+    ]
+   ]
+  },
+  "media": "f0337f3fb62c9162a24a65d1cd285580cdd14e20d1f6207a5704c458355ad29b"
+ },
+ {
+  "id": "R5773d7fb",
+  "scene": "AI创作",
+  "host": "suno.com",
+  "url": "https://suno.com",
+  "sha": "45c6f4a69be21b36f37b1d9c3c64e598e716e23e5910e7be6ea75a7f9a4d5b2a",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Advanced control",
+    [
+     368,
+     539,
+     476,
+     575
+    ]
+   ]
+  },
+  "media": "d6bd2e79e39dbfded6d168ae0893ddafc21650aefbf590f36e64bb165e6cf744"
+ },
+ {
+  "id": "R2fa51f9d",
+  "scene": "数据分析",
+  "host": "data.gov",
+  "url": "https://data.gov",
+  "sha": "923109b54ee5f1975ea5f924e1bdf27afa4c98031dbafe1d42c03261dfee7dd3",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Search control",
+    [
+     595,
+     441,
+     677,
+     473
+    ]
+   ]
+  },
+  "media": "46ae3db78be42a6c31b52f91ce59ee26caac5763c1599fe6aaccb1859e498c91"
+ },
+ {
+  "id": "Rf1ec2932",
+  "scene": "数据分析",
+  "host": "d3js.org",
+  "url": "https://d3js.org",
+  "sha": "bc5b3219b1bb7e40e9657a92dcc76b047b6e0ccfa4dc7eb928bfeecbb2ced7b5",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started control",
+    [
+     107,
+     452,
+     223,
+     492
+    ]
+   ]
+  },
+  "media": "0aa0d8093988450e970ae8c0740d78aac35ef2cb569ecebf5945dc9a55d86572"
+ },
+ {
+  "id": "Ra04bfcfa",
+  "scene": "办公协作",
+  "host": "miro.com",
+  "url": "https://miro.com",
+  "sha": "c86197f86359daf78d12adba2f4c81d2050267aebdaf9bf3306d61c2ddbc7379",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Contact sales control",
+    [
+     1049,
+     17,
+     1166,
+     55
+    ]
+   ]
+  },
+  "media": "ab29edfb0fc563c9813e33db7716ab030b1d454134c0de99e89e6a2b9bf5abbb"
+ },
+ {
+  "id": "R2c5aaa20",
+  "scene": "数据分析",
+  "host": "bokeh.org",
+  "url": "https://bokeh.org",
+  "sha": "393bcd5cb80c0f597de1da56cab40042dba67be55810ae87141483058a593203",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started → control",
+    [
+     73,
+     581,
+     237,
+     631
+    ]
+   ]
+  },
+  "media": "0021050a1918ad78792970b5b64200165f172a81623f7a89f043e33afb260e42"
+ },
+ {
+  "id": "R6aa46af0",
+  "scene": "办公协作",
+  "host": "slack.com",
+  "url": "https://slack.com",
+  "sha": "445038a7f634b807e81046f728c1dc5bbc39e837aac5ddc01f81e61fad924632",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible FIND YOUR SUBSCRIPTION control",
+    [
+     626,
+     312,
+     926,
+     369
+    ]
+   ]
+  },
+  "media": "5dc3db1b36869ee778e3aad38155ffdeb4bc3dce26ed001f8416617ebf69401b"
+ },
+ {
+  "id": "R7d07f28b",
+  "scene": "办公协作",
+  "host": "asana.com",
+  "url": "https://asana.com",
+  "sha": "cb51831bdeb8a6a35cee53751b671af86165341e1eb0d98a993cf86a97ca3f03",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Google control",
+    [
+     414,
+     318,
+     679,
+     387
+    ]
+   ]
+  },
+  "media": "e50e21b78a22c246f2062c700f334de2ec9f19917c8a05531e6c83ebcd9f4b71"
+ },
+ {
+  "id": "R004735af",
+  "scene": "办公协作",
+  "host": "hackmd.io",
+  "url": "https://hackmd.io",
+  "sha": "39fe3ecf2ab0a81248393c16b37c2d7180dcf9ffbcb6bed1307410e81c4a2894",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Resources control",
+    [
+     692,
+     0,
+     811,
+     60
+    ]
+   ]
+  },
+  "media": "5988677dbe57bf9d7b0a1f5046edea7669ccc9b330289d802b8d32712f7d4066"
+ },
+ {
+  "id": "Rf7a436a3",
+  "scene": "搜索资讯",
+  "host": "arxiv.org",
+  "url": "https://arxiv.org",
+  "sha": "3f69eb59c91c42f64b9173f885526fa25f579a197aa4d75b139130e55eb9ab87",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Form Interface control",
+    [
+     380,
+     181,
+     482,
+     202
+    ]
+   ]
+  },
+  "media": "ab1fb0d0076678e7bcdae78e505ae8362f0fdec5f7f59c000cd281ca50f87157"
+ },
+ {
+  "id": "R9ababc9a",
+  "scene": "金融服务",
+  "host": "stripe.com",
+  "url": "https://stripe.com",
+  "sha": "b5e1d45e863ee1c7550306fc19982571ea9229fbb914c7f1e5639e98b4bdf946",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started control",
+    [
+     171,
+     498,
+     312,
+     546
+    ]
+   ]
+  },
+  "media": "ecaed11354d0e4b29c2e7090d15aad91368aadd6b396dadb1f8682bd1e242341"
+ },
+ {
+  "id": "R540ee2b5",
+  "scene": "金融服务",
+  "host": "www.xe.com",
+  "url": "https://www.xe.com/currencycharts/",
+  "sha": "b8ad5c655abbd7d18a83dd13e005c5a50358234243f29edcdd428f1f97fc99b6",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible View chart control",
+    [
+     1021,
+     675,
+     1163,
+     729
+    ]
+   ]
+  },
+  "media": "ec298a7be70025330667a8472ee3965e0bca245fb622ac78dbf43600298d106d"
+ },
+ {
+  "id": "Rf6e5962d",
+  "scene": "金融服务",
+  "host": "www.boc.cn",
+  "url": "https://www.boc.cn/pbservice/",
+  "sha": "802a7f625a08064346cd4f9d1b2a8f530431e43b846571a6da469acca5870175",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 个人结构性存款 control",
+    [
+     214,
+     746,
+     368,
+     787
+    ]
+   ]
+  },
+  "media": "23185344e91cb0bc739772667fab6d62fd48198e4686bedad85c4e8066752787"
+ },
+ {
+  "id": "Raa530f09",
+  "scene": "办公协作",
+  "host": "monday.com",
+  "url": "https://monday.com",
+  "sha": "9a92a35a4d4cfa49f50d10700152bd5f76706fec543b0e5b98a9a3189a5b99d1",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Marketing control",
+    [
+     40,
+     391,
+     156,
+     423
+    ]
+   ]
+  },
+  "media": "0d97d610baba4ec3d065ce8a2c107320fcebb19a2b96a11f3ac78ccb87c0596f"
+ },
+ {
+  "id": "Rfeefb091",
+  "scene": "搜索资讯",
+  "host": "www.so.com",
+  "url": "https://www.so.com",
+  "sha": "63f09e3691ac71e9b8aa0f48b87d78a1b43bb93e4d0670586931cc552859e775",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 常山北明 +1.09% control",
+    [
+     125,
+     723,
+     261,
+     772
+    ]
+   ]
+  },
+  "media": "f79eec777776ebee2b44e27f7631b496a17adfa4ff30c9b157a49b4d81ba8a7d"
+ },
+ {
+  "id": "Rcd546cd0",
+  "scene": "搜索资讯",
+  "host": "www.dw.com",
+  "url": "https://www.dw.com/en/",
+  "sha": "1df650abd13eeca8d55ff63b236015946436d5a547a465fd81c349b956c45427",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Latest audio control",
+    [
+     1003,
+     25,
+     1141,
+     45
+    ]
+   ]
+  },
+  "media": "0ccf0bbe74147673d9ce35dcefe3c43fba936dca964200bd2286544f5898d1e5"
+ },
+ {
+  "id": "R059e772d",
+  "scene": "AI创作",
+  "host": "www.krea.ai",
+  "url": "https://www.krea.ai",
+  "sha": "bf4fcc1ecccea7b1183d6a02861c4fb0bc734fdc43670315bff7800c3f21c4b2",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Enhancer control",
+    [
+     60,
+     203,
+     331,
+     243
+    ]
+   ]
+  },
+  "media": "649af2045b241835522ef8b70e2faf1ef0c29db4f6c6c7c09e2312f37a9b97d6"
+ },
+ {
+  "id": "R4a589501",
+  "scene": "AI创作",
+  "host": "picsart.com",
+  "url": "https://picsart.com/ai-image-generator/",
+  "sha": "02d3eef447712d288157a65d77f53e9582ff26bbb5b697041a2fb36e2374a831",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Inspire me control",
+    [
+     895,
+     646,
+     1009,
+     686
+    ]
+   ]
+  },
+  "media": "b2c718db50221b3719458559cf83e599ed416d5c9c044980ac5a595a23784fc0"
+ },
+ {
+  "id": "R97a07e7d",
+  "scene": "AI创作",
+  "host": "www.veed.io",
+  "url": "https://www.veed.io/tools/ai-video",
+  "sha": "2c92391cd804e0c7b63cd8142d7a7f72e42dd47218335a220dca273e38c9b931",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Create Video Now control",
+    [
+     604,
+     321,
+     762,
+     361
+    ]
+   ]
+  },
+  "media": "780f9cef76c489248cbc4bf845b6dfbe1f209f7b2007f3f9145832aa5a7393c7"
+ },
+ {
+  "id": "R715d7607",
+  "scene": "AI创作",
+  "host": "clipdrop.co",
+  "url": "https://clipdrop.co",
+  "sha": "ccc7e117b7a2afb67154ff9aa47213f57b9fb5b6a3ae82fd2f7e62f7aca09a36",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Sign-in / Sign-up control",
+    [
+     1157,
+     10,
+     1307,
+     50
+    ]
+   ]
+  },
+  "media": "ec0a1c3f95a26aef83c3e9211dfa75baef9a7a87e43fa97d1d6db5c2af9a43b6"
+ },
+ {
+  "id": "R0aea8e66",
+  "scene": "AI创作",
+  "host": "ideogram.ai",
+  "url": "https://ideogram.ai",
+  "sha": "91453c9f965e4b54b62a6d2d37f60f623f9272b34aab029ae4adb84c7464c959",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Models & Tools control",
+    [
+     338,
+     31,
+     457,
+     49
+    ]
+   ]
+  },
+  "media": "25c5bca088abdb1b96405144b33e6d5ec32639b3989de6797b10e38cf71b15b2"
+ },
+ {
+  "id": "R3ed9b634",
+  "scene": "AI创作",
+  "host": "lumalabs.ai",
+  "url": "https://lumalabs.ai/dream-machine",
+  "sha": "2da6b984c20ddb047322fa63cf73942b4e72a12006679bd4dadb6ba183b1c069",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Try for free control",
+    [
+     505,
+     607,
+     661,
+     655
+    ]
+   ]
+  },
+  "media": "0474672721549796ceba77ca25748df1ab1f6e6e927cec0f591616a623b2debc"
+ },
+ {
+  "id": "R27afcf82",
+  "scene": "AI创作",
+  "host": "www.aiva.ai",
+  "url": "https://www.aiva.ai",
+  "sha": "d8bb01ef99c3065760b436bbf4c776744635f149c8a42d0d7ed832f0c5745d79",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Create a free account control",
+    [
+     569,
+     438,
+     797,
+     487
+    ]
+   ]
+  },
+  "media": "cc7b4402dfd617cba8c9a2cc007a24b51dd628b14db54b8ee52b60ebcc3221f6"
+ },
+ {
+  "id": "Rbde2a3ca",
+  "scene": "金融服务",
+  "host": "www1.ccb.com",
+  "url": "https://www.ccb.com",
+  "sha": "aff4a2cf3f25180105fc2799a353627d37c6d64dff09cab9c663afdacbabb488",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 存贷及银行卡 control",
+    [
+     679,
+     124,
+     815,
+     170
+    ]
+   ]
+  },
+  "media": "db96c3a1636fb8c0c1deec0a061b1eff04839736ce899f8516c499482cf5acd2"
+ },
+ {
+  "id": "Rbf804b15",
+  "scene": "金融服务",
+  "host": "www.szse.cn",
+  "url": "https://www.szse.cn",
+  "sha": "5b240968ac6d2ae448761ab05421c274111e5ee1b89a1373f1ea71532c1fde27",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 我的定制 control",
+    [
+     1117,
+     130,
+     1273,
+     183
+    ]
+   ]
+  },
+  "media": "e48a99020018ba86cf82be907ff8dc935f43c1e81801ad03ce6f65c87485f72d"
+ },
+ {
+  "id": "R8b2f2288",
+  "scene": "金融服务",
+  "host": "www.bis.org",
+  "url": "https://www.bis.org",
+  "sha": "14e8c9656a871c4f289c2457ce49c7599065ab2cbf3496af994c8ed3337fb560",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Media & events control",
+    [
+     990,
+     25,
+     1110,
+     50
+    ]
+   ]
+  },
+  "media": "b9864f3fcbede83cd5a19e0c81d4e4e44c77115302f5b3e4d4e8996eeb4579f7"
+ },
+ {
+  "id": "Rb64244f1",
+  "scene": "金融服务",
+  "host": "www.adb.org",
+  "url": "https://www.adb.org",
+  "sha": "e11f0558db9a8dd7f4f9f38023ad209c4fb92284e5bb6634781b4b8bc3b79e3e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible LEARN MORE control",
+    [
+     145,
+     460,
+     270,
+     501
+    ]
+   ]
+  },
+  "media": "7cc97d4d1b5fd123da919eb2244e437684ab5c9ef0b66c724562d58da2353470"
+ },
+ {
+  "id": "R6d3c0bcd",
+  "scene": "数据分析",
+  "host": "grafana.com",
+  "url": "https://grafana.com",
+  "sha": "8520bee8d808548bddb3f8ddb8656e3305d98cdbfc76def1fc303b4af1957365",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started free control",
+    [
+     456,
+     404,
+     657,
+     452
+    ]
+   ]
+  },
+  "media": "401ef70d30cf030ed0ea7a4727f790b2c1e2897fbbb050cc5e735f4bce9ab20c"
+ },
+ {
+  "id": "R8af3e289",
+  "scene": "数据分析",
+  "host": "www.who.int",
+  "url": "https://www.who.int/data",
+  "sha": "b6f51ab60cbd46bede7fa8b64069cc5c54014ade5e4cfb7171f38c26dfaf3f77",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Health topics control",
+    [
+     30,
+     122,
+     198,
+     178
+    ]
+   ]
+  },
+  "media": "78e3faeafe3cf0aa7258cdd899b6f2b774ce89ef2aaf1bc882ba65403ead4137"
+ },
+ {
+  "id": "Re9881016",
+  "scene": "数据分析",
+  "host": "www.kff.org",
+  "url": "https://www.kff.org",
+  "sha": "37b1f3f045f59b84f7967b46c513072392892ce8f04e0a116c6cf504ea558595",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Donate control",
+    [
+     1091,
+     12,
+     1211,
+     47
+    ]
+   ]
+  },
+  "media": "b273bd6be82da7c75ec572993ad1f3818519bc6dd0de9867b4813758900ad4dc"
+ },
+ {
+  "id": "R31b76a1b",
+  "scene": "办公协作",
+  "host": "www.wps.com",
+  "url": "https://www.wps.com",
+  "sha": "b492c6c4005cddfd7f3a290a7d6fc527e5bc0dc9dc4577cd1f7e899bf81b7f5b",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Explore Tools control",
+    [
+     417,
+     16,
+     535,
+     54
+    ]
+   ]
+  },
+  "media": "b3031de870564c3fbd59f7de72502912db32be05c989e7d61a36df9a5e6131b3"
+ },
+ {
+  "id": "Rcd545f02",
+  "scene": "办公协作",
+  "host": "docs.qq.com",
+  "url": "https://docs.qq.com",
+  "sha": "d3c674c0dccb8f0cc5b0aec68d40ffc683c8fa87f3400aa54eb36826b04261f5",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 立即体验 control",
+    [
+     568,
+     460,
+     797,
+     516
+    ]
+   ]
+  },
+  "media": "bde2b054e2912835298f0550493fb38e4324616ec7781ce8efc9cf96d1e63c57"
+ },
+ {
+  "id": "R9cbed52d",
+  "scene": "办公协作",
+  "host": "discord.com",
+  "url": "https://discord.com",
+  "sha": "57b4e4f929b6770417ee909bc3d3575f0623e3a08b478058dd22dbbadec4f575",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Download for Windows control",
+    [
+     379,
+     656,
+     664,
+     712
+    ]
+   ]
+  },
+  "media": "baac2852c02b165286380197eb84511e4fe257597a4cb55d2c4b0fd487860a6d"
+ },
+ {
+  "id": "R2e8e60c6",
+  "scene": "办公协作",
+  "host": "clickup.com",
+  "url": "https://clickup.com",
+  "sha": "1e68205cd3f8fd8fe6879865f4bea891515ef28cd63dde387f60264a3de4e26b",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get Started. It's FREE control",
+    [
+     143,
+     364,
+     359,
+     416
+    ]
+   ]
+  },
+  "media": "94cf79687d6831fe994327494c17bd8f4abee3a86b036ffc3858ec28ff13720b"
+ },
+ {
+  "id": "R021bc57b",
+  "scene": "办公协作",
+  "host": "obsidian.md",
+  "url": "https://obsidian.md",
+  "sha": "8455967f027cd9d13e3feefcc81332c41287873755e7d16e541a0a089def4bed",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible More platforms control",
+    [
+     447,
+     422,
+     581,
+     450
+    ]
+   ]
+  },
+  "media": "51e9d069f217623214de66344f1f469741b179ae2a507c644ed5a3572d3fa1f1"
+ },
+ {
+  "id": "R1f74d9cb",
+  "scene": "搜索资讯",
+  "host": "news.qq.com",
+  "url": "https://news.qq.com",
+  "sha": "ee52e27d03f2ba7f51b75bf1c1aba3eee5b94d00e917570e52bf077fb2545f3b",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 北京市十六区政府新一届区长、副区长名单 control",
+    [
+     353,
+     761,
+     618,
+     805
+    ]
+   ]
+  },
+  "media": "1040d7fc22d813d0953b832986f879e51cd04efa92a3fa46321c3aa8c95137aa"
+ },
+ {
+  "id": "R4b808887",
+  "scene": "搜索资讯",
+  "host": "edition.cnn.com",
+  "url": "https://www.cnn.com",
+  "sha": "3d3d339d8b07c97d574e02d09c78b653a451156f0b17e9b49410ea2407b232a1",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Entertainment control",
+    [
+     492,
+     276,
+     593,
+     316
+    ]
+   ]
+  },
+  "media": "81c24628832f4878547cdc148f54784e83aef4e5538e0f05b3428c78caf8b35e"
+ },
+ {
+  "id": "R83530a14",
+  "scene": "搜索资讯",
+  "host": "www.npr.org",
+  "url": "https://www.npr.org",
+  "sha": "ec33e36c7dd4d1d90517a38bf647a64929335532c21979edf2706e66d9076d7a",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible POP CULTURE HAPPY HOUR control",
+    [
+     602,
+     694,
+     804,
+     713
+    ]
+   ]
+  },
+  "media": "95fe57c9bfc1613670e1c61d299649dcb8128977a7a70166246621f03a62a072"
+ },
+ {
+  "id": "Rf9465f55",
+  "scene": "搜索资讯",
+  "host": "www.bbc.com",
+  "url": "https://www.bbc.com/sport",
+  "sha": "57a046dfb9917f96d2c209c91d10d90bb9bad5c704a13835f04954327d65f97a",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible World Darts control",
+    [
+     331,
+     163,
+     437,
+     201
+    ]
+   ]
+  },
+  "media": "a2035a0cadc629d7a3fe778c67a0cb23b01bfe535826afea39c80eb658cf7728"
+ },
+ {
+  "id": "R203bbc27",
+  "scene": "搜索资讯",
+  "host": "www.bbc.com",
+  "url": "https://www.bbc.com/weather",
+  "sha": "39e4be1c048fe780d9a8158948e3676e4fc68dda866649e2f54dec591c08bfa3",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible San José , Clear Sky control",
+    [
+     220,
+     705,
+     335,
+     737
+    ]
+   ]
+  },
+  "media": "008ce5dbc9b8a3a275b6e0691c547dd762f3ceda4b2071d495520e483f5d30c6"
+ },
+ {
+  "id": "R5e3eaffa",
+  "scene": "AI创作",
+  "host": "www.opus.pro",
+  "url": "https://www.opus.pro",
+  "sha": "dae5fabb13a20b2ef8f33617e41b96046f77bafa598569dbcfb61cff4a5ec912",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get free clips control",
+    [
+     353,
+     546,
+     481,
+     594
+    ]
+   ]
+  },
+  "media": "6d68ea1a2210e5565a8083b3a387edb7d67ea4a48081188287c11501e99b11b1"
+ },
+ {
+  "id": "R4b2367da",
+  "scene": "金融服务",
+  "host": "www.citi.com",
+  "url": "https://www.citi.com",
+  "sha": "6652f90a3054d0e85056915b67edfb35799ee89ad841f6b9d8bdf73c4b0703bd",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Sign On control",
+    [
+     901,
+     404,
+     1225,
+     444
+    ]
+   ]
+  },
+  "media": "e544b918cecc4f102bcb1956096a37ae34d5e1f321358beced58b2785e3505fd"
+ },
+ {
+  "id": "R0877d02e",
+  "scene": "金融服务",
+  "host": "www.gold.org",
+  "url": "https://www.gold.org",
+  "sha": "3f3d3ed190746759f3b0f0800550cdfa5353d559ddda2bc804b7e16e81f73581",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Industry Standards control",
+    [
+     391,
+     172,
+     535,
+     232
+    ]
+   ]
+  },
+  "media": "db083ead66942ecc5144d974e0f3732f77f94204dfab7350669fbc1239df4f90"
+ },
+ {
+  "id": "R1e314f3d",
+  "scene": "数据分析",
+  "host": "streamlit.io",
+  "url": "https://streamlit.io",
+  "sha": "5666b9fff526ba4f0e9ed3dd9714a6fb11d9491f5da1eadf62e3661e4ce515cd",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started → control",
+    [
+     398,
+     476,
+     556,
+     528
+    ]
+   ]
+  },
+  "media": "c74966b9fcfe1f498e3876f61f9d1482d2298c37d4ad111107306e9bfb547065"
+ },
+ {
+  "id": "R42b24eaf",
+  "scene": "数据分析",
+  "host": "www.qlik.com",
+  "url": "https://www.qlik.com",
+  "sha": "076ee2d0958b58aee988b59418314ff46015bfcef059341d19ada35ac6e20396",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Why Qlik? control",
+    [
+     276,
+     584,
+     423,
+     638
+    ]
+   ]
+  },
+  "media": "a8fce7ceb7cd4c96d1289ebbf69d63a810ef83856dec4d46351a6e7d22ff310a"
+ },
+ {
+  "id": "R5fe11fe6",
+  "scene": "办公协作",
+  "host": "basecamp.com",
+  "url": "https://basecamp.com",
+  "sha": "877c63975c82b7ead5b6d10f3e2e3d0760f917873b596a691f87e7d41f757773",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Works with AI agents control",
+    [
+     495,
+     112,
+     636,
+     130
+    ]
+   ]
+  },
+  "media": "74fb738964b147ff52949211f5e53073ba42d4dc7108605b5115bf9506261570"
+ },
+ {
+  "id": "Rc36fccef",
+  "scene": "办公协作",
+  "host": "www.zoho.com",
+  "url": "https://www.zoho.com/office/",
+  "sha": "69704da57992dbc41e2eb5703028d041c7ad15ab575a0df720b8c90bd79ee6d0",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Try Zoho Office today control",
+    [
+     113,
+     530,
+     349,
+     582
+    ]
+   ]
+  },
+  "media": "ed8ec5dda5ef610c3334a35b575f706de01f0564ea5d5acfe14d2b785794b0e3"
+ },
+ {
+  "id": "R16859c51",
+  "scene": "办公协作",
+  "host": "etherpad.org",
+  "url": "https://etherpad.org",
+  "sha": "a4ebe1a6e2021c56637742022e51540db00316b40858061c3df11367a2c5efd6",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Windows control",
+    [
+     782,
+     352,
+     980,
+     392
+    ]
+   ]
+  },
+  "media": "903825e1c44cfde7a630688ce1b1663d60ed9a9f50b89d7428a410950c928555"
+ },
+ {
+  "id": "R07b9152b",
+  "scene": "办公协作",
+  "host": "smallpdf.com",
+  "url": "https://smallpdf.com",
+  "sha": "8f976277bb6ae3b38f65ddfb06e0109630a45a5f24c4077fa603fcc8e8be1a44",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Start Free Trial control",
+    [
+     48,
+     453,
+     178,
+     493
+    ]
+   ]
+  },
+  "media": "e93d67e2c918f899c2d85c119f78c544f89788c4ab608caddb6f786b88038d0c"
+ },
+ {
+  "id": "Re4198d12",
+  "scene": "办公协作",
+  "host": "calendly.com",
+  "url": "https://calendly.com",
+  "sha": "f3ef72a5ba5a2633f438aa40983b56a029917bbf622613ffc7ea3fc239ee6df5",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started for free control",
+    [
+     1159,
+     10,
+     1318,
+     58
+    ]
+   ]
+  },
+  "media": "b74ff170062e888d35415dcea3443fe9fc2fc500f3e3ca1eb4b86fd98be8a23a"
+ },
+ {
+  "id": "Rac64a54d",
+  "scene": "搜索资讯",
+  "host": "www.bing.com",
+  "url": "https://www.bing.com/news",
+  "sha": "e590f24f6272850f3280f34a1fa7cbcb109292f7c04f5c3da70c9f253dfbd443",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Feedback control",
+    [
+     1247,
+     792,
+     1354,
+     830
+    ]
+   ]
+  },
+  "media": "d7363d98a7d44f305f112b42969ceb278aedb76a476f21b56c036abfecf33f60"
+ },
+ {
+  "id": "R2795dde1",
+  "scene": "搜索资讯",
+  "host": "www.sohu.com",
+  "url": "https://www.sohu.com",
+  "sha": "675e68763b75430fb3d55a473da87f76e115165ffbafa6f72a9d7ce79ebf8eae",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 网络监督专区欢迎监督如实举报 control",
+    [
+     1129,
+     215,
+     1273,
+     262
+    ]
+   ]
+  },
+  "media": "6770b1c030c8aa1795f13fca2e0c9a464113d07b716539959c12b9ea544d8b90"
+ },
+ {
+  "id": "Rfbc6826e",
+  "scene": "搜索资讯",
+  "host": "www.cctv.com",
+  "url": "https://www.cctv.com",
+  "sha": "60f9730ef1686999a0749e2dbb908740edfbdeb003bdcb445427a6816f412e0b",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 习主席的迈阿密时间 control",
+    [
+     530,
+     121,
+     836,
+     159
+    ]
+   ]
+  },
+  "media": "16d4c9dfee981e64e25a1e4ee0e5b7574e3ba909529608a91899dbf7a2a3c28f"
+ },
+ {
+  "id": "R2d3befa7",
+  "scene": "搜索资讯",
+  "host": "www.cnet.com",
+  "url": "https://www.cnet.com",
+  "sha": "64fd5432006dcfb08b5df0b78a453e490289ebba4cedfcaf3b9408e5b819c68e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 100 Days of Holiday control",
+    [
+     96,
+     335,
+     237,
+     363
+    ]
+   ]
+  },
+  "media": "0f2de841597f0ce82773c2e6f4b58224220c93f4a3333b63ef45d71bce4a6a0d"
+ },
+ {
+  "id": "R03f1f6d0",
+  "scene": "搜索资讯",
+  "host": "www.nasa.gov",
+  "url": "https://www.nasa.gov/news/",
+  "sha": "98188e5b5a058ab788be693df2f0f902c9bade63d173a90254c20262230e681b",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Explore control",
+    [
+     16,
+     21,
+     145,
+     70
+    ]
+   ]
+  },
+  "media": "31f8d9d0454fd70c3c5f6b62705657f707e525d0d76417f22e2ef449aa3d5e5e"
+ },
+ {
+  "id": "R30ed8330",
+  "scene": "AI创作",
+  "host": "www.canva.com",
+  "url": "https://www.canva.com/ai-art-generator/",
+  "sha": "1c1189dbee43620e3cf1b7dd3a6bce9ef13ce3ca8d5ba4d9700ef9a0203fdc4d",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Create AI Art control",
+    [
+     551,
+     502,
+     671,
+     542
+    ]
+   ]
+  },
+  "media": "9d38e3211cdee1b4ad1e358545e1e79f9a215067dea506cffe52f07e54f67eea"
+ },
+ {
+  "id": "Rd14c0bce",
+  "scene": "AI创作",
+  "host": "www.fotor.com",
+  "url": "https://www.fotor.com/ai-image-generator/",
+  "sha": "7e9176f02a509199acf73808c2dae0ece97fd8fd1877fb63c30567a9aa72102f",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Generate control",
+    [
+     1050,
+     441,
+     1166,
+     477
+    ]
+   ]
+  },
+  "media": "fb31b16c0a1e36c06e8e0aa3d41429bcf189d8149f859f7815fe54e8062168ee"
+ },
+ {
+  "id": "Ra6c2d77b",
+  "scene": "AI创作",
+  "host": "pixlr.com",
+  "url": "https://www.pixlr.com/image-generator/",
+  "sha": "a22459f21251d180f928581c346f47ee23f7fa7e90b9accd6ab572a49879972c",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Pixlr Editor control",
+    [
+     10,
+     143,
+     230,
+     185
+    ]
+   ]
+  },
+  "media": "8fa1e2955ae9e8b0d97fc2e9ae2e573cb375bf9b33e72cd13e9c0dd2a527bb85"
+ },
+ {
+  "id": "Rb9859dcd",
+  "scene": "AI创作",
+  "host": "getimg.ai",
+  "url": "https://www.getimg.ai",
+  "sha": "0e44428e550586d87c9157469227dd3f6000c7cdcf354978cdcdbc21f49edaab",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Start creating now control",
+    [
+     570,
+     450,
+     796,
+     506
+    ]
+   ]
+  },
+  "media": "7597ec179f497186491779e44a4701fce4ecfc0cb94c0d5f9284f881aeea21d8"
+ },
+ {
+  "id": "R54209856",
+  "scene": "AI创作",
+  "host": "elevenlabs.io",
+  "url": "https://elevenlabs.io",
+  "sha": "527042a8fb2984228ecc3009216b5de786e035550219e0f9152a55264bde160e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Contact sales control",
+    [
+     199,
+     344,
+     342,
+     388
+    ]
+   ]
+  },
+  "media": "e6537a8f62dc3bddb3549804c503865ac2defea1d6d887800fd8f5da2acd0bfb"
+ },
+ {
+  "id": "Rdc8808d9",
+  "scene": "AI创作",
+  "host": "www.jasper.ai",
+  "url": "https://www.jasper.ai",
+  "sha": "2f1d86fdd2023f37b52ecf446872bafb1de26f77c1a940e84a079371ad08786c",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Resources control",
+    [
+     639,
+     26,
+     738,
+     54
+    ]
+   ]
+  },
+  "media": "5239be4b2910623d353d864c4cc11139cd8085143dcf05c5be3efd8a3576a3a1"
+ },
+ {
+  "id": "Rd6ea284c",
+  "scene": "AI创作",
+  "host": "www.seaart.ai",
+  "url": "https://www.seaart.ai",
+  "sha": "8bfef8b3cf12ef622a78e54eae030a9a3b2547350445fd1c307f5420f1416e8c",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Create Image control",
+    [
+     99,
+     327,
+     260,
+     365
+    ]
+   ]
+  },
+  "media": "34e272ab4223af60e21ab1e43156becafa21e4a68c1006917a66c51743694664"
+ },
+ {
+  "id": "R6e566567",
+  "scene": "金融服务",
+  "host": "www.chase.com",
+  "url": "https://www.chase.com",
+  "sha": "7665ed21f96c7fe4bd06dafaa6a7c6f65e347ce7f48c2513d3d88d6a4986619d",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Learn more control",
+    [
+     344,
+     433,
+     463,
+     469
+    ]
+   ]
+  },
+  "media": "a5341ad89b2610975165364993583a9ee47cd37ba586a19a9eac9584a47cc46c"
+ },
+ {
+  "id": "Rc157e786",
+  "scene": "金融服务",
+  "host": "www.oanda.com",
+  "url": "https://www.oanda.com/currency-converter/en/",
+  "sha": "8280b8de66b30f1a00f8648c1e010b4f1be481753b0c8dab497b805bb88cf459",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Online trading control",
+    [
+     1107,
+     419,
+     1268,
+     461
+    ]
+   ]
+  },
+  "media": "b3ef369e3e062c168625de9c7666b1ab9706f6745fd33abf398a24dc15e6da49"
+ },
+ {
+  "id": "R5eaa76fe",
+  "scene": "金融服务",
+  "host": "www.boj.or.jp",
+  "url": "https://www.boj.or.jp/en/",
+  "sha": "76b37c209aa6e010ebae7e26eaa6763fff2da1e5ba7ba6522623e6b7a3a06623",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible About the Bank control",
+    [
+     5,
+     436,
+     276,
+     520
+    ]
+   ]
+  },
+  "media": "8b7c7317aa7de7b9831aea607083c7bb74a221e28ccdd758d94f4a9e189b3def"
+ },
+ {
+  "id": "R39bc948a",
+  "scene": "办公协作",
+  "host": "www.yuque.com",
+  "url": "https://www.yuque.com",
+  "sha": "303181c62afd74cd3b2a8f919fc56c5ceeafa6855ede5afd885dde04622f84b2",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 个人免费使用 control",
+    [
+     113,
+     585,
+     311,
+     642
+    ]
+   ]
+  },
+  "media": "fed22529d0d2def512cdfea27165ad0a43737fecac2c18d6287573286df5bd36"
+ },
+ {
+  "id": "Rc0c745b1",
+  "scene": "办公协作",
+  "host": "www.figma.com",
+  "url": "https://www.figma.com/figjam/",
+  "sha": "f239abdddc8e2a04bfb78098ece8f21107a1e213a5d60ad6284c9e92601d19c2",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Try FigJam for free control",
+    [
+     57,
+     390,
+     244,
+     437
+    ]
+   ]
+  },
+  "media": "125db6f8be42bdc5ed0407dde11a0db0c8634bd7b8e33dfad98002c706a5a3e9"
+ },
+ {
+  "id": "Rd932d858",
+  "scene": "办公协作",
+  "host": "www.canva.com",
+  "url": "https://www.canva.com/presentations/",
+  "sha": "5328b911bba0d7c0a4e4ef949c16c93ee24b3374a1cf13fddfc72bac0a6ca2ff",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Create a presentation control",
+    [
+     581,
+     436,
+     785,
+     476
+    ]
+   ]
+  },
+  "media": "bce59ebe582a4567de3db567537e3b987ee6752b1c20a1e701d7d1bcf528167d"
+ },
+ {
+  "id": "R98feda2b",
+  "scene": "搜索资讯",
+  "host": "www.ifeng.com",
+  "url": "https://www.ifeng.com",
+  "sha": "f3c89e04048f4ca9fb90b46555d3bee60e1f575d24e7b635ce5c5eae48aa9b0e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 泽连斯基最忌惮的那个人，杀回来了 control",
+    [
+     63,
+     647,
+     346,
+     671
+    ]
+   ]
+  },
+  "media": "de4652a51d50126ec9320e556fc611a5fd866f306830678ccf02ea9ebd1d7093"
+ },
+ {
+  "id": "R3bd0cc32",
+  "scene": "搜索资讯",
+  "host": "www.wired.com",
+  "url": "https://www.wired.com",
+  "sha": "0935e82230d90aeeb02336a7623ac5a39c2a4d058ebf685bfd2b6000606246f9",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible THE WIRED APP IS HERE control",
+    [
+     522,
+     0,
+     702,
+     40
+    ]
+   ]
+  },
+  "media": "4d025cf00e7e50a95bbf373ef3a741ea73b7e87ebe2f91894698ce10a299caaa"
+ },
+ {
+  "id": "Rd3158a1d",
+  "scene": "搜索资讯",
+  "host": "www.space.com",
+  "url": "https://www.space.com",
+  "sha": "54d7fb3af816a6607c0c1ba63d58ff620e77c6bb3a577d32f0135f339ea19c54",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible LATEST NEWS control",
+    [
+     900,
+     503,
+     1020,
+     526
+    ]
+   ]
+  },
+  "media": "b64f0bc6be67af1fbd1dc7d698d47423aeaecef7f2717b98f326f6e2c7a6de6f"
+ },
+ {
+  "id": "Ra649a50f",
+  "scene": "AI创作",
+  "host": "www.artguru.ai",
+  "url": "https://www.artguru.ai",
+  "sha": "66e03785cf71dbaf752726b00d266ecb344a5334990607abad395edea2f07d4d",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Enhance now control",
+    [
+     512,
+     742,
+     752,
+     798
+    ]
+   ]
+  },
+  "media": "a61931837752766236cbbcbe56229c901e8374de19513652c7acb988d6eb8f6d"
+ },
+ {
+  "id": "R8d56c886",
+  "scene": "AI创作",
+  "host": "www.heygen.com",
+  "url": "https://www.heygen.com",
+  "sha": "04871a4033c82a2ff9f4e912a62caacc52a5b1a43491a845bea8d8c916f04e68",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started for free control",
+    [
+     476,
+     429,
+     678,
+     473
+    ]
+   ]
+  },
+  "media": "3758f027699637ddea8f056af1f1eb39cb75e3bc8538710f6512140f3bcdf770"
+ },
+ {
+  "id": "Re3937266",
+  "scene": "AI创作",
+  "host": "hailuoai.video",
+  "url": "https://hailuoai.video",
+  "sha": "9078d7a3def6ea82314782d9bbd6883fa042fb8738614a3a62318732cbda4be2",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Create control",
+    [
+     1192,
+     439,
+     1285,
+     477
+    ]
+   ]
+  },
+  "media": "5f4dcbbd5c0ffce60b1f91e521684a39c67497a0d8661139d2b59e29e2074e24"
+ },
+ {
+  "id": "Rfe0027ea",
+  "scene": "AI创作",
+  "host": "invideo.io",
+  "url": "https://www.invideo.io",
+  "sha": "43b0812c8f084f023f978da0982ed866235492b48ebaf6101c2d7ccbb560b213",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Start Creating control",
+    [
+     603,
+     425,
+     763,
+     469
+    ]
+   ]
+  },
+  "media": "d7345c74273aeead7534e10f95994bca44dec5725bdda8995442fcbdf9f9e89d"
+ },
+ {
+  "id": "R7c5c57b0",
+  "scene": "金融服务",
+  "host": "www.alipay.com",
+  "url": "https://www.alipay.com",
+  "sha": "92fd2475f037b3bd60a5f95e75b1bad33660e9321c089b42b88034ddeb407a4c",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 我是商家用户 control",
+    [
+     598,
+     387,
+     768,
+     437
+    ]
+   ]
+  },
+  "media": "12b148b235db5640ce24ffc2d0209a1b618c1e19f7f94c6af863ff97d324101b"
+ },
+ {
+  "id": "Rb3afeb8b",
+  "scene": "金融服务",
+  "host": "www.sse.com.cn",
+  "url": "https://www.sse.com.cn",
+  "sha": "d834d0c070952a8ebf1c6d3809605f46ecd46dff1d39337bb569b11af1d57acc",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 第五百三十期新闻发布会 control",
+    [
+     1009,
+     691,
+     1207,
+     709
+    ]
+   ]
+  },
+  "media": "3190e6061d3a44071875695963574ecc687472a644128cf1707dde4e223a1f77"
+ },
+ {
+  "id": "R9fb7275e",
+  "scene": "金融服务",
+  "host": "www.rba.gov.au",
+  "url": "https://www.rba.gov.au",
+  "sha": "5ea90e51277e53d6bb2b6360b1df42ecd5b603ce0fc8dbf855993771ea2c9e04",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Media Releases control",
+    [
+     61,
+     172,
+     210,
+     222
+    ]
+   ]
+  },
+  "media": "e27df466f9130e709e84757bf8af1342f647445906ef73a926dc0c0da2a8754a"
+ },
+ {
+  "id": "Rf9af1c6b",
+  "scene": "金融服务",
+  "host": "www.pbc.gov.cn",
+  "url": "https://www.pbc.gov.cn",
+  "sha": "7d62c9eb1d0cca19c1319909597cc9125b9f382e112c0f63597325a809155329",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 中国人民银行公告〔2026〕第32号 control",
+    [
+     539,
+     301,
+     797,
+     317
+    ]
+   ]
+  },
+  "media": "89bdd04bf5265e70ce41f8296b534e21ad13afd2fb43216dbdab3aa3252ef591"
+ },
+ {
+  "id": "Rdc3b2296",
+  "scene": "数据分析",
+  "host": "huggingface.co",
+  "url": "https://huggingface.co/datasets",
+  "sha": "8c99c5f105e133aada71149e59229a2410fb4c84c332d4acc7124afed4c35f15",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible optimized-parquet control",
+    [
+     59,
+     483,
+     209,
+     511
+    ]
+   ]
+  },
+  "media": "53dcb545546d135b0ba5e8213c43b84999af8050c001b61424898320f9014fbb"
+ },
+ {
+  "id": "R6ad19143",
+  "scene": "数据分析",
+  "host": "data.europa.eu",
+  "url": "https://data.europa.eu/en",
+  "sha": "142cfecf2416c343cca77593d362f48533231652671080f14299ff6c8b1d596a",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible data.europa academy control",
+    [
+     276,
+     206,
+     443,
+     258
+    ]
+   ]
+  },
+  "media": "6bfc8ee7ddc1cd6f488a4fdb4d14401e105dcf2549e85f8de9f4deb86b35b1d1"
+ },
+ {
+  "id": "Ra9c4c458",
+  "scene": "数据分析",
+  "host": "www.census.gov",
+  "url": "https://www.census.gov/data.html",
+  "sha": "8883ac65716fd5730149b8b4a8ee1388bbbe7e610e00293ba4a6fb83639a370c",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Data Release Schedule control",
+    [
+     943,
+     810,
+     1318,
+     834
+    ]
+   ]
+  },
+  "media": "39d851667806bbd4059c8c6a1aea1ef2e0eba26e0a717e3bd4052b2d6012ed0f"
+ },
+ {
+  "id": "R4d3d7ced",
+  "scene": "AI创作",
+  "host": "www.deepl.com",
+  "url": "https://www.deepl.com/write",
+  "sha": "9b3f4e2257a7799d3d501085021e2daa10ee18d2bbf8b65b1fa7c65851b3777a",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Start free trial control",
+    [
+     1087,
+     11,
+     1218,
+     51
+    ]
+   ]
+  },
+  "media": "73540f33117e5736d975c175330b23bb189f7229106035e399a4451d96aa0292"
+ },
+ {
+  "id": "Rbc5c3283",
+  "scene": "搜索资讯",
+  "host": "www.baidu.com",
+  "url": "https://www.baidu.com",
+  "sha": "d4db0464fd9e901130aaa95956bc0827d94be31382b8724f6cc09f4e23de65a3",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 5女子坐绿皮车劝阻吸烟被列车长驳回 control",
+    [
+     692,
+     468,
+     1059,
+     504
+    ]
+   ]
+  },
+  "media": "aede6c6bbaad47a065362401a732ad825026adf123ea4b25be97eb2f3ad2b696"
+ },
+ {
+  "id": "Raddc685b",
+  "scene": "数据分析",
+  "host": "vega.github.io",
+  "url": "https://vega.github.io/vega-lite/examples/",
+  "sha": "730c29cc76b463cb00d665c6e583faedf10a311a47a58b71bd7d4ff0f811cd5f",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible embed documentation control",
+    [
+     298,
+     199,
+     456,
+     216
+    ]
+   ]
+  },
+  "media": "0f7ff42eedf707b0b31f3431461d98d705acab1291228a439411b9e3ed1482e4"
+ },
+ {
+  "id": "Rd8e5d3e2",
+  "scene": "数据分析",
+  "host": "matplotlib.org",
+  "url": "https://matplotlib.org/stable/gallery/index.html",
+  "sha": "a5ad8c36763347c286807cba3be72b79e439c45af9a6d58bb2f3eb5eccba26c5",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible external resources control",
+    [
+     817,
+     311,
+     945,
+     332
+    ]
+   ]
+  },
+  "media": "fd4de2d0c5ecb84ca916505212d4c8b3f6f6ee63cc6779aed4ec386a57f2bcb4"
+ },
+ {
+  "id": "R3292d762",
+  "scene": "办公协作",
+  "host": "workspace.google.com",
+  "url": "https://www.google.com/slides/about/",
+  "sha": "f9bf51ad627f063817bc4f5246a67696c4937a7b244cb94a37f8cff282ce6005",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Google 幻灯片中的 Gemini control",
+    [
+     240,
+     665,
+     449,
+     705
+    ]
+   ]
+  },
+  "media": "a7b86ee4e8548fc84d97e4f6a5c71913f8127e00d399441cf15ea4f5b5ae60aa"
+ },
+ {
+  "id": "R3d5c5436",
+  "scene": "办公协作",
+  "host": "m365.cloud.microsoft",
+  "url": "https://www.office.com",
+  "sha": "93f027b3514887f3c5fb3493d041c0c61b5560d14a43d29f4addaa679ac5a5f7",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Microsoft 365 control",
+    [
+     200,
+     80,
+     352,
+     134
+    ]
+   ]
+  },
+  "media": "76b55e4cea8c8426a0d48f535ca9831d988549a707943ac50a3001e95d85714f"
+ },
+ {
+  "id": "R51047ab7",
+  "scene": "办公协作",
+  "host": "www.notion.com",
+  "url": "https://www.notion.com/product/calendar",
+  "sha": "6b72637f9b06dd4f263a62c5a84b92350a33b6e51bb18407395880d7fe0d8707",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Download for Windows control",
+    [
+     696,
+     464,
+     902,
+     500
+    ]
+   ]
+  },
+  "media": "78b39addf315ad10bd0783bf2138d3a23f98482bc4fc35adec16a10a22b3b5b8"
+ },
+ {
+  "id": "Rac6bb669",
+  "scene": "搜索资讯",
+  "host": "www.google.com.hk",
+  "url": "https://www.google.com",
+  "sha": "b90cb2ddf18024997c8c19738f8debb6e451db86d4022ae10e2a32a33e333095",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Google 搜索 control",
+    [
+     605,
+     467,
+     716,
+     503
+    ]
+   ]
+  },
+  "media": "443a94ad7dd926c878875c827b1f46c3c799f2173220a8ddec46c064d27c2cde"
+ },
+ {
+  "id": "Rc489a87f",
+  "scene": "搜索资讯",
+  "host": "duckduckgo.com",
+  "url": "https://duckduckgo.com",
+  "sha": "d81718abd311b7406d7db1efd9e47ab48d07f4d71471ba5576aaf5daba6aa3ca",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Set As Default Search control",
+    [
+     427,
+     515,
+     643,
+     551
+    ]
+   ]
+  },
+  "media": "20fc879abb700c83551d4ee8efd97b9337ddc0899a5ff2e2b01f1097c8df9e50"
+ },
+ {
+  "id": "Rbe40264b",
+  "scene": "搜索资讯",
+  "host": "www.google.com",
+  "url": "https://www.google.com/search/howsearchworks/",
+  "sha": "a8508215ebe08f080baf36c93fec60269085eb898ac7d1897b65d0221cda8e96",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Our approach control",
+    [
+     283,
+     8,
+     414,
+     56
+    ]
+   ]
+  },
+  "media": "28d910130dc7039ddb728f3c45fdfe6e8f6c76c6964b49cc6d696e9845fb4632"
+ },
+ {
+  "id": "Rff807068",
+  "scene": "搜索资讯",
+  "host": "www.ithome.com",
+  "url": "https://www.ithome.com",
+  "sha": "29d787200d9993ca9e6e1d754e80280731975bad09662a39fc78c1e36d492ee0",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 25321 辆尊界汽车被召回 control",
+    [
+     202,
+     212,
+     581,
+     274
+    ]
+   ]
+  },
+  "media": "7f715d3332096476b042fc8c5b5ad421119bc8610cee03865d81afd2f969717e"
+ },
+ {
+  "id": "R953cda74",
+  "scene": "搜索资讯",
+  "host": "abcnews.com",
+  "url": "https://abcnews.go.com",
+  "sha": "4550e6cf79cc3b122ffe910e280374474e526285c825a14deba02ec520400c1e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Local News control",
+    [
+     448,
+     122,
+     567,
+     162
+    ]
+   ]
+  },
+  "media": "4bd42ab8bab85c6cfc7d374e2d9bb8a52f17633412b5c4cbf5bd59e316fb9017"
+ },
+ {
+  "id": "R06cbaf18",
+  "scene": "搜索资讯",
+  "host": "techcrunch.com",
+  "url": "https://techcrunch.com",
+  "sha": "85764a2ca8a493109c3b346727662b421df99d4be719820c053671ea3358dbd3",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible GADGETS control",
+    [
+     707,
+     610,
+     768,
+     633
+    ]
+   ]
+  },
+  "media": "d1668f92e63543f01ae4956451d711072b66ae8ecc88ea55b3136e18c0ba0649"
+ },
+ {
+  "id": "Ra9c65220",
+  "scene": "AI创作",
+  "host": "www.kapwing.com",
+  "url": "https://www.kapwing.com/ai",
+  "sha": "900dc13f251fa1000d33d51c28112968a947cf63f60db70d1ace0ff271662196",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Edit Video Free control",
+    [
+     523,
+     318,
+     843,
+     384
+    ]
+   ]
+  },
+  "media": "e0a56b7f4c439fdd9db1b9b845880b0beeddd9d7abddc7b05a96a29fec13c703"
+ },
+ {
+  "id": "R95eb056d",
+  "scene": "AI创作",
+  "host": "soundraw.io",
+  "url": "https://www.soundraw.io",
+  "sha": "7f5b572e60a94f320bbd948127e96d131231cd47b84e78085c4bc9d9b279e6ea",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Try it for free control",
+    [
+     583,
+     623,
+     783,
+     691
+    ]
+   ]
+  },
+  "media": "54eda63908228741e4e8fc5807cd0e0a7083a621dba798f24302d11090f3174e"
+ },
+ {
+  "id": "R3e3f98e9",
+  "scene": "AI创作",
+  "host": "www.beatoven.ai",
+  "url": "https://www.beatoven.ai",
+  "sha": "8a8a517f615d7ab2cc6bf5c5e81ea40ce36b88ce2f8bb7c8b0f2507ed9fd1629",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Artists control",
+    [
+     281,
+     40,
+     355,
+     60
+    ]
+   ]
+  },
+  "media": "fd46db9a8464b850db12acef6bc0787051304c52352d8550331610509c31ee8f"
+ },
+ {
+  "id": "R612477f7",
+  "scene": "金融服务",
+  "host": "www.icbc.com.cn",
+  "url": "https://www.icbc.com.cn",
+  "sha": "1cd097d435f67ce4266ae0a47d8b3164a9d7afac8e1630a88145ee3d2e538b3b",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 更多公告 control",
+    [
+     1087,
+     539,
+     1177,
+     579
+    ]
+   ]
+  },
+  "media": "e6ee3d4021b3d24ef9e450cf9febf4cd73c12665352a67375528f877151daadf"
+ },
+ {
+  "id": "Rf89175e8",
+  "scene": "金融服务",
+  "host": "www.abchina.com",
+  "url": "https://www.abchina.com",
+  "sha": "a9069c490f793acb539b642981e61d58c3973ca158e02cb4224526c1181c323c",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 在线办理及费率 control",
+    [
+     240,
+     267,
+     373,
+     325
+    ]
+   ]
+  },
+  "media": "71da7e6df22022f522665dee9090c0629e1e389a6e3552aa1c080326f967c403"
+ },
+ {
+  "id": "R4917a56d",
+  "scene": "金融服务",
+  "host": "www.x-rates.com",
+  "url": "https://www.x-rates.com",
+  "sha": "9560f445bc3be40edf5cce5e4158b2a3fbd9fb5d8e97062f9a489520f94a4549",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get the Currency App control",
+    [
+     508,
+     436,
+     858,
+     492
+    ]
+   ]
+  },
+  "media": "c195f4d5dc988c369f3b55cb9e454944c61958666b59375a3dfb464d913c9446"
+ },
+ {
+  "id": "R8d92ff36",
+  "scene": "金融服务",
+  "host": "www.safe.gov.cn",
+  "url": "https://www.safe.gov.cn",
+  "sha": "7030396d0fd406f13feb23052161cb495154bfb667ebdd9689568e2b4d076c69",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 时政要闻 control",
+    [
+     253,
+     557,
+     345,
+     593
+    ]
+   ]
+  },
+  "media": "3efaa524b5db7fe7bd6a6a84661b7030a5f326265d3c56c74f72a3222d2aed6b"
+ },
+ {
+  "id": "R1e23cc4f",
+  "scene": "数据分析",
+  "host": "www.chartjs.org",
+  "url": "https://www.chartjs.org",
+  "sha": "b9fb18face53e82083df369694298ffaaa1e913e68874fd72e79cc55a2828e34",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get Started control",
+    [
+     353,
+     495,
+     503,
+     545
+    ]
+   ]
+  },
+  "media": "4570618436b7299b6f426f85766604e94e44fe1a135a73ee1a8706293acf133b"
+ },
+ {
+  "id": "R6cad5a91",
+  "scene": "数据分析",
+  "host": "www.alteryx.com",
+  "url": "https://www.alteryx.com",
+  "sha": "3ea8998b285636b8e71d5f8f2e7b5f1cc391111f66aa00126aec2c407bc31f48",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Request a Demo control",
+    [
+     64,
+     613,
+     273,
+     665
+    ]
+   ]
+  },
+  "media": "84bee94d717b7444dcf901ec0be8674edfe79ec6d0311d136b5cfc7e7c268ab9"
+ },
+ {
+  "id": "Rc13ce414",
+  "scene": "办公协作",
+  "host": "workspace.google.com",
+  "url": "https://meet.google.com",
+  "sha": "a1be9519ed84bfdb7bd63a5d61b9ceb673b6245c76fea6c9f44150df12debf29",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Meet 中的 Gemini control",
+    [
+     312,
+     646,
+     464,
+     686
+    ]
+   ]
+  },
+  "media": "3aadf989c1d55e51da9b81731d547a29667101ad3dde8806b41a6e4edccb0d19"
+ },
+ {
+  "id": "R583816bd",
+  "scene": "办公协作",
+  "host": "www.dropbox.com",
+  "url": "https://www.dropbox.com",
+  "sha": "e33952093ceb1596fde99cf0dbe34e9fda52b58e959440a4727c9ee056417a9c",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Try Dropbox free control",
+    [
+     568,
+     568,
+     798,
+     639
+    ]
+   ]
+  },
+  "media": "3d6d6cc8dedbb7e8d444c368726321dad5953425236fe1a88f95e0af31e5c3b9"
+ },
+ {
+  "id": "R3642d57c",
+  "scene": "办公协作",
+  "host": "www.jotform.com",
+  "url": "https://www.jotform.com",
+  "sha": "6ea46b2acfe7328a6b33c259d63ad6330ff4d0a5803e923155d722a47fa2ba35",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible My Workspace control",
+    [
+     377,
+     0,
+     494,
+     64
+    ]
+   ]
+  },
+  "media": "a541ae65dbf88bae8d5acb5bf220df45c84cf896ca41501f36aaf1cb2e855101"
+ },
+ {
+  "id": "Rc053236c",
+  "scene": "搜索资讯",
+  "host": "news.google.com",
+  "url": "https://news.google.com",
+  "sha": "6e3c8b2a27c8e5537d1f7983b27d88b926792133a2b459e2ea55e88f3149d97f",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible See more control",
+    [
+     731,
+     407,
+     835,
+     439
+    ]
+   ]
+  },
+  "media": "bdb55d33dc81382ce0ae023ee60eacbb4a7141b9b28e15c54a486e3198b9a028"
+ },
+ {
+  "id": "Re0a87767",
+  "scene": "搜索资讯",
+  "host": "www.thepaper.cn",
+  "url": "https://www.thepaper.cn",
+  "sha": "998e5b2eec05d66e9a967299c3cc03ec42485a829f50f2043493e95d7c60013d",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 习主席的迈阿密时间 control",
+    [
+     73,
+     170,
+     250,
+     205
+    ]
+   ]
+  },
+  "media": "1c650041ec55bef9d166515081af4b7cd47e01f92766f93c56ee530f6639773f"
+ },
+ {
+  "id": "R4a78c98b",
+  "scene": "搜索资讯",
+  "host": "www.nbcnews.com",
+  "url": "https://www.nbcnews.com",
+  "sha": "6473ba49699d8d8d86d6b9415e65ddcb5a76eb88a9dcdfdbee6d1535f5543267",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible U.S. blockade on Iran control",
+    [
+     334,
+     61,
+     477,
+     102
+    ]
+   ]
+  },
+  "media": "0c8affe7169a0d432766a3725c492f19b65e29ec2f9a1a26835a107f97a09a52"
+ },
+ {
+  "id": "R64f241fb",
+  "scene": "AI创作",
+  "host": "www.descript.com",
+  "url": "https://www.descript.com",
+  "sha": "67079c48da3f0fb878a6e7174fe1800eecdbf00f429e374f59435d5b85984bdd",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started for free control",
+    [
+     578,
+     525,
+     788,
+     581
+    ]
+   ]
+  },
+  "media": "d3292ee5cf95e6b04e10050c6171e4a0d6209ec1d84d16a60a81597583f34034"
+ },
+ {
+  "id": "R2a6b6f09",
+  "scene": "AI创作",
+  "host": "www.synthesia.io",
+  "url": "https://www.synthesia.io",
+  "sha": "595445937304330911841398b0897607e9dfb61c936ffc800736021ee2968a94",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started control",
+    [
+     1164,
+     69,
+     1291,
+     107
+    ]
+   ]
+  },
+  "media": "605350084828df3bcad0dffb2acb660172135469f01e3989aa85f5a49957961a"
+ },
+ {
+  "id": "R3bf8823c",
+  "scene": "金融服务",
+  "host": "www.cmbchina.com",
+  "url": "https://www.cmbchina.com",
+  "sha": "89a260d2659b3c81b1e448f38a0af7a6813d18e6dd65b71098cfc5d93f5c39a0",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 个人银行PC版 control",
+    [
+     1044,
+     216,
+     1254,
+     261
+    ]
+   ]
+  },
+  "media": "58a858dbf6cf04959f4c636d4991624909838ae6002a5129332240719417e813"
+ },
+ {
+  "id": "Rddc98571",
+  "scene": "金融服务",
+  "host": "cn.unionpay.com",
+  "url": "https://www.unionpay.com",
+  "sha": "6fc1ea310c40c84d31eb9be85041f5cca579f48c2cf7b9ff102aa280cb673cac",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 银联国际 control",
+    [
+     903,
+     14,
+     1022,
+     76
+    ]
+   ]
+  },
+  "media": "737b6dda2a0278f25f8c61bab8adfa25b288d20082fb79871e1b3a713b5422e4"
+ },
+ {
+  "id": "Ra8c55de7",
+  "scene": "金融服务",
+  "host": "www.discover.com",
+  "url": "https://www.discover.com",
+  "sha": "01cf635254907d86b39076dcb04e2aa93a781e07496074577d85ba5321477905",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible All Products control",
+    [
+     608,
+     25,
+     744,
+     88
+    ]
+   ]
+  },
+  "media": "8468c3282860afbc91ce69e65202662ec4f6d42eed3c05da70af5d661d4d2dc1"
+ },
+ {
+  "id": "Re72ea032",
+  "scene": "数据分析",
+  "host": "www.metabase.com",
+  "url": "https://www.metabase.com",
+  "sha": "f9eb5e7b418349733151a358499e2870bb569164df9aaa019dca3446b40fdbd4",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Watch the demo control",
+    [
+     1124,
+     471,
+     1307,
+     519
+    ]
+   ]
+  },
+  "media": "62272969e6a1d49d063134384e4b0b7ed7e7f28013bfbe4056583def73ae1a2e"
+ },
+ {
+  "id": "R6c999c7e",
+  "scene": "数据分析",
+  "host": "catalog.data.gov",
+  "url": "https://catalog.data.gov/dataset/",
+  "sha": "81e2085a54ab95d80810bf7f3b6cbe5a322d836e672d8d58e28b78dabe0c4256",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Search control",
+    [
+     870,
+     203,
+     991,
+     244
+    ]
+   ]
+  },
+  "media": "d0ae54ad20fbf12f6df7a9f076acaeec7a759196604543257e730e18deff17d5"
+ },
+ {
+  "id": "Ra7cb0a02",
+  "scene": "数据分析",
+  "host": "www.statista.com",
+  "url": "https://www.statista.com",
+  "sha": "aad3de575eab04de05cd0bd1880d8b38eb2ead303529bc747aa382bed35c4bcb",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Social media usage control",
+    [
+     440,
+     492,
+     584,
+     524
+    ]
+   ]
+  },
+  "media": "de6134f4b9f44951f5e9c43a5d762be6f92286f2e848aa2e70be66bdef3be392"
+ },
+ {
+  "id": "R252cbc8e",
+  "scene": "数据分析",
+  "host": "www.stats.gov.cn",
+  "url": "https://www.stats.gov.cn",
+  "sha": "78f4b70efe1d807efffae5608d6cf21e5e047407c981d4465a42430c5cb35e56",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 首页 control",
+    [
+     119,
+     207,
+     239,
+     277
+    ]
+   ]
+  },
+  "media": "740ef8c6de4eb32dee3e9f56a6be374402ba8407d0020f2c7e1e66403e680303"
+ },
+ {
+  "id": "Rd98374d0",
+  "scene": "办公协作",
+  "host": "www.airtable.com",
+  "url": "https://www.airtable.com",
+  "sha": "78a3e60d1369f48244835e90e356fa8eb8e9c2079236812a38308519e6eb9819",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started for free control",
+    [
+     511,
+     356,
+     704,
+     412
+    ]
+   ]
+  },
+  "media": "84743c2f9b4b7ec07e07bf085d62b2953e433d28d072a51f63ffd0e16b4b7924"
+ },
+ {
+  "id": "R856fa63a",
+  "scene": "办公协作",
+  "host": "www.ilovepdf.com",
+  "url": "https://www.ilovepdf.com",
+  "sha": "701ad9b082cf3b5babd0d47b64bacff3f36787b2d228fc4e4480ee37e035036d",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible COMPRESS PDF control",
+    [
+     421,
+     21,
+     552,
+     39
+    ]
+   ]
+  },
+  "media": "2eafed57445ac8c958cae25fb630f1b734461d2cda8973639ebf01a399ec166a"
+ },
+ {
+  "id": "Ra5707373",
+  "scene": "办公协作",
+  "host": "www.docusign.com",
+  "url": "https://www.docusign.com",
+  "sha": "0c884f188d5d57266d33a3f41cb56d01e37275e5c1f37ef37391fd9d7dd997d1",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get Started control",
+    [
+     860,
+     439,
+     979,
+     500
+    ]
+   ]
+  },
+  "media": "b4344bb9b1f4438d088c22f1b69e01c0de8ff614ebfa47e8e50d65345f76b7c1"
+ },
+ {
+  "id": "R5372f718",
+  "scene": "办公协作",
+  "host": "www.typeform.com",
+  "url": "https://www.typeform.com",
+  "sha": "ce256372a1ceff70f2e874dc8794846baf795bbb74da5d639b50fadcebece01d",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started—it’s free control",
+    [
+     584,
+     505,
+     782,
+     553
+    ]
+   ]
+  },
+  "media": "0ce3d9be1173e7cb1dafe8925540c96bd1a53b1dfc81b991d2ab0bbe4536b2de"
+ },
+ {
+  "id": "R55748c35",
+  "scene": "搜索资讯",
+  "host": "www.theverge.com",
+  "url": "https://www.theverge.com",
+  "sha": "762a1b052e8b1ec917a7cae1763b06896085278c5095679c02d44fc95849d6f1",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Entertainment control",
+    [
+     852,
+     293,
+     1001,
+     341
+    ]
+   ]
+  },
+  "media": "b9cbc8a4380a3efe5cabf68acc7a18d3d2b5695f152e7a3e77e7ae53dacde756"
+ },
+ {
+  "id": "R512b3ece",
+  "scene": "搜索资讯",
+  "host": "www.engadget.com",
+  "url": "https://www.engadget.com",
+  "sha": "c64506714915e46d9765bdb2b6422516fedcc3186f9b5118eb1d97222ef58009",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Smartphones control",
+    [
+     705,
+     420,
+     808,
+     450
+    ]
+   ]
+  },
+  "media": "f91697586c7f5f559845d397b5ba4adac880897febbb64360028b31b6b612aff"
+ },
+ {
+  "id": "Rd71ec714",
+  "scene": "搜索资讯",
+  "host": "en.wikipedia.org",
+  "url": "https://en.wikipedia.org/wiki/Main_Page",
+  "sha": "80ef97e36578a66275a7f87d78b4bf8a7c6bdb7dda3b3921f549f5381e62d157",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Wikipedia control",
+    [
+     585,
+     156,
+     697,
+     184
+    ]
+   ]
+  },
+  "media": "5995a910645b0d83cbdbb24879e82098872e8ce4757f5ec48450f63b47c3ef21"
+ },
+ {
+  "id": "R2531b083",
+  "scene": "搜索资讯",
+  "host": "www.crossref.org",
+  "url": "https://www.crossref.org",
+  "sha": "f909ca8835b28d58a23d2c661a812d493b69c7eb315712a0bb7791dced9454e2",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Search site control",
+    [
+     487,
+     212,
+     675,
+     244
+    ]
+   ]
+  },
+  "media": "b11b0d790814a4bd3ca70e25ae14dca4ab33246b4dde1530549e9d9335e8f302"
+ },
+ {
+  "id": "R54ec4bf1",
+  "scene": "AI创作",
+  "host": "www.grammarly.com",
+  "url": "https://www.grammarly.com/ai-writer",
+  "sha": "ffec00d87dbb3a6256fa133d9da355775004482678d3cc243c1000c0d7d8c548",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Create content control",
+    [
+     97,
+     612,
+     208,
+     644
+    ]
+   ]
+  },
+  "media": "0d38765715126ea42730af27b431ff0b4268f62042eee091cb226ae262a0cc61"
+ },
+ {
+  "id": "R844adf50",
+  "scene": "金融服务",
+  "host": "finance.yahoo.com",
+  "url": "https://finance.yahoo.com",
+  "sha": "81632026bc0f0bcc4b303c1c882216ac0ee6a3db5cdd088fe5516e9d24d26fa5",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible AMZN +2.60% control",
+    [
+     765,
+     749,
+     863,
+     769
+    ]
+   ]
+  },
+  "media": "d52939f66f2abfca28068010bb27a51da96ff873468d30bbbe89f86e16e18b68"
+ },
+ {
+  "id": "R546025fa",
+  "scene": "金融服务",
+  "host": "www.eastmoney.com",
+  "url": "https://www.eastmoney.com",
+  "sha": "0ea028b1e5093c46c11126e0828c95fa101dd14e88dc84cc841ab922362f7635",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 证券交易 control",
+    [
+     980,
+     0,
+     1028,
+     42
+    ]
+   ]
+  },
+  "media": "b06a1afec19aed7cfa81ce098594e00005e424dda9b32c15aa14fdfa84891822"
+ },
+ {
+  "id": "R50ed634f",
+  "scene": "金融服务",
+  "host": "www.ecb.europa.eu",
+  "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+  "sha": "1ffe762b8c9c5a9933669ff88653d2808138ccd78dd38e60dc2ef42f61e6483b",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Statistics control",
+    [
+     531,
+     124,
+     646,
+     180
+    ]
+   ]
+  },
+  "media": "90fada92e975c42e8204187f282e411a9f0a6d9a79913523f559505d90944fce"
+ },
+ {
+  "id": "Re8264bf7",
+  "scene": "金融服务",
+  "host": "coinmarketcap.com",
+  "url": "https://coinmarketcap.com",
+  "sha": "373e2cce3328c87541c67dda2edc2511e1b89b93f314ffdd9fd6bc100e5e5558",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Filters control",
+    [
+     1157,
+     440,
+     1241,
+     472
+    ]
+   ]
+  },
+  "media": "cc622888052ff6a54bdc1a0349c1f1f6113ac67e90832df297f7378fccbd3b16"
+ },
+ {
+  "id": "Rc115af19",
+  "scene": "数据分析",
+  "host": "www.gapminder.org",
+  "url": "https://www.gapminder.org/data/",
+  "sha": "c109052dac0a883c41b56848ad92c82789d643fcfaa0f0ce13254f5b2853d047",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Read more here control",
+    [
+     91,
+     313,
+     238,
+     341
+    ]
+   ]
+  },
+  "media": "df83f06fb5905220d8003c56d3042cc222c2b20fc07fd2bb6478cd2661f6f0f1"
+ },
+ {
+  "id": "R8abf4c42",
+  "scene": "数据分析",
+  "host": "data.stats.gov.cn",
+  "url": "https://data.stats.gov.cn",
+  "sha": "edbe885859e3b37b6e760b1b999418d4e7ad403198700920464e7904bc41c6cc",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 社会消费品零售总额 control",
+    [
+     1101,
+     132,
+     1229,
+     156
+    ]
+   ]
+  },
+  "media": "ab2a2667db5ec58bbbf3f25e2a9901e257cbace661fb087c2b8dfd0bc54451fa"
+ },
+ {
+  "id": "Ra09b6289",
+  "scene": "数据分析",
+  "host": "www.statcan.gc.ca",
+  "url": "https://www.statcan.gc.ca/en/start",
+  "sha": "59d2d091056ce10b2131be00831139c677d5147c773d827e5d2742a19a27897e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Key indicators control",
+    [
+     1112,
+     724,
+     1253,
+     751
+    ]
+   ]
+  },
+  "media": "06766690a2e0bc1a893a125c1b46f7976db1703c83071585dbeff78fa88fbbf0"
+ },
+ {
+  "id": "R51b72e2a",
+  "scene": "数据分析",
+  "host": "population.un.org",
+  "url": "https://population.un.org/wpp/",
+  "sha": "dbd8abb2c1ab3df67ca72b02da180fe83f6ec05a806d02ea5852adb6438b0ce3",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible WPP Home control",
+    [
+     99,
+     164,
+     254,
+     210
+    ]
+   ]
+  },
+  "media": "b5c9d46045556e8d8ef6269694455e39c94648dc58b55f0c833efc0d3b786b41"
+ },
+ {
+  "id": "Rd93c5a96",
+  "scene": "数据分析",
+  "host": "trends.google.com",
+  "url": "https://trends.google.com/trends/",
+  "sha": "139f09e3e9763050812cfe173db1fb9cc88f356b359f62428704361ab3317171",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Trending now control",
+    [
+     423,
+     14,
+     542,
+     50
+    ]
+   ]
+  },
+  "media": "c4948e4d5d735a4ec4b3e9b419d0a0fa074b6c057d4bfae692f0189fb76a6f92"
+ },
+ {
+  "id": "R1fa835f9",
+  "scene": "数据分析",
+  "host": "www.r-project.org",
+  "url": "https://www.r-project.org",
+  "sha": "e1503bfe009eea92bf1ffc583ad0fa3c153fc171d98c41e3aaf5893edfbc257e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible News on BlueSky control",
+    [
+     406,
+     550,
+     547,
+     592
+    ]
+   ]
+  },
+  "media": "314e3197abd47ae30dd75c2a718251517d81b78bef05203d64a4da2b3a338e74"
+ },
+ {
+  "id": "Rcc9597ce",
+  "scene": "AI创作",
+  "host": "www.artbreeder.com",
+  "url": "https://www.artbreeder.com",
+  "sha": "72c3d7433d3af0a745a1b759b068b1c92da8c4af8f21582f6924892cea5f73c5",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Artbreeder control",
+    [
+     8,
+     8,
+     164,
+     40
+    ]
+   ]
+  },
+  "media": "d4a43000c6cdc1fa23f35cf328809f858757b994c9fc7adf43ef3ec83447d47d"
+ },
+ {
+  "id": "Rbfdae037",
+  "scene": "金融服务",
+  "host": "www.wellsfargo.com",
+  "url": "https://www.wellsfargo.com",
+  "sha": "5232752cf370eee944cac3579b0cd8120ad291072a66217572646034e71ee50c",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Savings & CDs control",
+    [
+     91,
+     138,
+     206,
+     192
+    ]
+   ]
+  },
+  "media": "5a00bdc4cf7110ca1b6af9ac2285fb88c03f89f879e340ac67f7fa5fb6878064"
+ },
+ {
+  "id": "R645f1957",
+  "scene": "数据分析",
+  "host": "public.tableau.com",
+  "url": "https://public.tableau.com/app/discover",
+  "sha": "ef661cd2439a16f91006f979466dc9d781298dcf7733486d8e2dd1eb87b00ff2",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Learn More control",
+    [
+     651,
+     311,
+     767,
+     350
+    ]
+   ]
+  },
+  "media": "c7b51ea4e3122446423050d2f37d22116c43b5819b35e0ad721b931538748712"
+ },
+ {
+  "id": "Rb11f01d8",
+  "scene": "数据分析",
+  "host": "www.datawrapper.de",
+  "url": "https://www.datawrapper.de",
+  "sha": "e5c56488766616ca564b821510e85626462e9335e9e857deccbd48ec2b5612d2",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Start creating control",
+    [
+     605,
+     475,
+     761,
+     515
+    ]
+   ]
+  },
+  "media": "669bcd4691456e123add3c553f900559dda80421bed5a0622cbfca485413fb34"
+ },
+ {
+  "id": "R8693f50d",
+  "scene": "数据分析",
+  "host": "datavizproject.com",
+  "url": "https://datavizproject.com",
+  "sha": "743a1305cb189a0109fde369ed9ada62fc8ad67f2c46d3866b7cd49174bc618e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible FUNCTION control",
+    [
+     586,
+     24,
+     673,
+     56
+    ]
+   ]
+  },
+  "media": "b581bac9caacc5ccf7fbd9f37be952c58d064cc164314bb350d2083f0bdfadd9"
+ },
+ {
+  "id": "Rb4d413e5",
+  "scene": "数据分析",
+  "host": "ourworldindata.org",
+  "url": "https://ourworldindata.org",
+  "sha": "ad3e9ac3291549cdcfa02a1d8163dba145aaec3e794f3289a8c70a198830a9eb",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 13,896 charts control",
+    [
+     388,
+     348,
+     519,
+     380
+    ]
+   ]
+  },
+  "media": "e2e718d8472a8f07a6ae5283f77a05fc8e2e7a12def3e8c5e9f681b852782e13"
+ },
+ {
+  "id": "R173ba793",
+  "scene": "数据分析",
+  "host": "seaborn.pydata.org",
+  "url": "https://seaborn.pydata.org/examples/index.html",
+  "sha": "6d67c38eec65be912a71eded9fa84ae62dd89b4c9dfcf3a8e76ea5ff968c0120",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Installing control",
+    [
+     357,
+     14,
+     431,
+     46
+    ]
+   ]
+  },
+  "media": "b5e60762433efa87568f9f3b5db00000d0194cca4b7af2404896b8a2b7f152ce"
+ },
+ {
+  "id": "R980d39ad",
+  "scene": "金融服务",
+  "host": "www.bankofchina.com",
+  "url": "https://www.bankofchina.com",
+  "sha": "c72565e94689eafbd24d1b1c52bd97ae1c0b70830469ba3ee801bc2b4acd93f2",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible 公司金融 control",
+    [
+     316,
+     145,
+     439,
+     187
+    ]
+   ]
+  },
+  "media": "3fb472c80025fdf843efb85496d63286fb34accb53369713fbbfcbcb206167d4"
+ },
+ {
+  "id": "R3e5c1f0d",
+  "scene": "金融服务",
+  "host": "www.tradingview.com",
+  "url": "https://www.tradingview.com/symbols/NASDAQ-AAPL/",
+  "sha": "6f3415d709878fdd720e6dd0535ad57d204c679a09619ec6b82e5dd72b8f4485",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Full chart control",
+    [
+     1213,
+     420,
+     1334,
+     454
+    ]
+   ]
+  },
+  "media": "84d84a78fe9936155bbc12a56ac2a34f836cc44c28385aa0811aee095a63dd70"
+ },
+ {
+  "id": "R5dca0efe",
+  "scene": "数据分析",
+  "host": "flourish.studio",
+  "url": "https://www.flourish.studio",
+  "sha": "02ad531831ce160fcaaaea18162dd00c9a4dbbae26977b4990aef15080208796",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Get started now control",
+    [
+     503,
+     474,
+     708,
+     530
+    ]
+   ]
+  },
+  "media": "5403d3e750ca2b7698f66ef954c2ad8b8801eaf78ea32beabfdb929bbf043fbc"
+ },
+ {
+  "id": "Rcf8d9ee4",
+  "scene": "AI创作",
+  "host": "www.renderforest.com",
+  "url": "https://www.renderforest.com/ai-video-generator",
+  "sha": "dccfd7d89b30fff8c732f04c9be4d4d2caccaa18eff2306ce06285c18cd3b2dc",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Renderforest Fast Free control",
+    [
+     385,
+     323,
+     605,
+     357
+    ]
+   ]
+  },
+  "media": "9d361a5ff48d9cd2022752966c2c40092fc69083dbae0af14f5461fc7d2180a3"
+ },
+ {
+  "id": "R5a84d0c5",
+  "scene": "金融服务",
+  "host": "www.federalreserve.gov",
+  "url": "https://www.federalreserve.gov",
+  "sha": "8846e4715acdae96ebe0a98aba2628f5ccbaa9f882aaa3e938d762557443af38",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible About the Fed control",
+    [
+     83,
+     218,
+     215,
+     268
+    ]
+   ]
+  },
+  "media": "99e3e913b83ac3008273daf820508d7074fd8d10686d16a598c664f4fd95647f"
+ },
+ {
+  "id": "R853773b3",
+  "scene": "金融服务",
+  "host": "www.americanexpress.com",
+  "url": "https://www.americanexpress.com",
+  "sha": "1298877bceb207222b31e70c5293bfe6c6bf500034db4d77834c100e2763a034",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Learn More control",
+    [
+     384,
+     361,
+     514,
+     409
+    ]
+   ]
+  },
+  "media": "b50a25725d8f5326f5106e26ed01ba45ac5d04ce345acf652ab2fe9ff5fdaf61"
+ },
+ {
+  "id": "Rdd8a7521",
+  "scene": "金融服务",
+  "host": "www.londonstockexchange.com",
+  "url": "https://www.londonstockexchange.com",
+  "sha": "4888bd44ff1149f59040883454766975d84372881b4ec2abc35f03dab8cd7f7e",
+  "tasks": {
+   "控件定位": [
+    "Locate the visible Market celebrations control",
+    [
+     179,
+     573,
+     323,
+     599
+    ]
+   ]
+  },
+  "media": "5f8378b3b5c20a2224d1f6121339001ac73c8e3ee557f83238587e8b429cbf29"
+ }
+]

@@ -20,7 +20,7 @@ def check():
   folder=Path(tmp)/'工程副本';site=Path(tmp)/'公开体验'
   unpack('GUI-Lab-Local',folder);unpack('GUI-Lab-Pages',site)
   run=lambda args,cwd=folder:subprocess.run([sys.executable,*args],cwd=cwd,check=True)
-  run(['selfcheck.py']);run(['rescore.py']);run(['master_report.py','all'])
+  run(['pro_tests.py']);run(['pro_browser.py',(site/'index.html').as_uri()]);run(['selfcheck.py']);run(['rescore.py']);run(['master_report.py','all'])
   assert json.loads((folder/'output/master/report.json').read_bytes())==json.loads(Path('output/master/report.json').read_bytes())
   print('PASS recompute with no images and no model')
   run(['master_browser.py',(site/'index.html').as_uri()])
@@ -31,7 +31,7 @@ def check():
     line=proc.stdout.readline()
     if not line:raise RuntimeError('No local service')
     if b'READY' in line:break
-   run(['master_browser.py','package',f'http://127.0.0.1:{port}/'])
+   run(['pro_browser.py',f'http://127.0.0.1:{port}/']);run(['master_browser.py','package',f'http://127.0.0.1:{port}/'])
   finally:
    if proc.poll()==None:proc.communicate(b'\n',timeout=60)
    assert proc.returncode==0

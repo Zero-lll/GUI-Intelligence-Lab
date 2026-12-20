@@ -8,5 +8,5 @@ if not exist .lab\Scripts\python.exe (
  .venv\Scripts\uv venv --python 3.12 .lab || exit /b 1
 )
 .lab\Scripts\python -c "import importlib.util as i,sys;sys.exit(0 if all(i.find_spec(x) for x in ['evalscope','fastapi','httpx2','uvicorn','playwright']) else 1)" || .venv\Scripts\uv pip install --python .lab\Scripts\python.exe -r requirements.txt || exit /b 1
-if not defined LAB_PORT set LAB_PORT=8767
+if not defined LAB_PORT set LAB_PORT=8768
 .lab\Scripts\python v3_store.py %*

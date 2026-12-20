@@ -1,37 +1,82 @@
 # GUI Intelligence Lab
 
-[离线体验页](public/index.html) · 下载仓库并解压后，双击 public/index.html 即可浏览，无需安装环境。
+**网页 GUI 理解评测与模型选型工作台** · [在线体验](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/) · [直接打开对比报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/compare) · [查看公开题库](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/datasets)
 
-网页界面理解评测与模型选型工作台。先看真实网页，再检查受控页面上同名按钮的跨行误选，最后导出带约束的选型单。
+同一张网页、同一句指令，哪些模型能准确找到目标？如果页面上有三个同名按钮，它们能点对指定订单的那一个吗？工作台把这两个问题拆成公开网页定位和受控对象消歧实验，让用户从场景得分回到单题证据。
 
-![工作台](docs/portfolio/home.png)
+![在线体验首页，提供同题对比、公开题库、对象消歧和风险选型入口](docs/pro/start26.png)
 
-**Windows 本地版**　解压完整工程，在目录中双击 start.cmd 或运行 `.\start.cmd`。首次需要 Python、网络和可用的 Python 3.12 环境，启动脚本通过 uv 创建项目隔离环境。打开控制台实际打印的回环地址，默认从 8767 顺延，前台 Ctrl+C 停止。无密钥和模型仍可看归档及受控图。开发机 [当前入口](http://127.0.0.1:8768/#6) 仅在本机运行时有效。
+## 体验路径
 
-**离线版**　解压 GUI-Lab-Pages.zip 后双击 index.html。独立快照无需 Python 或后端，不包含商业连接、第三方原图或任务启动。构建后也可以运行 `& .lab/Scripts/python.exe preview.py`，打开打印的子路径。未公开部署。手动发布时只将首页文件放入单独公开仓库的 public 目录，授权后参考 [手动工作流](docs/engineering/pages.yml.example)，不要公开整个工作区。回滚用上次核验通过的静态文件。
+| 版本 | 建议操作 | 数据范围 |
+| --- | --- | --- |
+| [GitHub Pages](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/) | 打开 40 题报告，筛选图标，切换数据集，下载交互报告。回到首页选择两个模型，检查受控页面上的同名按钮 | 只读实测归档、公开题库统计与可分发的受控截图。不会发起推理 |
+| [离线体验](public/index.html) | 下载仓库后双击 `public/index.html` | 与在线版相同，无需账号或密钥 |
+| 本地工作台 | 运行 `start.cmd`，恢复截图与推理环境，选择场景并提交任务 | 支持实际推理、队列、失败复核、同题比较与本机报告 |
 
-## 三分钟体验
+## 一次评测怎么完成
 
-真实对照 → 切换独立和历史样本 → 图标格 → 业务错例 → 同一目标切换 A/B → 敏感上限设零 → 导出选型单。真实 ScreenSpot-v2 复验 40 题，GoClick 29、RapidOCR 15。另有 30 对严格控制任务，GoClick 从 30 命中降至 28，发生两次错对象同动作。不同来源分开计分。OCR 路由、受控规则、模拟接口均单列。
+1. **配置**　直接勾选一个或多个模型，选择场景和评测能力。默认人工浏览，标准模式每场景 15 张。快速 5 张，深入取全部符合条件的网页。可用网页不足时全取。
+2. **抽样**　按场景抽取不同网页，每页抽 1–5 个带答案框的目标。保存抽样编号、题号、输入配置和模型版本，同批模型共用题目。重新抽样可检验结论是否依赖某一批图。
+3. **运行**　任务在本机排队，展示成功、失败和未处理数量。相同输入可复用推理缓存。RapidOCR 还能复用同图识别出的文字区域，对不同指令分别匹配。
+4. **比较**　先取选中模型共同成功运行的题号。运行失败不算识别错误，成功返回但答案无效计错。报告区分逐题命中率和网页等权得分，部分交集只做描述性比较。
+5. **复核**　按场景、控件或题号定位分歧，查看正确框与模型落点。第三方原图仅在本机恢复后展示。下载的 HTML 可离线筛选、打印。
 
-## 复现和验证
+### 本机操作界面
 
-在解压目录 PowerShell 操作。大型权重与受限原图默认不下载。使用项目带的版本清单。以下命令按需运行。
+![工作台，顶部为任务队列，下方按共同完成题比较已选模型](docs/pro/board26.png)
+
+截图中的两个模型仅共同完成 18/54 道题。GoClick 运行失败的 36 题不进入这张对比表。该例说明为什么需要同时展示任务覆盖和命中率。
+
+### 真实历史实验
+
+![ScreenSpot-v2 独立复验报告及场景、控件类型和分歧图表](docs/pro/report26.png)
+
+在冻结的 ScreenSpot-v2 独立复验集上，两种方法各完成相同的 40 题。GoClick 命中 **29/40**，RapidOCR 命中 **15/40**。其中双方都命中 13 题，仅 GoClick 命中 16 题，仅 RapidOCR 命中 2 题，两者都未中 9 题。差距为 35 个百分点，结论限于这批题和对应版本。[实验协议](docs/evaluation/protocol.md) · [原始指标](docs/evaluation/results.md)
+
+## 数据集与数据库
+
+| 公开标注来源 | 场景 | 可用截图 | 标注题 |
+| --- | --- | ---: | ---: |
+| [ScreenSpot-v2](https://huggingface.co/datasets/OS-Copilot/ScreenSpot-v2) | 后台管理、电商购物、社区论坛、在线工具 | 132 | 132 |
+| [WebClick](https://huggingface.co/datasets/Machivelli/WebClick) | 日历操作、智能体浏览、人工浏览 | 453 | 1,631 |
+| **合计** | **7 个场景** | **585** | **1,763** |
+
+这是可用题库规模。普通定位七场景全选，标准模式覆盖 105 张图，深入模式覆盖 585 张图、最多 1,557 题。另有 40 张独立复验图只读，62 张后备图封存。自采网页留在本地参考区。公开批量评测只使用公开标注，测量单次定位，不执行真实业务操作。精细定位按目标框面积低于整图 0.2% 筛选。图标与文字专项仅开放给有相应类型标签的题库。[场景统计](docs/pro/catalog.json) · [WebClick 清洗规则](docs/pro/webclick.md)
+
+工作台通过 FastAPI 读写本地 SQLite。默认数据库为 `state/pro/history.db`，使用 WAL 日志。每道题完成时在同一事务内写入作答记录和任务快照。数据库、模型、原始网页截图、个人配置和密钥不随仓库发布。
+
+| 存储 | 内容与用途 |
+| --- | --- |
+| `jobs(id, snapshot)` | 任务标识与当前 JSON 快照，恢复进度、题号、模型配置和状态 |
+| `attempts(seq, rid, sid, answer)` | 追加作答事件，按任务和题号追踪失败及重试 |
+| `state/pro/batch-*.json` | 同批任务、抽样编号、能力、场景与配置指纹 |
+| `output/master`、`output/pro` | 经筛选的历史实验、固定协议和受控样本，可离线复核 |
+
+[数据流、SQL 示例与验收](docs/pro/workflow26.md) · [历史分析 SQL](docs/evaluation/metrics.sql)
+
+## 本地启动与复现
+
+Windows、Python 3.12。先在项目根目录运行 `start.cmd`，首次启动需联网安装依赖。打开控制台输出的地址，默认 [本机工作台](http://127.0.0.1:8768/#6)。未安装权重时可先查看历史示例。
+
+在第二个 PowerShell 窗口执行以下命令，按需下载公开原图并准备 OCR 基线。下载前请查看上游使用条件。完成后在队列空闲时重启服务。
 
 ```powershell
-$env:PYTHONUTF8=1
-$py='.lab/Scripts/python.exe'
-& $py selfcheck.py
-& $py rescore.py
-& $py master_report.py all
-& $py master_tests.py
-& $py commercial.py
-& $py release.py pages
-& $py master_browser.py
+$py = '.lab/Scripts/python.exe'
+& $py fetch_web.py
+& $py restore_v3.py --images
+& $py webclick_import.py
+& $py -m venv .vision
+& .vision/Scripts/python.exe -m pip install -r vision-requirements.txt
 ```
 
-Chrome 浏览器测试需要本机已装 Google Chrome。自检对未恢复模型会输出 False。新包先运行一次 start.cmd。实际推理前按 [环境与权重](docs/v3/reproduce.md) 在新目录恢复图像、.vision、.click 和 GoClick；不需要 SmolVLM 时可省略 --smol。开发图与 V3 数据源相关的检查需恢复图片。兼容历史归档时不必再发布 V3 数据库。在服务运行中打开新建评测选择三个历史样本并取消缓存，或在第二个终端将 LAB_PORT 设为实际端口后运行 master_live.py，同时启动两种方法各三题。master_report.py all 在未带数据库的目录也会重建历史 SQLite 并对齐原有 13 组查询。工程包可通过 release.py 生成两份 ZIP，随后执行 verify_release.py 进行临时目录解压复核。更多复验见 [实验记录](docs/evaluation/results.md)。
+[其他引擎与权重](docs/v3/reproduce.md) · [模型接入与预算](docs/pro/guide.md) · [第三方贡献](docs/v3/contribution.md) · [数据来源与许可](docs/real.md)
 
-[产品简报](docs/product/brief.md) · [冻结协议](docs/evaluation/protocol.md) · [运行与商业预检](docs/engineering/operations.md) · [质量验收](docs/qa/acceptance.md) · [演示与简历](docs/portfolio/demo.md) · [第三方致谢](docs/v3/contribution.md) · [数据许可](docs/real.md)
+**已知限制**　GoClick 在当前 Windows 环境出现过权重加载崩溃，建议首次演示用历史报告，实跑优先用 RapidOCR。商业模型只验证过本地协议、凭据遮蔽和预算逻辑，未报告商业 API 实测成绩。静态版无法发起本机评测。历史文档中的题量与导航对应当时版本，当前入口以本页为准。
 
-仅复用 EvalScope 的既有判定和客户端，CPU 推理仍走本地引擎。自建页面、跨行误选分析、协议保护与交互由本项目实现。来源许可和图片内容权利分开处理。不要把本机导出原答直接公开。
+## 技术与贡献
+
+- 复用 EvalScope 的兼容模型客户端和已有判定逻辑，使用 FastAPI、SQLite、Playwright、RapidOCR 和本地视觉模型。模型本身由各上游项目提供。
+- 本项目实现题库清洗与隔离、同图多目标采样、指纹校验、缓存与失败恢复、同题交集对比、网页等权报告、对象消歧实验和可交互离线发布。
+- [核心选题](public_web.py) · [运行与持久化](pro_api.py) · [评分](pro_score.py) · [工作台与报告](bank/pro.js) · [打包](release.py)
+

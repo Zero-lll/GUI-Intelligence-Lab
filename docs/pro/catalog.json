@@ -1,0 +1,51 @@
+[
+  {
+    "source": "ScreenSpot-v2",
+    "scene": "后台管理",
+    "images": 30,
+    "questions": 30,
+    "deep": 30
+  },
+  {
+    "source": "ScreenSpot-v2",
+    "scene": "购物来源",
+    "images": 34,
+    "questions": 34,
+    "deep": 34
+  },
+  {
+    "source": "ScreenSpot-v2",
+    "scene": "论坛来源",
+    "images": 34,
+    "questions": 34,
+    "deep": 34
+  },
+  {
+    "source": "ScreenSpot-v2",
+    "scene": "工具来源",
+    "images": 34,
+    "questions": 34,
+    "deep": 34
+  },
+  {
+    "source": "WebClick",
+    "scene": "智能体浏览",
+    "images": 268,
+    "questions": 590,
+    "deep": 590
+  },
+  {
+    "source": "WebClick",
+    "scene": "日历操作",
+    "images": 109,
+    "questions": 528,
+    "deep": 522
+  },
+  {
+    "source": "WebClick",
+    "scene": "人工浏览",
+    "images": 76,
+    "questions": 513,
+    "deep": 313
+  }
+]

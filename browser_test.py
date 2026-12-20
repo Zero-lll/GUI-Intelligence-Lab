@@ -1,0 +1,57 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import os,sys,json
+out=Path('.v3/regression')
+out.mkdir(exist_ok=True,parents=True)
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(channel='chrome')
+ p=browser.new_page(viewport={'width':1440,'height':960})
+ p.set_default_timeout(6000)
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.on('console',lambda m:print(m.text[:160]) if m.type=='error' else None)
+ p.goto('http://127.0.0.1:'+os.getenv('LAB_PORT','8768')+'/#0')
+ p.wait_for_selector('#cost')
+ def shot(name):p.screenshot(path=out/(name+'.png'))
+ if 'before' in sys.argv:shot('before');quit()
+ shot('home')
+ p.click('text=体验示例')
+ p.wait_for_selector('#decision h2')
+ p.wait_for_function("data.length===2&&data.every(r=>r.status==='已完成')",timeout=60000)
+ shot('report')
+ p.locator('input[type=number]').first.fill('0')
+ assert 'Birch' in p.inner_text('#decision')
+ p.select_option('#ft','关键错选')
+ p.locator('.row').first.click()
+ p.wait_for_selector('circle')
+ assert '确认收货' in p.inner_text('dialog')
+ shot('review')
+ p.click('text=放大 / 适应')
+ p.locator('.proof .scroll').evaluate('x=>x.scrollLeft=120')
+ assert abs(p.locator('circle').bounding_box()['x']+p.locator('circle').bounding_box()['width']/2-p.locator('#pic').bounding_box()['x']-954*p.locator('#pic').bounding_box()['width']/1100)<2
+ p.click('dialog button:has-text("Birch")')
+ p.click('text=关闭 ×')
+ for t,ext in [('CSV','csv'),('JSON','json'),('摘要','txt')]:
+  with p.expect_download() as dl:p.get_by_text('导出 '+t).click()
+  dl.value.save_as(out/('example.'+ext))
+ for width in [1280,390]:
+  p.set_viewport_size(dict(width=width,height=850))
+  p.evaluate('scrollTo(0,0)')
+  shot('report'+str(width))
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  p.locator('.row').first.click()
+  shot('review'+str(width))
+  p.keyboard.press('Escape')
+ p.click('nav button:has-text("模拟题库")')
+ p.wait_for_selector('#gallery img')
+ p.select_option('#bs','电商购物')
+ assert p.locator('#gallery img').count()==6
+ p.click('nav button:has-text("模拟记录")')
+ p.locator('[name=pick]').first.check()
+ p.locator('[name=pick]').nth(1).check()
+ p.click('text=比较所选两次')
+ p.wait_for_selector('#decision')
+ p.reload();p.wait_for_selector('#decision')
+ assert not errors,errors
+ print('T15 PASS',p.inner_text('#decision'))
+ browser.close()

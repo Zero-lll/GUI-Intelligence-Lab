@@ -167,6 +167,9 @@ def action(x:dict):
 if Path('v3_api.py').exists() and Path('output/v3/dataset-manifest.json').exists():
  from v3_api import install
  install(app,home,jobs,lock,models,denial)
+if Path('output/pro/suite.json').is_file() and Path('pro_api.py').exists():
+ from pro_api import install as pro_install
+ pro_install(app,home,jobs,lock)
 if __name__=='__main__':
  if '--report' in sys.argv:
   for r in runs.values():save(home/('report-'+r['id']+'.json'),report(r))
