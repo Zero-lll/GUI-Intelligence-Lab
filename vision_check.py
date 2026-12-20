@@ -11,6 +11,7 @@ with sync_playwright() as w:
  p.on('pageerror',lambda e:print(str(e),flush=True))
  p.on('console',lambda e:print(e.text[:160],flush=True) if e.type=='error' else None)
  p.goto(url)
+ p.click('#browser31')
  p.wait_for_selector('#choices12')
  for box in p.locator('#choices12 input').all():
   box.set_checked(box.input_value() in keys)

@@ -13,6 +13,7 @@ with sync_playwright() as w:
  p.on('pageerror',lambda e:print(str(e),flush=True))
  p.on('response',lambda r: print(r.status,r.url,flush=True) if r.status>=400 or 'browser-ocr' in r.url else None)
  p.goto(url)
+ p.click('#browser31')
  print(p.inner_text('body')[:140],flush=True)
  p.uncheck('input[value="base-ft"]');p.check('input[value="first"]')
  p.click('#goData');p.wait_for_selector('#launch6')

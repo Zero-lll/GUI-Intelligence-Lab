@@ -53,3 +53,6 @@ V25 数据集页移除评测所选场景与导出清单，保留筛选、翻页�
 ## 浏览器视觉推理 · Pages 2a3932b
 
 公网 Chrome W037 单题 Base FT 命中，Base 未命中。相同构建本机浏览器七场景各抽一页共 12 题，两者分别命中 1 和 0，仅用于流程检查。Large FT 本地浏览器 W037 命中。运行 vision_check.py 复验，组件需首次下载。
+
+## Pages ca2a700 · 云端五模型七场景
+CloudBase 事件函数与 PostgreSQL 预留账本已启用。模型和题号白名单固定，费用及复测说明见 server/README.md。

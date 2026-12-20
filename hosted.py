@@ -11,7 +11,7 @@ def build():
  from hosted_bank import export
  data=json.dumps(export(site),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
  src=src.replace(entry,Path('bank/online.js').read_text('utf-8-sig').replace('/*PUBLIC_BANK*/[]',data)+'\n'+entry)
- src=src.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'").replace("connect-src 'none'", "connect-src 'self'; worker-src 'self'").replace("img-src data:", "img-src 'self' data: blob:")
+ src=src.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'").replace("connect-src 'none'", "connect-src 'self' https://puny-constrictor-d4e04ky41bdc5c3-1564168487.ap-shanghai.app.tcloudbase.com/gui-lab-live; worker-src 'self'").replace("img-src data:", "img-src 'self' data: blob:")
  src=src.replace("link('compare','能力矩阵')","link('compare/examples','能力矩阵')")
  src=src.replace('GUI Intelligence Lab · 只读体验','GUI Intelligence Lab · 在线实测').replace('静态展示 · 运行队列仅在本地工作台可用','历史复验 · 与浏览器现场识别分开计分').replace("route('examples')","route('compare/examples')")
  (site/'vlm').mkdir(exist_ok=True)
