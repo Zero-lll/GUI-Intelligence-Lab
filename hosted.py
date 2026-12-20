@@ -1,0 +1,24 @@
+"""Build the Pages edition from the standalone release plus local WebAssembly assets."""
+from pathlib import Path
+from hashlib import sha256
+import json,shutil
+def build():
+ site=Path('dist/hosted')
+ site.mkdir(parents=True,exist_ok=True)
+ src=Path('dist/pages/index.html').read_text('utf8')
+ entry=" if(page==='datasets')datasets()"
+ assert src.count(entry)==1
+ src=src.replace(entry,Path('bank/online.js').read_text('utf8')+'\n'+entry)
+ src=src.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'").replace("connect-src 'none'", "connect-src 'self'; worker-src 'self'").replace("img-src data:", "img-src data: blob:")
+ src=src.replace("link('compare','能力矩阵')","link('compare/examples','能力矩阵')")
+ src=src.replace('GUI Intelligence Lab · 只读体验','GUI Intelligence Lab · 在线实测').replace('静态展示 · 运行队列仅在本地工作台可用','历史复验 · 与浏览器现场识别分开计分').replace("route('examples')","route('compare/examples')")
+ (site/'index.html').write_text(src,'utf8',newline='\n')
+ shutil.copyfile('browser-ocr/manifest.json',site/'manifest.json')
+ for n,expected in json.loads(Path('browser-ocr/manifest.json').read_text('utf8')).items():
+  assert Path(n).name==n
+  p=Path('browser-ocr')/n
+  assert sha256(p.read_bytes()).hexdigest()==expected
+  (site/p.parent).mkdir(exist_ok=True)
+  shutil.copyfile(p,site/p)
+if __name__=='__main__':build()
+

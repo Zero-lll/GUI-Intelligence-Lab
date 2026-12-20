@@ -1,20 +1,30 @@
 # GUI Intelligence Lab
 
-**网页 GUI 理解评测与模型选型工作台** · [在线体验](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/) · [直接打开对比报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/compare) · [查看公开题库](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/datasets)
+**网页 GUI 理解评测与模型选型工作台** · [在线体验](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/) · [直接打开对比报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/compare/examples) · [查看公开题库](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/datasets)
 
 同一张网页、同一句指令，哪些模型能准确找到目标？如果页面上有三个同名按钮，它们能点对指定订单的那一个吗？工作台把这两个问题拆成公开网页定位和受控对象消歧实验，让用户从场景得分回到单题证据。
 
-![在线体验首页，提供同题对比、公开题库、对象消歧和风险选型入口](docs/pro/start26.png)
+## 面试演示 · 在浏览器里实际跑一次
+
+[打开新版工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=27) → 保持默认勾选 → **下一步 · 选择场景** → **开始浏览器实测**。首次运行从本站加载约 8 MB 的 OCR 组件。完成后点逐题命中图，查看正确框和不同方法的落点。下载报告可以离线查看指标。刷新会清除在线测试记录。
+
+![在线测试选题与评测配置](docs/pro/choose27.png)
+
+![浏览器现场识别与同题历史实测对照，图中的五题随机抽样仅用于流程演示](docs/pro/result27.png)
+
+浏览器版使用 60 张自建英文业务页面，包含订单、权限、文件、消息和文章。所有识别都在访客设备上完成，输入图片无需上传。两个 Tesseract 选项共用同一次真实 OCR，分别按同行对象与首次匹配来定位。GoClick 读取同一张图的历史实测落点。运行耗时仅反映当前浏览器的 OCR 流程。在线样本和七场景公开基准分开统计。
+
+线上版复建需先运行 `python release.py pages` 和 `python hosted.py`，然后用 `python -m http.server 8937 --bind 127.0.0.1 --directory dist/hosted` 预览。另开终端运行 `python online_check.py` 可测试现场识别、落点和导出。依赖及许可见 [浏览器 OCR 说明](browser-ocr/NOTICE.txt)。
 
 ## 体验路径
 
 | 版本 | 建议操作 | 数据范围 |
 | --- | --- | --- |
-| [GitHub Pages](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/) | 打开 40 题报告，筛选图标，切换数据集，下载交互报告。回到首页选择两个模型，检查受控页面上的同名按钮 | 只读实测归档、公开题库统计与可分发的受控截图。不会发起推理 |
-| [离线体验](public/index.html) | 下载仓库后双击 `public/index.html` | 与在线版相同，无需账号或密钥 |
+| [GitHub Pages](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=27) | 选择方法与场景，现场 OCR，查看错例，导出报告 | 自建业务截图现场识别、公开基准统计及历史实测 |
+| [离线体验](public/index.html) | 下载仓库后双击 `public/index.html` | 只读归档与交互报告，无需网络和密钥 |
 | 本地工作台 | 运行 `start.cmd`，恢复截图与推理环境，选择场景并提交任务 | 支持实际推理、队列、失败复核、同题比较与本机报告 |
 
-## 一次评测怎么完成
+## 本地公开基准评测流程
 
 1. **配置**　直接勾选一个或多个模型，选择场景和评测能力。默认人工浏览，标准模式每场景 15 张。快速 5 张，深入取全部符合条件的网页。可用网页不足时全取。
 2. **抽样**　按场景抽取不同网页，每页抽 1–5 个带答案框的目标。保存抽样编号、题号、输入配置和模型版本，同批模型共用题目。重新抽样可检验结论是否依赖某一批图。
@@ -72,11 +82,10 @@ $py = '.lab/Scripts/python.exe'
 
 [其他引擎与权重](docs/v3/reproduce.md) · [模型接入与预算](docs/pro/guide.md) · [第三方贡献](docs/v3/contribution.md) · [数据来源与许可](docs/real.md)
 
-**已知限制**　GoClick 在当前 Windows 环境出现过权重加载崩溃，建议首次演示用历史报告，实跑优先用 RapidOCR。商业模型只验证过本地协议、凭据遮蔽和预算逻辑，未报告商业 API 实测成绩。静态版无法发起本机评测。历史文档中的题量与导航对应当时版本，当前入口以本页为准。
+**已知限制**　GoClick 在当前 Windows 环境出现过权重加载崩溃，建议首次演示用历史报告，实跑优先用 RapidOCR。商业模型只验证过本地协议、凭据遮蔽和预算逻辑，未报告商业 API 实测成绩。线上版只在浏览器运行 OCR，不调用本地服务和商业模型。历史文档中的题量与导航对应当时版本，当前入口以本页为准。
 
 ## 技术与贡献
 
 - 复用 EvalScope 的兼容模型客户端和已有判定逻辑，使用 FastAPI、SQLite、Playwright、RapidOCR 和本地视觉模型。模型本身由各上游项目提供。
 - 本项目实现题库清洗与隔离、同图多目标采样、指纹校验、缓存与失败恢复、同题交集对比、网页等权报告、对象消歧实验和可交互离线发布。
 - [核心选题](public_web.py) · [运行与持久化](pro_api.py) · [评分](pro_score.py) · [工作台与报告](bank/pro.js) · [打包](release.py)
-
