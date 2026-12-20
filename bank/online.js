@@ -1,55 +1,92 @@
 const remote31='https://puny-constrictor-d4e04ky41bdc5c3-1564168487.ap-shanghai.app.tcloudbase.com/gui-lab-live'
 const cloud31={'deepseek-v4.1-flash-1017':'DeepSeek V4.1 Flash','qwen3.5-flash':'千问 3.5 Flash','minimax-m4':'MiniMax M4','kimi-k2.5':'Kimi K2.5','glm-5.3-flash':'GLM 5.3 Flash'}
-const fixed31=['WC0-0001','WC0-0000','W236','W367','WC0-0029','W037','W164']
 async function call31(body){
  const r=await fetch(remote31,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',redirect:'error',signal:AbortSignal.timeout(94000)})
  if(!r.ok)throw Error('云端暂时不可用')
  return r.json()
 }
+const slot32=(k,p)=>'v3-'+Object.keys(cloud31).indexOf(k)+'-'+p.targets.map(q=>q.id).sort().join('+')
+function quote32(ids,methods,status){
+ let cents=0,fresh=0,failed=0
+ for(const p of ids)for(const k of methods){
+  const state=status.states[slot32(k,p)]
+  if(state==='failed')failed++
+  if(!state){
+   cents+=status.costs[Object.keys(cloud31).indexOf(k)]
+   fresh++
+  }
+ }
+ return {cents,fresh,failed}
+}
+async function image32(p){
+ const r=await fetch(uri28(p))
+ if(!r.ok)throw Error('读取公开图失败')
+ const blob=await r.blob()
+ return new Promise((ok,fail)=>{
+  const reader=new FileReader()
+  reader.onload=()=>ok(reader.result.split(',')[1])
+  reader.onerror=()=>fail(Error('截图编码失败'))
+  reader.readAsDataURL(blob)
+ })
+}
 async function run31(job){
  const rows=[],issues=[],stats=job.methods.map(()=>({cached:0,success:0,dates:[]}))
  job.total=job.methods.length*job.ids.length
- let converted=0
- async function process(p,k,i){
+ let converted=0,boxes=0,pages=0,last=0
+ async function process(p,k,i,getImage){
   let result
+  const ids=p.targets.map(q=>q.id)
   for(let attempt=0;attempt<24&&!job.stop;attempt++){
-   result=await call31({id:p.targets[0].id,model:k})
+   const body={model:k,ids}
+   if(!attempt&&!job.states[slot32(k,p)])body.webp=await getImage()
+   await new Promise(ok=>setTimeout(ok,Math.max(0,last+420-Date.now())))
+   if(job.stop)break
+   last=Date.now()
+   result=await call31(body)
    if(result.state!=='pending')break
    await new Promise(ok=>setTimeout(ok,3500))
   }
-  if(!result||result.state!=='done')throw Error(result?.state==='limit'?'额度不足':result?.state==='pending'?'仍在处理中':'未完成')
-  const {point,ms,unit,at}=result.data
-  if(unit==='fraction')converted++
+  if(result?.state==='limit'){job.stop=true;throw Error('额度不足')}
+  if(result?.state!=='done')throw Error('未完成')
+  const {points,ms,fractions,at}=result.data
+  converted+=fractions.length;boxes+=result.data.boxes?.length||0
   stats[i].success++
   if(result.cached)stats[i].cached++
   stats[i].dates.push(at)
-  return {point:point?[Math.min(p.w-1,Math.floor(point[0]*p.w/1000)),Math.min(p.h-1,Math.floor(point[1]*p.h/1000))]:null,ms}
+  return ids.map(id=>{
+   const point=points[id]
+   return {point:point?[Math.min(p.w-1,Math.floor(point[0]*p.w/1000)),Math.min(p.h-1,Math.floor(point[1]*p.h/1000))]:null,ms:Math.round(ms/ids.length)}
+  })
  }
  for(const p of job.ids){
-  const row={}
+  let image
+  const page={}
   for(const [i,k] of job.methods.entries()){
    if(job.stop)break
-   job.current=cloud31[k];job.status=label(p.scene)+' · 正在查询或推理';lab27.refresh?.()
-   try{row[k]=await process(p,k,i)}
-   catch(e){issues.push(label(p.scene)+' / '+cloud31[k]+' 未完成')}
+   job.current=cloud31[k];job.status=label(p.scene)+' · 本页 '+p.targets.length+' 个目标 · 已完成 '+rows.length+' 题';lab27.refresh?.()
+   try{page[k]=await process(p,k,i,()=>image??=image32(p))}
+   catch(e){issues.push(label(p.scene)+' / '+cloud31[k]+' '+(e.message==='额度不足'?'额度不足':'未完成'));break}
    job.done++
   }
-  if(job.methods.every(k=>row[k]))rows.push(score27(p,p.targets[0],row,job.methods))
+  if(job.methods.every(k=>page[k])){
+   pages++
+   p.targets.forEach((q,n)=>rows.push(score27(p,q,Object.fromEntries(job.methods.map(k=>[k,page[k][n]])),job.methods)))
+  }
   if(job.stop)break
  }
  const count=stats.reduce((n,s)=>n+s.success,0),cached=stats.reduce((n,s)=>n+s.cached,0)
- const note='新推理 '+(count-cached)+' 次 · 复用实测 '+cached+' 次 · 共同完成 '+rows.length+'/'+job.ids.length+' 张 · 小数坐标换算 '+converted+' 次。仅比较全部所选模型都完成的题，样本仅供体验。'
- lab27.error=(job.stop?'已停止。':'')+note+issues.join('，')
+ const note='新推理 '+(count-cached)+' 次 · 复用实测 '+cached+' 次 · 共同完成 '+pages+'/'+job.ids.length+' 张网页、'+rows.length+' 个元素 · 预测框取中心 '+boxes+' 次 · 小数坐标换算 '+converted+' 次。耗时按同页目标均摊，未完成网页不计分。'
+ lab27.error=(job.stop?'已停止。':'')+note+issues.slice(0,3).join('，')
  lab27.selected=rows.length?0:-1
  if(rows.length){
-  lab27.history.unshift({title:'云端同题 · '+new Date().toLocaleString('zh-CN')+' · '+rows.length+' 题',rows,models:job.methods.map((id,i)=>({id,name:cloud31[id],rev:id,date:stats[i].dates.sort().at(-1),cache:stats[i].cached,regions:0})),type:'CloseAI · 固定样本 · 原始推理耗时',task:'控件定位',finger:'cloud-v1',subsetNote:note})
+  lab27.history.unshift({title:'云端同题 · '+new Date().toLocaleString('zh-CN')+' · '+pages+' 张 · '+rows.length+' 题',rows,models:job.methods.map((id,i)=>({id,name:cloud31[id],rev:id,date:stats[i].dates.sort().at(-1),cache:stats[i].cached,regions:0})),type:'CloseAI · 同页多目标',task:job.task,pageSeed:pages===job.ids.length?job.seed:null,finger:'cloud-v3 · '+job.seed,subsetNote:note})
   lab27.history.length=Math.min(10,lab27.history.length)
  }
  lab27.job=null;lab27.refresh?.()
 }
 
 // Embedded only in the hosted edition, inside mountPro.
-const lab27=window.lab27??={history:[],scenes:['人工浏览'],cloud:true,methods:['deepseek-v4.1-flash-1017','qwen3.5-flash'],scale:15,seed:crypto.getRandomValues(new Uint32Array(1))[0]}
+const lab27=window.lab27??={history:[],scenes:['人工浏览'],cloud:true,methods:['deepseek-v4.1-flash-1017','qwen3.5-flash'],scale:15,seed:32}
 if(!lab27.methods.length)lab27.methods=lab27.cloud?Object.keys(cloud31).slice(0,2):['base-ft','pair']
 const pool27=window.bank28??=/*PUBLIC_BANK*/[]
 const vision30={'base-ft':278,base:278,'large-ft':833}
@@ -117,7 +154,7 @@ function onlineHome(){
  head(0)
  $('leaf').innerHTML='<div class="desk11"><div><small>GUI Intelligence Lab　 /　 公开网页实测</small><h1>网页理解评测</h1>'+hint('用 WebClick 和 ScreenSpot-v2 的真实网页截图与公开答案框，现场测试控件定位。无需密钥。')+line(action('next27','选择场景 →')+btn('demo11','查看公开题库实测'))+'</div><div class="recent11"><button id="case26"><small>在线实测 · 7 个场景</small><b>选择网页与任务 ↗</b></button><button id="sites26"><small>公开题库 · 7 个场景</small><b>585 张网页 · 1,763 道题 ↗</b></button></div></div>'+
  pane('<h2>选择参评模型</h2>'+line((lab27.cloud?action:btn)('cloud31','云端模型 · 5 款')+(lab27.cloud?btn:action)('browser31','浏览器本地推理'))+hint(lab27.cloud?'直接勾选模型，用相同的公开网页对比定位结果。访客无需密钥，首次请求由项目承担，重复选择复用实测。':'Florence-2 直接读取网页和指令。Base 与 Base FT 是同规模的不同权重，Large FT 更耗内存。Tesseract 两项共用英文 OCR，仅作基线。')+
- '<details id="picker12" open><summary id="chooseModels12">选择模型与定位方法</summary><div id="choices12">'+Object.entries(methods27).filter(([k])=>Boolean(cloud31[k])===lab27.cloud).map(([k,name])=>'<label><input type="checkbox" value="'+k+'" '+(lab27.methods.includes(k)?'checked':'')+'><b>'+name+'</b><small>'+(lab27.cloud?k:({'base-ft':'视觉语言模型 · 微调版 · 约 278 MB',base:'视觉语言模型 · 基础版 · 约 278 MB','large-ft':'视觉语言模型 · 大型微调版 · 约 833 MB',pair:'优先匹配指令中的连续词组和日期',first:'按阅读顺序取首个匹配的关键词'})[k])+'</small></label>').join('')+'</div></details>'+hint(lab27.cloud?'每场景固定一张公开网页、一个目标。首次调用需要等待，测试记录仅保留在当前标签页。':'免费 · 无需密钥。首次启动从 Hugging Face 下载权重，浏览器可缓存。推荐电脑 Chrome，先选试用 1 张。截图和指令在设备内处理。')+line(action('goData','下一步 · 选择场景 →')+btn('archive27','查看四模型历史实验')))
+ '<details id="picker12" open><summary id="chooseModels12">选择模型与定位方法</summary><div id="choices12">'+Object.entries(methods27).filter(([k])=>Boolean(cloud31[k])===lab27.cloud).map(([k,name])=>'<label><input type="checkbox" value="'+k+'" '+(lab27.methods.includes(k)?'checked':'')+'><b>'+name+'</b><small>'+(lab27.cloud?k:({'base-ft':'视觉语言模型 · 微调版 · 约 278 MB',base:'视觉语言模型 · 基础版 · 约 278 MB','large-ft':'视觉语言模型 · 大型微调版 · 约 833 MB',pair:'优先匹配指令中的连续词组和日期',first:'按阅读顺序取首个匹配的关键词'})[k])+'</small></label>').join('')+'</div></details>'+hint(lab27.cloud?'标准模式每场景 15 张。每张自动匹配 1 到 5 个已标注目标，同页合并推理。':'免费 · 无需密钥。首次启动从 Hugging Face 下载权重，浏览器可缓存。推荐电脑 Chrome，先选试用 1 张。截图和指令在设备内处理。')+line(action('goData','下一步 · 选择场景 →')+btn('archive27','查看四模型历史实验')))
  function change31(use){
   lab27.cloud=use;lab27.methods=use?Object.keys(cloud31).slice(0,2):['base-ft','pair']
   onlineHome()
@@ -133,35 +170,16 @@ function onlineHome(){
  on('archive27',()=>route('compare/examples'));on('demo11',()=>route('compare/examples'));on('case26',()=>route('configure'));on('sites26',()=>route('datasets'))
 }
 function configure27(){
- if(lab27.cloud){
-  head(1)
-  const fixed=fixed31.map(id=>{
-   const p=pool27.find(x=>x.targets[0].id===id)
-   return {...p,targets:[p.targets[0]]}
-  })
-  $('leaf').innerHTML='<h1>选择评测场景</h1>'+hint('每个场景固定一题，首次运行会向 CloseAI 发送公开截图和题目。相同组合全站复用，结果仅供体验。')+'<div class="work11"><div><div id="chips7"></div><div id="sample7"></div></div><div class="order11"><small>云端实测 · 控件定位</small><h2>'+lab27.methods.map(k=>cloud31[k]).join(' + ')+'</h2><div id="quote6"></div>'+line(action('launch6','开始云端评测 →')+btn('back5','重新选模型'))+'</div></div>'
-  let selected
-  function draw(a){
-   lab27.scenes=a;selected=fixed.filter(p=>a.includes(p.scene))
-   cards28($('sample7'),selected)
-   $('quote6').innerHTML='<div class="summary"><b>'+selected.length+' 张网页 × '+lab27.methods.length+' 个模型</b><br>访客费用 ¥0 · 最多 '+(selected.length*lab27.methods.length)+' 次新推理</div>'+hint('全站累计预算 ¥10，每个新组合预留 ¥0.25。依次运行，可随时停止后续请求。')
-  }
-  selector('chips7',fixed,lab27.scenes,draw);draw(lab27.scenes)
-  on('back5',()=>route(''))
-  on('launch6',()=>{
-   if(lab27.job)return route('compare')
-   const job={ids:selected,methods:[...lab27.methods],done:0,stop:false}
-   lab27.selected=0;lab27.job=job;lab27.error='';route('compare');run31(job)
-  })
-  return
- }
+ const cloud=lab27.cloud
+ delete lab27.status32
+ let status,quote
 
  head(1)
  $('leaf').innerHTML='<h1>选择评测场景</h1>'+hint('公开网页 · 每页自动匹配 1 到 5 个已标注目标。各方法共用同一批图片和指令。')+
  '<div class="work11"><div><div id="chips7"></div><div id="sample7"></div></div><div class="order11"><small>本次评测</small><h2>'+lab27.methods.map(k=>methods27[k]).join(' + ')+'</h2>'+
  line(options('scale',[['1','试用 · 每场景 1 张'],['5','快速 · 每场景 5 张'],['15','标准 · 每场景 15 张'],['100','深入 · 全部网页']],String(lab27.scale),'样本量')+
  options('ability19',[],'','评测能力'))+
- '<div id="quote6"></div>'+line(btn('shuffle20','重新抽样')+action('launch6','开始浏览器实测 →')+btn('back5','重新选模型'))+'</div></div>'
+ '<div id="quote6"></div>'+line(btn('shuffle20','重新抽样')+action('launch6',cloud?'开始云端评测 →':'开始浏览器实测 →')+btn('back5','重新选模型'))+'</div></div>'
  let selected=[],serial=0
  async function draw(){
   const version=++serial
@@ -188,6 +206,27 @@ function configure27(){
   if(version!==serial||!$('sample7'))return
   selected=lab27.scenes.flatMap(scene=>ranked.filter(p=>p.scene===scene&&p.targets.length).sort(cmp).slice(0,lab27.scale===100?Infinity:lab27.scale))
   cards28($('sample7'),selected)
+  if(cloud){
+   const total=selected.reduce((n,p)=>n+p.targets.length,0)
+   const intro='<div class="summary">元素量 · 自动匹配<br><b>'+selected.length+' 张截图 · '+total+' 个元素</b><br>'+lab27.methods.length+' 个模型 · 每页合并一次推理</div>'
+   $('quote6').innerHTML=intro+hint('正在核对全站额度与实测缓存…')
+   try{
+    status=await (lab27.status32??=call31({check:true}))
+    if(version!==serial||!$('quote6'))return
+    if(!status.costs)throw Error()
+    quote=quote32(selected,lab27.methods,status)
+    const {fresh,cents,failed}=quote
+    const blocked=cents>status.remaining||(!status.enabled&&fresh>0)
+    const money=n=>'¥'+(n/100).toFixed(2)
+    $('quote6').innerHTML=intro+hint('预计新请求 '+fresh+' 次 · 访客费用 ¥0。项目预留 '+money(cents)+' / 全站剩余 '+money(status.remaining)+'。')+
+     (blocked?'<p role="alert">本批次超出可用额度。可减少模型或场景、调整样本量，或切换浏览器本地推理。不会自动删减题目。</p>':'')+
+     (failed?hint('包含 '+failed+' 次失败记录，未完成网页不计分。'):'')+
+     hint('抽样编号 '+seed+' · 提交后将公开截图和题目发送至 CloseAI。WebClick 每页最多 5 题，ScreenSpot-v2 每页 1 题。')+
+     '<details><summary>各场景覆盖</summary>'+lab27.scenes.map(scene=>{const a=selected.filter(p=>p.scene===scene);return '<p>'+label(scene)+' · '+a.length+' 张 / '+a.reduce((n,p)=>n+p.targets.length,0)+' 个元素</p>'}).join('')+'</details>'
+    $('launch6').disabled=!!blocked||!selected.length
+   }catch{delete lab27.status32;if($('quote6'))$('quote6').innerHTML=intro+hint('未获取额度，点击重新抽样重试。')}
+   return
+  }
   $('quote6').innerHTML='<div class="summary">元素量 · 自动匹配<br><b>'+selected.length+' 张截图 · '+selected.reduce((n,p)=>n+p.targets.length,0)+' 个元素</b><br>浏览器推理 · API 费用 ¥0<br>首次约 '+(lab27.methods.reduce((n,k)=>n+(vision30[k]||0),0)+(lab27.methods.some(k=>vision30[k])?23:0)+(lab27.methods.some(k=>!vision30[k])?8:0))+' MB</div>'+hint('抽样编号 '+seed+' · 符合条件的网页不足时全取。首次体验可选每场景 1 张。')
   $('launch6').disabled=!selected.length
  }
@@ -196,7 +235,12 @@ function configure27(){
  on('launch6',()=>{
   if(lab27.job){route('compare');return}
   const job={ids:selected,methods:[...lab27.methods],rows:[],stop:false,done:0,seed:lab27.seed,task:$('ability19').selectedOptions[0].text}
-  lab27.selected=0;lab27.job=job;lab27.error='';route('compare');run27(job)
+  if(cloud){
+   if(!quote||$('launch6').disabled)return
+   job.states=status.states
+   delete lab27.status32
+  }
+  lab27.selected=0;lab27.job=job;lab27.error='';route('compare');if(cloud)run31(job);else run27(job)
  })
 }
 async function prepare27(q){
