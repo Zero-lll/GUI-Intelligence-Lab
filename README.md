@@ -6,7 +6,24 @@
 
 ## 在浏览器里实际跑一次
 
-[打开新版工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=29) → 保持默认勾选 → **下一步 · 选择场景** → **全部场景** → 样本量选 **试用 · 每场景 1 张** → **开始浏览器实测**。首次运行从本站加载约 8 MB 的 OCR 组件。完成后点逐题命中图，查看正确框和不同方法的落点。下载报告可以离线查看指标。刷新会清除在线测试记录。
+[打开在线工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=30) → 勾选 **Florence-2 Base FT** 与 **Florence-2 Base** → 选择一个场景 → 样本量选 **试用 · 每场景 1 张** → **开始浏览器实测**。完成后点逐题命中图，查看公开答案框和模型落点。下载报告可以离线查看指标。刷新会清除本次测试记录。
+
+![浏览器视觉模型选择](docs/pro/vision30.png)
+
+| 可选项 | 推理方式 | 首次权重下载约 |
+|---|---|---:|
+| [Florence-2 Base FT](https://huggingface.co/onnx-community/Florence-2-base-ft) | 微调权重，直接从截图和英文指令生成区域 | 278 MB |
+| [Florence-2 Base](https://huggingface.co/onnx-community/Florence-2-base) | 基础权重，同一视觉定位任务 | 278 MB |
+| [Florence-2 Large FT](https://huggingface.co/onnx-community/Florence-2-large-ft) | 更大的微调版本，推荐内存充足的电脑 | 833 MB |
+| Tesseract 短语匹配、首词匹配 | 同一个英文 OCR 的两种基线策略 | 合计约 8 MB（含组件） |
+
+三个视觉模型属于同一系列，各自加载独立 Q8 权重。初次还需加载约 23 MB 的 Transformers.js 与 ONNX Runtime Web 运行环境。权重来自 Hugging Face，需能访问其文件服务。浏览器可能复用下载缓存。无需密钥或付费 API。推荐电脑 Chrome，网络和内存不足时可单选 OCR。首次默认勾选 Base FT 与短语基线。选全场景或标准样本前建议先跑一张，整批推理可能需要较长时间。
+
+### 如何保证同题对比
+
+- 所选模型依次使用同一批公开网页和题目，按网页复用视觉特征。推理线程仅接收图片和题目。Florence-2 使用开放词汇检测，去掉英文开头的操作动词后预测区域。取首个矩形或多边形外接框中心，映射回截图坐标，再由评分器与公开框比对。
+- 模型返回无有效区域计为缺答。运行失败、停止和超时导致的未完成网页排除在共同计分范围外。耗时不含加载权重，视觉模型首题包含当页图像编码，OCR 同页耗时均摊。小样本不用于推断模型总体排名。
+- 这些通用视觉模型没有针对本项目调优，可能预测整页或错误区域。七个场景测量的是单次静态定位，不代表真实操作成功率。
 
 ![在线测试选题与评测配置](docs/pro/choose28.png)
 
@@ -14,13 +31,13 @@
 
 浏览器版与本地版共用七个公开场景、题目、答案框和按网页抽样规则。网页截图按原尺寸转为 WebP，压缩可能影响识别精度。默认选人工浏览，每场景 15 张。浏览器按页运行英文 Tesseract OCR，用短语匹配和首词匹配两种策略预测落点，再与公开答案框比较。纯图标和语义指令是这两种策略的局限。自建网页和历史模型成绩均不参与现场计分。下载报告保留指标与坐标，原图复核请在工作台进行。
 
-线上版复建需先按下文恢复两套公开数据，再运行 `python release.py pages` 和 `python hosted.py`，然后用 `python -m http.server 8937 --bind 127.0.0.1 --directory dist/hosted` 预览。另开终端运行 `python online_check.py` 可测试现场识别、落点和导出。依赖及许可见 [浏览器 OCR 说明](browser-ocr/NOTICE.txt)。
+线上版复建需先按下文恢复两套公开数据，再运行 `python release.py pages` 和 `python hosted.py`，然后用 `python -m http.server 8937 --bind 127.0.0.1 --directory dist/hosted` 预览。另开终端运行 `python online_check.py` 可测试现场识别、落点和导出。运行 `python vision_check.py` 可在本地预览站点对 W037 做双模型浏览器实测，首次下载约 580 MB。依赖及许可见 [视觉模型组件](browser-vlm/NOTICE.txt) 和 [浏览器 OCR 说明](browser-ocr/NOTICE.txt)。
 
 ## 体验路径
 
 | 版本 | 建议操作 | 数据范围 |
 | --- | --- | --- |
-| [GitHub Pages](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=29) | 选择方法与场景，现场 OCR，查看错例，导出报告 | 公开标注截图现场识别、归档实测 |
+| [GitHub Pages](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=30) | 选择方法与场景，视觉模型或 OCR 现场推理，查看错例，导出报告 | 公开标注截图现场识别、归档实测 |
 | [离线体验](public/index.html) | 下载仓库后双击 `public/index.html` | 只读归档与交互报告，无需网络和密钥 |
 | 本地工作台 | 运行 `start.cmd`，恢复截图与推理环境，选择场景并提交任务 | 支持实际推理、队列、失败复核、同题比较与本机报告 |
 
@@ -82,7 +99,7 @@ $py = '.lab/Scripts/python.exe'
 
 [其他引擎与权重](docs/v3/reproduce.md) · [模型接入与预算](docs/pro/guide.md) · [第三方贡献](docs/v3/contribution.md) · [数据来源与许可](docs/real.md)
 
-**已知限制**　GoClick 在当前 Windows 环境出现过权重加载崩溃，建议首次演示用历史报告，实跑优先用 RapidOCR。商业模型只验证过本地协议、凭据遮蔽和预算逻辑，未报告商业 API 实测成绩。线上版只在浏览器运行 OCR，不调用本地服务和商业模型。历史文档中的题量与导航对应当时版本，当前入口以本页为准。
+**已知限制**　GoClick 在当前 Windows 环境出现过权重加载崩溃，建议首次演示用历史报告，实跑优先用 RapidOCR。商业模型只验证过本地协议、凭据遮蔽和预算逻辑，未报告商业 API 实测成绩。线上版在浏览器运行 Florence-2 和 OCR，不调用本地服务和商业模型。历史文档中的题量与导航对应当时版本，当前入口以本页为准。
 
 ## 技术与贡献
 

@@ -14,6 +14,12 @@ def build():
  src=src.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'").replace("connect-src 'none'", "connect-src 'self'; worker-src 'self'").replace("img-src data:", "img-src 'self' data: blob:")
  src=src.replace("link('compare','能力矩阵')","link('compare/examples','能力矩阵')")
  src=src.replace('GUI Intelligence Lab · 只读体验','GUI Intelligence Lab · 在线实测').replace('静态展示 · 运行队列仅在本地工作台可用','历史复验 · 与浏览器现场识别分开计分').replace("route('examples')","route('compare/examples')")
+ (site/'vlm').mkdir(exist_ok=True)
+ for n,h in json.loads(Path('browser-vlm/manifest.json').read_text('utf8')).items():
+  srcfile=Path('browser-vlm')/n
+  assert srcfile.name==n and sha256(srcfile.read_bytes()).hexdigest()==h
+  shutil.copyfile(srcfile,site/'vlm'/n)
+ shutil.copyfile('bank/vision.js',site/'vlm/vision.js')
  (site/'index.html').write_text(src,'utf8',newline='\n')
  shutil.copyfile('browser-ocr/manifest.json',site/'manifest.json')
  for n,expected in json.loads(Path('browser-ocr/manifest.json').read_text('utf8')).items():

@@ -1,8 +1,9 @@
 // Embedded only in the hosted edition, inside mountPro.
-const lab27=window.lab27??={history:[],scenes:['人工浏览'],methods:['pair','first'],scale:15,seed:crypto.getRandomValues(new Uint32Array(1))[0]}
-if(!lab27.methods.length)lab27.methods=['pair','first']
+const lab27=window.lab27??={history:[],scenes:['人工浏览'],methods:['base-ft','pair'],scale:15,seed:crypto.getRandomValues(new Uint32Array(1))[0]}
+if(!lab27.methods.length)lab27.methods=['base-ft','pair']
 const pool27=window.bank28??=/*PUBLIC_BANK*/[]
-const methods27={pair:'Tesseract · 短语匹配',first:'Tesseract · 首词匹配'}
+const vision30={'base-ft':278,base:278,'large-ft':833}
+const methods27={'base-ft':'Florence-2 Base FT',base:'Florence-2 Base','large-ft':'Florence-2 Large FT',pair:'Tesseract · 短语匹配',first:'Tesseract · 首词匹配'}
 const uri28=p=>'web/'+p.sha+'.webp'
 const images28=new Map(pool27.flatMap(p=>p.targets.map(t=>[t.id,uri28(p)])))
 function predict28(question,words,method){
@@ -25,12 +26,12 @@ function predict28(question,words,method){
  })
  return point
 }
-function score27(p,q,words,ms,methods){
- const points=methods.map(k=>predict28(q.question,words,k))
+function score27(p,q,row,methods){
+ const points=methods.map(k=>row[k].point)
  const [l,t,r,b]=q.box
  return {id:q.id,page:p.sha,scene:label(p.scene),site:p.source,kind:({text:'文字控件',icon:'图标'})[p.kind]||p.kind,area:q.fine?'小目标':'普通目标',target:q.question,
   hits:points.map(v=>!!v&&l<=v[0]&&v[0]<r&&t<=v[1]&&v[1]<b),
-  invalid:points.map(v=>!v),times:methods.map(()=>Math.round(ms)),
+  invalid:points.map(v=>!v),times:methods.map(k=>row[k].ms),
   evidence:{box:q.box,q:q.question,size:[p.w,p.h],points}}
 }
 function cards28(root,list){
@@ -65,8 +66,8 @@ function gallery28(){
 function onlineHome(){
  head(0)
  $('leaf').innerHTML='<div class="desk11"><div><small>GUI Intelligence Lab　 /　 浏览器实测</small><h1>网页理解评测</h1>'+hint('用 WebClick 和 ScreenSpot-v2 的真实网页截图与公开答案框，现场测试控件定位。无需密钥。')+line(action('next27','选择场景 →')+btn('demo11','查看公开题库实测'))+'</div><div class="recent11"><button id="case26"><small>在线实测 · 7 个场景</small><b>选择网页与任务 ↗</b></button><button id="sites26"><small>公开题库 · 7 个场景</small><b>585 张网页 · 1,763 道题 ↗</b></button></div></div>'+
- pane('<h2>选择参评方法</h2>'+hint('两种定位方法共用一次 Tesseract 英文 OCR 现场识别。两者是同一引擎的不同策略，对纯图标识别能力有限。')+
- '<details id="picker12" open><summary id="chooseModels12">选择模型与定位方法</summary><div id="choices12">'+Object.entries(methods27).map(([k,name])=>'<label><input type="checkbox" value="'+k+'" '+(lab27.methods.includes(k)?'checked':'')+'><b>'+name+'</b><small>'+({pair:'优先匹配指令中的连续词组和日期',first:'按阅读顺序取首个匹配的关键词'})[k]+'</small></label>').join('')+'</div></details>'+hint('现场测试只抽取公开标注题。首次启动需下载约 8 MB 的识别组件。')+line(action('goData','下一步 · 选择场景 →')+btn('archive27','查看四模型历史实验')))
+ pane('<h2>选择参评模型</h2>'+hint('Florence-2 直接读取网页和指令。Base 与 Base FT 是同规模的不同权重，Large FT 更耗内存。Tesseract 两项共用英文 OCR，仅作基线。')+
+ '<details id="picker12" open><summary id="chooseModels12">选择模型与定位方法</summary><div id="choices12">'+Object.entries(methods27).map(([k,name])=>'<label><input type="checkbox" value="'+k+'" '+(lab27.methods.includes(k)?'checked':'')+'><b>'+name+'</b><small>'+({'base-ft':'视觉语言模型 · 微调版 · 约 278 MB',base:'视觉语言模型 · 基础版 · 约 278 MB','large-ft':'视觉语言模型 · 大型微调版 · 约 833 MB',pair:'优先匹配指令中的连续词组和日期',first:'按阅读顺序取首个匹配的关键词'})[k]+'</small></label>').join('')+'</div></details>'+hint('免费 · 无需密钥。首次启动从 Hugging Face 下载权重，浏览器可缓存。推荐电脑 Chrome，先选试用 1 张。截图和指令在设备内处理。')+line(action('goData','下一步 · 选择场景 →')+btn('archive27','查看四模型历史实验')))
  function sync(){
   lab27.methods=Array.from(el.querySelectorAll('#choices12 input:checked'),i=>i.value)
   $('case26').disabled=$('goData').disabled=$('next27').disabled=!lab27.methods.length
@@ -109,7 +110,7 @@ function configure27(){
   if(version!==serial||!$('sample7'))return
   selected=lab27.scenes.flatMap(scene=>ranked.filter(p=>p.scene===scene&&p.targets.length).sort(cmp).slice(0,lab27.scale===100?Infinity:lab27.scale))
   cards28($('sample7'),selected)
-  $('quote6').innerHTML='<div class="summary">元素量 · 自动匹配<br><b>'+selected.length+' 张截图 · '+selected.reduce((n,p)=>n+p.targets.length,0)+' 个元素</b><br>现场 OCR · API 费用 ¥0</div>'+hint('抽样编号 '+seed+' · 符合条件的网页不足时全取。首次体验可选每场景 1 张。')
+  $('quote6').innerHTML='<div class="summary">元素量 · 自动匹配<br><b>'+selected.length+' 张截图 · '+selected.reduce((n,p)=>n+p.targets.length,0)+' 个元素</b><br>浏览器推理 · API 费用 ¥0<br>首次约 '+(lab27.methods.reduce((n,k)=>n+(vision30[k]||0),0)+(lab27.methods.some(k=>vision30[k])?23:0)+(lab27.methods.some(k=>!vision30[k])?8:0))+' MB</div>'+hint('抽样编号 '+seed+' · 符合条件的网页不足时全取。首次体验可选每场景 1 张。')
   $('launch6').disabled=!selected.length
  }
  selector('chips7',pool27,lab27.scenes,a=>{lab27.scenes=a;return draw()})
@@ -130,44 +131,96 @@ async function prepare27(q){
 }
 
 async function run27(job){
- let worker
- const files=new URL('browser-ocr/',location.href)
- const url=f=>new URL(f,files).href
- try{
-  if(!window.Tesseract)await new Promise((ok,fail)=>{const s=document.createElement('script');s.src=url('tesseract.min.js');s.onload=ok;s.onerror=fail;document.head.append(s)})
-  const timeout=(promise,n)=>new Promise((ok,fail)=>{const timer=setTimeout(()=>fail(Error('timeout')),n);promise.then(ok,fail).finally(()=>clearTimeout(timer))})
-  worker=await timeout(Tesseract.createWorker('eng',1,{workerPath:url('worker.min.js'),corePath:url('tesseract-core-lstm.wasm.js'),langPath:files.href.slice(0,-1),gzip:false,workerBlobURL:false,cacheMethod:'none',errorHandler:()=>{}}),45000)
-  await worker.setParameters({tessedit_pageseg_mode:'11'})
-  for(const q of job.ids){
-   if(job.stop)break
-   const t=performance.now()
-   const canvas=await timeout(prepare27(q),30000)
-   const {data}=await timeout(worker.recognize(canvas),60000)
-   const words=data.words.map(({text,bbox:b})=>({word:text.toLowerCase().replace(/[^a-z0-9]/g,''),x:Math.round((b.x0+b.x1)*q.w/(2*canvas.width)),y:Math.round((b.y0+b.y1)*q.h/(2*canvas.height))})).filter(x=>x.word)
-   const ms=Math.round(performance.now()-t)
-   for(const target of q.targets)job.rows.push(score27(q,target,words,ms/q.targets.length,job.methods))
-   job.done++
-   lab27.refresh?.()
-  }
- }catch(e){lab27.error='识别组件加载或运行失败。请检查网络或换用新版 Chrome 重试。已完成部分单独保留。'}
- finally{
-  worker?.terminate()
-  if(job.rows.length){
-   const date=new Date().toLocaleString('zh-CN')
-   lab27.history.unshift({title:'公开网页 · '+date+' · '+job.done+'/'+job.ids.length+' 张 · '+job.rows.length+' 题',rows:job.rows,models:job.methods.map(k=>({id:k,name:methods27[k],rev:'Tesseract.js 5.1.1',date,cache:0,regions:0})),type:'浏览器 OCR 实测 · 同页耗时平摊',task:job.task,pageSeed:job.done===job.ids.length?job.seed:null,finger:'抽样编号 '+job.seed,subsetNote:job.done<job.ids.length?'测试未完成，仅展示部分结果':''})
-   lab27.history.length=Math.min(10,lab27.history.length)
-  }
-  lab27.job=null;lab27.refresh?.()
+ const outcomes=new Map(),issues=[]
+ const ocr=job.methods.filter(k=>!vision30[k])
+ const groups=[...job.methods.filter(k=>vision30[k]).map(k=>[k]),...(ocr.length?[ocr]:[])]
+ job.total=groups.length*job.ids.length
+ const status=s=>{job.status=s;lab27.refresh?.()}
+ function request(worker,payload,limit){
+  return new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>end(null,'等待超时'),limit)
+   function end(data,error){
+    clearTimeout(timer);job.cancel=null
+    if(error)reject(Error(error));else resolve(data)
+   }
+   job.cancel=()=>end(null,'停止')
+   worker.onerror=e=>end(null,e.message||'组件加载失败')
+   worker.onmessage=({data})=>{
+    if(data.status)status(data.status)
+    else end(data,data.error)
+   }
+   worker.postMessage(payload)
+  })
  }
+ for(const group of groups){
+  if(job.stop)break
+  const key=group[0],vision=vision30[key]
+  let worker
+  job.current=group.map(k=>methods27[k]).join(' / ')
+  status('正在加载组件')
+  try{
+   if(vision){
+    worker=new Worker('vlm/vision.js',{type:'module'})
+    await request(worker,{key},600000)
+   }else{
+    const files=new URL('browser-ocr/',location.href)
+    const url=f=>new URL(f,files).href
+    if(!window.Tesseract)await new Promise((ok,fail)=>{const s=document.createElement('script');s.src=url('tesseract.min.js');s.onload=ok;s.onerror=fail;document.head.append(s)})
+    worker=await timeout30(Tesseract.createWorker('eng',1,{workerPath:url('worker.min.js'),corePath:url('tesseract-core-lstm.wasm.js'),langPath:files.href.slice(0,-1),gzip:false,workerBlobURL:false,cacheMethod:'none',errorHandler:()=>{}}),60000)
+    await worker.setParameters({tessedit_pageseg_mode:'11'})
+   }
+   for(const p of job.ids){
+    if(job.stop)break
+    status(label(p.scene)+' · 读取截图')
+    let result
+    if(vision){
+     result=await request(worker,{url:new URL(uri28(p),location.href).href,questions:p.targets.map(t=>t.question)},300000)
+    }else{
+     const t=performance.now()
+     const canvas=await timeout30(prepare27(p),30000)
+     const {data}=await timeout30(worker.recognize(canvas),60000)
+     const words=data.words.map(({text,bbox:b})=>({word:text.toLowerCase().replace(/[^a-z0-9]/g,''),x:Math.round((b.x0+b.x1)*p.w/(2*canvas.width)),y:Math.round((b.y0+b.y1)*p.h/(2*canvas.height))})).filter(x=>x.word)
+     result={words,ms:Math.round((performance.now()-t)/p.targets.length)}
+    }
+    p.targets.forEach((q,i)=>{
+     const row=outcomes.get(q.id)||{}
+     for(const k of group)row[k]=vision?{point:result.points[i],ms:result.times[i]}:{point:predict28(q.question,result.words,k),ms:result.ms}
+     outcomes.set(q.id,row)
+    })
+    job.done++;lab27.refresh?.()
+   }
+  }catch(e){
+   if(!job.stop)issues.push(job.current+' 运行中断，检查模型下载网络或设备内存后重试。'+String(e.message||'').split('?')[0].slice(0,90))
+  }finally{worker?.terminate()}
+ }
+ const rows=job.ids.flatMap(p=>p.targets.flatMap(q=>{
+  const row=outcomes.get(q.id)
+  if(!job.methods.every(k=>row?.[k]))return []
+  return [score27(p,q,row,job.methods)]
+ }))
+ const pages=new Set(rows.map(r=>r.page)).size
+ if(job.stop)issues.push('已停止')
+ const partial=pages!==job.ids.length
+ if(partial)issues.push('共同完成 '+pages+' / '+job.ids.length+' 张，未完成的网页不计分。')
+ lab27.error=issues.join(' ');lab27.selected=rows.length?0:-1
+ if(rows.length){
+  const date=new Date().toLocaleString('zh-CN')
+  lab27.history.unshift({title:'公开网页 · '+date+' · '+pages+'/'+job.ids.length+' 张 · '+rows.length+' 题',rows,models:job.methods.map(k=>({id:k,name:methods27[k],rev:vision30[k]?'Florence-2 Q8 · '+k:'Tesseract.js 5.1.1',date,cache:0,regions:0})),type:'浏览器现场推理 · 仅共同完成题',task:job.task,pageSeed:partial?null:job.seed,finger:'抽样编号 '+job.seed,subsetNote:partial?'部分样本 · 只统计共同完成的网页':''})
+  lab27.history.length=Math.min(10,lab27.history.length)
+ }
+ lab27.job=null;lab27.refresh?.()
+}
+function timeout30(p,n){
+ return new Promise((ok,fail)=>{const timer=setTimeout(()=>fail(Error('timeout')),n);p.then(ok,fail).finally(()=>clearTimeout(timer))})
 }
 function board27(){
  function repaint(){
   if(!el.isConnected)return
   const j=lab27.job
   el.innerHTML='<div class="head24"><h1>工作台</h1>'+line(link('','新建评测')+link('compare/examples','历史报告'))+'</div>'+
-  pane('<h2>评测队列</h2>'+(j?'<p>'+(j.stop?'正在停止':j.rows.length?'正在识别':'正在加载识别组件')+' · '+j.done+' / '+j.ids.length+' 张</p><progress style="width:100%" max="'+j.ids.length+'" value="'+j.done+'"></progress>'+hint(j.methods.map(k=>methods27[k]).join(' · '))+btn('stop27','停止评测'):hint(lab27.error||'当前没有运行中的任务。'))+hint('浏览器测试记录保留在本标签页，刷新后清空。可下载报告留存。'))+'<div id="online27"></div>'
-  on('stop27',()=>{j.stop=true;repaint()})
-  if(!j&&lab27.history.length)experiment($('online27'),lab27.history,{index:lab27.selected||0,a:0,b:1},{download,image:id=>images28.get(id)})
+  pane('<h2>评测队列</h2>'+(j?'<p>'+(j.stop?'正在停止':esc(j.current+' · '+j.status))+' · '+j.done+' / '+j.total+' 页次</p><progress style="width:100%" max="'+j.total+'" value="'+j.done+'"></progress>'+hint(j.methods.map(k=>methods27[k]).join(' · '))+btn('stop27','停止评测'):hint(esc(lab27.error)||'当前没有运行中的任务。'))+hint('浏览器测试记录保留在本标签页，刷新后清空。可下载报告留存。'))+'<div id="online27"></div>'
+  on('stop27',()=>{j.stop=true;j.cancel?.();repaint()})
+  if(!j&&lab27.history.length&&!(lab27.error&&lab27.selected<0))experiment($('online27'),lab27.history,{index:lab27.selected||0,a:0,b:1},{download,image:id=>images28.get(id)})
   else if(!j)$('online27').innerHTML=line(action('start27','开始在线测试 →')+btn('sample27','查看 40 题公开复验'))
   on('start27',()=>route(''));on('sample27',()=>route('compare/examples'))
  }

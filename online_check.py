@@ -14,6 +14,7 @@ with sync_playwright() as w:
  p.on('response',lambda r: print(r.status,r.url,flush=True) if r.status>=400 or 'browser-ocr' in r.url else None)
  p.goto(url)
  print(p.inner_text('body')[:140],flush=True)
+ p.uncheck('input[value="base-ft"]');p.check('input[value="first"]')
  p.click('#goData');p.wait_for_selector('#launch6')
  p.locator('#quote6').get_by_text('15 张截图',exact=False).wait_for()
  p.click('#chip0')
