@@ -2,7 +2,7 @@
 
 <div align="center">
 
-### [进入在线工作台 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=35)　｜　[打开真实实验报告 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=35)　｜　[浏览公开题库 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/datasets)
+### [进入在线工作台 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=35)　｜　[打开真实实验报告 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=35)　｜　[浏览公开题库 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/datasets)　｜　[产品迭代历程](#06-产品迭代历程)
 
 </div>
 
@@ -103,7 +103,41 @@
 
 测量范围是截图上的单步定位。页面语义理解、多步任务完成率需要另外验证。[数据治理](docs/pro/webclick.md) · [评分协议](docs/pro/protocol.md) · [数据许可](docs/real.md)
 
-## 06　工程实现与数据库
+## 06 产品迭代历程
+
+最初，工作台只需要回答「同一批题，哪个模型点得更准？」到了五模型实测阶段，首轮出现两次请求失败，另有一页虽然返回成功，却没有可用坐标。于是报告把**用户实际拿到的结果**和**模型在共同题上的定位能力**分开呈现。
+
+![六个里程碑，从独立复验、公开题库和按页抽样，到浏览器实测、云端五模型和量化选型](docs/pro/evolution.svg)
+
+### 三次改变评测结果解读方式的迭代
+
+| 发现的问题 | 产品调整 | 现在能回答的问题 |
+| :--- | :--- | :--- |
+| 自采页面和公开基准的标注来源不同 | [V16 切换正式题库](docs/STATUS.md#公开题库切换-v16)，保留自采网页作参考 | 每道题的标准答案从哪里来？ |
+| 一张日历图有 5 题，论坛图只有 1 题 | [按网页抽样与计分](docs/pro/workflow26.md)，同时展示逐题命中率与场景等权分 | 总分领先是否由少数多题页面带动？ |
+| 请求失败会让共同样本变少 | [五模型报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=35)保留首轮分母，补测另列 | 即使同样命中 14/16，用户第一次能拿到多少正确结果？ |
+
+<details>
+<summary><strong>展开查看历代界面、版本提交与可交互的历史报告</strong></summary>
+
+| [早期 · 独立复验首页](docs/portfolio/home.png) | [本机工作台 · 任务队列与同题对比](docs/pro/board26.png) |
+| :---: | :---: |
+| ![早期研究首页](docs/portfolio/home.png) | ![工作台任务队列](docs/pro/board26.png) |
+
+| 里程碑 | 交付成果 | 版本证据 |
+| :--- | :--- | :--- |
+| 独立复验 | 在冻结的 40 道题上复验 GoClick 与 RapidOCR，保留业务对象消歧实验 | [V4 归档](https://github.com/Zero-lll/GUI-Intelligence-Lab/tree/fd4f2c877f4f2916a7452d0270432583c1949442) |
+| 公开题库 | WebClick 与 ScreenSpot-v2 覆盖七个场景，逐题可查看答案框 | [题库切换记录](docs/STATUS.md#公开题库切换-v16) |
+| 评测工作台 | 自动匹配目标、按页抽样、最近批次与队列、失败隔离 | [本地工作台快照](https://github.com/Zero-lll/GUI-Intelligence-Lab/tree/96b6889a9e68095241c85d437631b1a8d45fa809) |
+| 浏览器实测 | 访客可以直接在设备上运行 OCR 和三款 Florence-2 模型 | [七场景 OCR](https://github.com/Zero-lll/GUI-Intelligence-Lab-Demo/commit/035590bc733d2dc26bffddcdc3665c5b8d03097c) · [视觉推理](https://github.com/Zero-lll/GUI-Intelligence-Lab-Demo/commit/2a3932b73f0e8278dc446f165bcbd78f720cc50a) |
+| 云端五模型 | 增加服务端密钥保护、预算预留、同页多目标推理和结果复用 | [五模型接入](https://github.com/Zero-lll/GUI-Intelligence-Lab/commit/9d1689ffdd8ea391cba14bfac0be40ed3cbcf24e) · [多目标评测](https://github.com/Zero-lll/GUI-Intelligence-Lab/commit/861aff030ef6112836750f0b706ce1a04368059a) |
+| 量化选型 | 从双模型单场景错例分析扩展到五模型七场景，对照交付、定位、耗时与用量 | [历史双模型报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/pair.html) · [五模型实验记录](https://github.com/Zero-lll/GUI-Intelligence-Lab/tree/de0f73ae5a34661a89e546fea8781cd5baf6940e/docs/pro) |
+
+早期版本号沿用[项目记录](docs/STATUS.md)，后期按功能发布归档。历次实验使用的样本与模型不同，不能把跨版本分数差直接当成模型提升幅度。
+
+</details>
+
+## 07　工程实现与数据库
 
 | 环节 | 实现与源码 |
 | :--- | :--- |
@@ -121,7 +155,7 @@
 
 项目复用 EvalScope 客户端、Playwright、RapidOCR 和开源视觉模型。自主实现截图与标注核验、同页多目标抽样、任务恢复、共同样本对比、网页等权计分和可离线复核的交互报告。[开源复用清单](docs/v3/contribution.md)
 
-## 07　本地启动与开发
+## 08　本地启动与开发
 
 Windows + Python 3.12，在仓库根目录运行 `start.cmd`，首次启动需要联网安装依赖。按终端提示打开[本机工作台](http://127.0.0.1:8768/#6)。仅查看历史归档可下载仓库后双击 [public/index.html](public/index.html)。当前公开实测入口在本页顶部。
 
