@@ -1,21 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 286" role="img" aria-labelledby="title">
-<title id="title">GUI Intelligence Lab · WebClick 22 个目标的同题对比</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title">
+<title id="title">GUI Intelligence Lab · 五款视觉模型 · 七个场景 · 585 张网页 · 1,763 个标注目标</title>
 <defs>
-<linearGradient id="night" x2="1" y2=".35"><stop stop-color="#0a1733"/><stop offset="1" stop-color="#253e79"/></linearGradient>
-<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#95bcff" opacity=".25"/></pattern>
+<linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#08132b"/><stop offset=".65" stop-color="#122556"/><stop offset="1" stop-color="#194194"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#95b8ff" opacity=".3"/></pattern>
 </defs>
-<rect width="1120" height="286" rx="24" fill="url(#night)"/>
-<rect width="1120" height="286" rx="24" fill="url(#grid)"/>
-<g font-family="Segoe UI,Arial,sans-serif" fill="white">
-<g transform="translate(48 51)" fill="none" stroke="#61e6cb" stroke-width="3"><path d="M0 10V0h10m9 0h10v10m0 9v10H19m-9 0H0V19"/><circle cx="14.5" cy="14.5" r="5"/></g>
-<text x="94" y="73" fill="#80ead8" font-size="17" letter-spacing="3">MULTIMODAL EVALUATION</text>
-<text x="46" y="150" font-weight="700" font-size="53" letter-spacing="-1.6">GUI Intelligence Lab</text>
-<text x="50" y="211" font-size="20" fill="#cadbff">7 SCENES　 /　 585 PAGES　 /　 1,763 TARGETS</text>
-<rect x="632" y="32" width="450" height="222" rx="18" fill="#0d193b" opacity=".82" stroke="#5974aa"/>
-<g transform="translate(662 69)" font-size="17">
-<text fill="#b3caff" letter-spacing="1.3">WEBCLICK　 /　 5 PAGES　 /　 22 TARGETS</text>
-<text y="47">Qwen 3.5 Flash</text><text x="385" y="47" text-anchor="end">21 / 22</text>
-<rect y="60" width="386" height="12" rx="6" fill="#314469"/><rect y="60" width="368.45" height="12" rx="6" fill="#55e0c5"/>
-<text y="115">DeepSeek V4.1 Flash</text><text x="385" y="115" text-anchor="end">19 / 22</text>
-<rect y="128" width="386" height="12" rx="6" fill="#314469"/><rect y="128" width="333.36" height="12" rx="6" fill="#8ca7ff"/>
-</g></g></svg>
+<rect width="1200" height="430" rx="24" fill="url(#bg)"/>
+<rect x="735" width="460" height="302" fill="url(#dots)"/>
+<g font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif" fill="white">
+<text x="55" y="62" fill="#64edcf" font-size="19" font-weight="600" letter-spacing="4">MULTIMODAL　/　GUI EVALUATION</text>
+<text x="50" y="149" font-size="71" font-weight="700" letter-spacing="-2.6">GUI Intelligence Lab</text>
+<text x="55" y="203" font-size="29" fill="#d4e4ff" letter-spacing="2">多模态网页定位评测与模型选型工作台</text>
+<g transform="translate(55 238)" font-size="19" font-weight="600" fill="#e5edff">
+<circle cx="5" cy="12" r="5" fill="#75aaff"/><text x="20" y="19">DeepSeek V4.1 Flash</text>
+<circle cx="234" cy="12" r="5" fill="#9c95ff"/><text x="249" y="19">Qwen 3.5 Flash</text>
+<circle cx="421" cy="12" r="5" fill="#ff8da6"/><text x="436" y="19">MiniMax M4</text>
+<circle cx="575" cy="12" r="5" fill="#51e9ce"/><text x="590" y="19">Kimi K2.5</text>
+<circle cx="706" cy="12" r="5" fill="#ffd088"/><text x="721" y="19">GLM 5.3 Flash</text>
+</g>
+<g transform="translate(870 47)">
+<rect width="268" height="174" rx="17" fill="#0f2150" stroke="#789fff" stroke-width="2"/>
+<path d="M0 33H268" stroke="#526b9d"/>
+<g fill="#779bdf"><circle cx="18" cy="17" r="4"/><circle cx="32" cy="17" r="4"/><circle cx="46" cy="17" r="4"/></g>
+<path d="M22 60h144M22 80h92" stroke="#6681c0" stroke-width="9" stroke-linecap="round"/>
+<rect x="20" y="111" width="147" height="43" rx="9" fill="#155b69" stroke="#54eacd" stroke-width="2.5"/>
+<text x="39" y="138" font-size="16" fill="#a9fff2">Contact sales</text>
+<circle cx="191" cy="85" r="11" stroke="#88aaff" stroke-width="4" fill="none"/>
+<circle cx="126" cy="131" r="22" stroke="#5cfde5" stroke-width="3" fill="none"/>
+<path d="M126 131l11 34 6-12 14-2z" stroke="#112348" stroke-width="2" fill="white"/>
+</g>
+<rect x="32" y="297" width="1136" height="106" rx="15" fill="#07142e" opacity=".73"/>
+<g transform="translate(174 0)" text-anchor="middle"><text y="349" font-size="42" font-weight="700" fill="#6cebd6">5</text><text y="382" font-size="20" fill="#ccdefd">云端模型</text></g>
+<g transform="translate(458 0)" text-anchor="middle"><text y="349" font-size="42" font-weight="700" fill="white">7</text><text y="382" font-size="20" fill="#ccdefd">网页场景</text></g>
+<g transform="translate(742 0)" text-anchor="middle"><text y="349" font-size="42" font-weight="700" fill="white">585</text><text y="382" font-size="20" fill="#ccdefd">真实网页</text></g>
+<g transform="translate(1026 0)" text-anchor="middle"><text y="349" font-size="42" font-weight="700" fill="white">1,763</text><text y="382" font-size="20" fill="#ccdefd">标注目标</text></g>
+<path d="M316 321v58m284-58v58m284-58v58" stroke="#35507f"/>
+</g></svg>
