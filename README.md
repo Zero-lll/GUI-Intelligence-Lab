@@ -6,6 +6,8 @@
 
 </div>
 
+[![播放产品演示 · 01:17 · 五模型评测、报告对比与错例复核](docs/pro/watch.svg)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/video.html?v=1)
+
 # GUI Intelligence Lab
 
 **给五款视觉模型看同一批网页，谁点得准，谁响应快，谁更容易点错？** 在浏览器中选择模型和场景，工作台会自动匹配公开标注、运行同题评测、生成可下载的对比报告。每一道错题都能回到原网页截图，查看模型实际点在了哪里。
