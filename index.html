@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon href="data:,"><title>GUI Intelligence Lab</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#18283e;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}aside{position:fixed;inset:0 auto 0 0;width:232px;padding:26px 15px;background:#12223b;color:white}strong{font-size:16px;letter-spacing:-.3px}i{display:inline-grid;place-items:center;background:#67efd0;color:#14294a;border-radius:9px;width:32px;height:32px;font:24px Arial;margin-right:5px}nav{margin-top:48px}nav button{display:block;width:100%;background:none;border:none;text-align:left;margin-bottom:9px;color:#bdcadd;padding:14px 22px;font-size:15px}nav button:hover,.active{background:#223d55;color:#72f4d8}footer{position:absolute;bottom:28px;left:34px;color:#9ab6ce;line-height:2}main{margin-left:232px}header{background:white;border-bottom:1px solid #e4e9ef;padding:18px 4%;color:#74849a}header span{float:right;font-size:12px}#body{max-width:1350px;padding:30px 4% 70px;margin:auto}section,dialog{background:white;border:1px solid #e1e7ee;border-radius:16px;padding:24px;margin:0 0 16px;box-shadow:0 4px 13px #263c5f04}button,input,select,textarea{border:1px solid #d9e1eb;border-radius:8px;background:white;color:inherit;font:inherit;padding:8px 13px;accent-color:#007f70}button,select,label,summary{cursor:pointer}button:hover{filter:brightness(.95);border-color:#22b59a}button:disabled{opacity:.6}.primary,.mint{background:#087d70;color:white;border-color:transparent;font-weight:600;padding:10px 20px}.mint{background:#76f3d2;color:#123333}.glass{background:transparent;color:white;border-color:#ffffff60;padding:10px 20px}.hero{isolation:isolate;position:relative;overflow:hidden;padding:32px 36px;background:linear-gradient(110deg,#152b4b,#17495b 70%,#11675f);color:white}.hero p{color:#c5dbe4;margin:6px 0 22px}.hero label{color:#83efd5;font:600 11px monospace;letter-spacing:2px}.art{position:absolute;inset:0 0 0 50%;z-index:-1;background:radial-gradient(#95ffea40 1px,transparent 1px) 0 0/17px 17px;mask-image:linear-gradient(90deg,transparent,#000 35%)}.lens{position:absolute;right:16%;top:19%;width:221px;height:140px;transform:rotate(-12deg) skew(9deg);background:linear-gradient(120deg,#ffffff25,#65f5da09);border:1px solid #a4efea;border-radius:18px;box-shadow:-12px 15px #347678,-13px 16px #81c5ce,-25px 31px #255869,-26px 32px #95dfdd80;color:#99ffe1;font:104px/136px monospace;text-align:center}.lens:before{content:'';position:absolute;inset:27px 66px;border:2px dashed #78ffde;border-radius:8px}h1{font-size:30px;letter-spacing:-1px;margin:10px 0 18px}.hero h1{margin:7px 0;font-size:34px}h2{font-size:21px;margin:25px 0 14px}h3{margin:0 0 10px;font-size:17px}p{color:#68798d;margin:8px 0}small,.cell{display:inline-block;background:#e8f6f3;color:#106f63;border-radius:6px;padding:3px 8px;font-size:12px;border:0;margin:2px}.grid,#cards,#gallery,.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid>div+div{border-left:1px solid #e1e7ee;padding-left:26px}.grid select,.model{display:block;width:100%;margin:10px 0;font-size:14px}.model{border:1px solid #dfe5ed;border-radius:10px;padding:7px 12px}.model:has(:checked){border-color:#269d90;background:#f0fbf8}.bar,.record,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{margin:12px 0}.bar .primary,.record div:last-child,.bar select:last-child{margin-left:auto}.record{padding:16px 24px;gap:6%;margin-bottom:10px}.record p{font-size:12px;margin:3px 0}.record b{font-size:16px}details{margin:10px 0;color:#5d748b}pre{white-space:pre-wrap;overflow-wrap:anywhere}img{display:block;width:100%}#cards>section:only-child{grid-column:1/-1}.big{font-size:34px;color:#087d70}#decision h2{margin:15px 0 5px}input[type=number]{width:80px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{padding:10px;border-bottom:1px solid #edf0f4}th{color:#6a7990;background:#f5f8fa}.cell{font-size:14px;font-variant-numeric:tabular-nums}.row{width:100%;text-align:left;border:0;border-top:1px solid #edf0f4;border-radius:0;padding:14px 0}.row span{flex:1}.row em{font-style:normal;width:150px}.ok{color:#097764}.bad{color:#bc4a23}.scroll{overflow:auto}.proof{grid-template-columns:minmax(0,1fr) 280px}dialog{margin:auto;width:95vw;max-width:1550px;color:inherit}dialog::backdrop{background:#0a172dc9}#pic{position:relative;margin-bottom:10px}.zoom{width:1300px}svg{position:absolute;width:100%;inset:0;fill:none;stroke-width:4}.point{fill:#ff552b;stroke:white}.target{stroke:#00af83}.hit{stroke:#e64f20;stroke-dasharray:9 4}textarea{width:100%;min-height:94px}article{padding:15px;background:#f5f8fa;border-radius:12px;overflow-wrap:anywhere}#toast{position:fixed;bottom:30px;left:40%;background:#18394c;color:white;padding:10px 20px;border-radius:12px}a{color:#087d70}
+@media(max-width:950px){aside{position:static;width:auto;padding:12px}nav{display:flex;margin:8px 0 0}nav button{white-space:nowrap;padding:7px;font-size:12px;margin:0;text-align:center}footer,header,.art{display:none}main{margin:0}.grid,#cards,#gallery,.proof{grid-template-columns:minmax(0,1fr)}.grid>div+div{border:0;padding:0}#body{padding:14px}.hero,section,dialog{padding:15px}.hero h1,h1{font-size:25px}.row span{flex-basis:70%}.row em{width:auto;font-size:12px}#cards{gap:0}input,select,.record>div{max-width:100%}.record{gap:10px}.bar .primary,.record div:last-child{margin:0}h2{font-size:18px}dialog{max-width:98vw}}.download{display:inline-block;border:1px solid #ffffff66;border-radius:8px;text-decoration:none}.webhero{padding:24px 30px}.webhero h1{font-size:29px} #wcards>section{border-top:3px solid #209c91}#wcards>section+section{border-color:#695ae0} #witems .row em{width:90px}#witems .row b{width:52px} @media(max-width:950px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}nav button{min-width:0}.hero button,.download{margin:4px 0}.webhero{padding:15px}.webhero h1{font-size:23px}} </style><link rel=stylesheet href="/bank/v3.css">
+<aside><strong><i>◩</i> GUI Intelligence Lab</strong><nav></nav><footer>●　本机运行<br>EvalScope　1.16.0</footer></aside>
+<main><header>模型评测　 /　 <b id=crumb></b><span>仅本地存储　 •　 v4.0</span></header><div id=body>正在读取本机数据…</div></main>
+<dialog id=modal></dialog><div id=toast hidden></div>
+<link rel="stylesheet" href="/bank/lab.css"><script src="/bank/results.js"></script><script src="/bank/studio.js"></script><script>window.casePath=id=>"/case/"+id</script><script src="/bank/v3.js"></script><script src="/bank/real.js"></script><script>
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;'), uniq=a=>[...new Set(a)], kinds={T:'状态读取',C:'图标语义',P:'元素定位'}, pct=(a,b)=>b?(a*100/b).toFixed(1)+'%':'—', ratio=a=>a.filter(x=>x.ok).length+'/'+a.length, btn=(label,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+label+'</button>',select=(id,items,title,fn='')=>'<select id="'+id+'" onchange="'+fn+'">'+(title?'<option value="">'+title+'</option>':'')+items.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>',tag=x=>'<small>'+esc(x)+'</small>',json=x=>esc(JSON.stringify(x,null,2))
+let db,view,runs=[],data=[],scene='',kind='',filter='',current=[],pos=0,selected=0,limits={},verdict='',timer,preview=[],diff=[],comparison={},nonce,downloadData
+function notify(t){toast.innerText=t;toast.hidden=false;setTimeout(()=>toast.hidden=true,3000)}
+window.onunhandledrejection=e=>notify(e.reason.message)
+async function api(x){
+ let r=await fetch(x&&typeof x=='object'?'/do':'/api'+(x?'/'+x:''),typeof x=='object'?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)}:{})
+ if(!r.ok)throw Error((await r.json()).detail||'加载失败')
+ return r.json()
+}
+function go(s){if(location.hash=='#'+s)load();else location.hash=s}
+const tabs=['模拟演示','模拟题库','模拟记录','模拟比较','早期实验']
+async function load(){
+ clearTimeout(timer);modal.close();db=await api();let [v,...ids]=location.hash.slice(1).split('/');view=v===''&&db.v3?6:+v||0
+ crumb.innerText=view==5?'真实网页':view==4?'评测报告':tabs[view]
+ $('nav').innerHTML=tabs.map((s,i)=>btn(['▦','▤','◷','⇄','◎'][i]+'　'+s,'go('+(i===4?5:i)+')',view==(i===4?5:i)?'active':'')).join('')
+ if(db.v3){
+ let pages=[['','研究首页'],['new','新建评测'],['runs','任务与历史'],['study','真实对照'],['pair','业务错例'],['choose','选型助手'],['method','方法与贡献'],['overview','实验档案']]
+ let route=ids[0]||''
+ $('nav').insertAdjacentHTML('afterbegin',pages.map(([k,label])=>btn(label,"go('6/"+k+"')",view==6&&route===k?'active':'')).join(''))
+ if(view==6){crumb.innerText=pages.find(x=>x[0]===route)?.[1]||'实验中心'
+ if(['','study','pair','choose','method'].includes(route)){clearTimeout(labTimer);studio(body,route,true);window.scrollTo(0,0);return}
+ await labPage(ids);return}
+ }
+ if(view==5){await realPage();return}
+ if(view==0)home()
+ if(view==1)await bank()
+ if(view==2||view==3&&!ids.length)historyPage()
+ if(view==4||view==3&&ids.length){if(!ids.length||ids.some(id=>!db.runs.find(r=>r.id===id)))return go(2);await show(ids)}
+ if(db.runs.some(x=>['运行中','排队'].includes(x.status)))timer=setTimeout(async()=>{if(view==2||view==0){await load()}else if([3,4].includes(view)&&!modal.open)load()},800)
+}
+onhashchange=load
+function home(){
+ nonce=crypto.randomUUID()
+ body.innerHTML='<section class=hero><div class=art><div class=lens>⊹</div></div><label>GUI　/　VISION BENCHMARK</label><h1>网页理解评测</h1><p>ScreenSpot-v2 · 32 张真实网页截图，查看视觉模型与 OCR 的逐题落点。</p>'+btn('查看真实评测　↗','go(5)','mint')+' '+btn('体验示例 · 模拟','example()','glass')+' '+btn('浏览题库','go(1)','glass')+'</section><h2>新建评测　<small>自建题库</small></h2><section><div class=grid><div><label>01　选择题库</label><h3>'+select('dataset',Object.keys(db.banks),'','plan()')+'</h3><div id=coverage></div><p>来源 · 自建渲染　 /　 每页合并三题</p></div><div><label>02　选择模型 · 可多选串行</label>'+Object.entries(db.models).map(([n,m])=>'<label class=model><input type=checkbox name=model value="'+esc(n)+'" '+(n=='Atlas'?'checked':'')+(m.reason?' disabled':'')+' onchange="plan()"> '+esc(n)+' '+tag(m.demo?'模拟演示':'真实接口')+' '+esc(m.reason||(n=='Fault'?'鉴权失败测试':''))+'</label>').join('')+'<p>商业接口默认关闭，接入见 models.example.json</p></div></div><details><summary>查看请求内容与计费说明</summary><pre id=request></pre></details><div class=bar><label><input type=checkbox id=reuse checked> 复用相同输入</label><b id=cost></b>'+btn('开始评测　→','start(this)','primary')+'</div></section><h2>最近运行</h2><div id=records></div>'
+ plan();list()
+}
+async function plan(){
+ let n=db.banks[dataset.value],ms=all('[name=model]:checked').map(e=>db.models[e.value])
+ cost.innerText='最多 '+n*ms.length+' 次请求　预估 ¥'+(n*ms.reduce((a,b)=>a+b.price,0)/100).toFixed(2)
+ let pages=await api({op:'preview',bank:dataset.value})
+ coverage.innerHTML='<b>'+n+' 页　 '+n*3+' 题</b><p>'+uniq(pages.map(p=>p.scene)).map(tag).join(' ')+'</p>'
+ request.innerText='PNG 原图 + '+db.prompt+'\n'+JSON.stringify(pages[0].questions.map(({question_id,instruction,options})=>({question_id,instruction,options})))+'\n固定单价按次，未扣除缓存。'+ms.map(m=>'请求上限 '+m.limit+'，预算 '+m.budget+' 分').join(' / ')
+}
+async function start(el){
+ let names=all('[name=model]:checked').map(e=>e.value)
+ if(!names.length)return notify('请先选择模型')
+ el.disabled=true
+ try{let ids=await api({op:'start',nonce,names,bank:dataset.value,reuse:reuse.checked});go(ids.length==1?'4/'+ids[0]:2)}finally{el.disabled=false}
+}
+async function example(){
+ let pair=['Atlas','Birch'].map(n=>db.runs.find(r=>r.name==n&&r.bank=='标准 v1'&&r.status=='已完成')?.id)
+ if(pair.every(Boolean))go('3/'+pair.join('/'))
+ else{let ids=await api({op:'start',names:['Atlas','Birch'],nonce,bank:'标准 v1'});go('3/'+ids.join('/'))}
+}
+function historyPage(){
+ body.innerHTML='<h1>'+tabs[view]+'</h1><div class=bar>'+select('modelFilter',uniq(db.runs.map(x=>x.name)),'全部模型','list()')+select('bankFilter',Object.keys(db.banks),'全部题库','list()')+'<input id=date type=date onchange=list()>'+btn('比较所选两次','compare()','primary')+'</div><p>勾选两条运行。不同协议隔离，部分结果只比较共同题。</p><div id=records></div>'
+ list()
+}
+function compare(){
+ let ids=all('[name=pick]:checked').map(e=>e.value)
+ if(ids.length!=2)return notify('请选择两条记录')
+ go('3/'+ids.join('/'))
+}
+async function control(op,id){await api({op,id});load()}
+function list(){if(!$('#records'))return;
+ let arr=db.runs.filter(r=>view==0||(!modelFilter.value||modelFilter.value==r.name)&&(!bankFilter.value||bankFilter.value==r.bank)&&r.date.startsWith(date.value))
+ records.innerHTML=arr.slice(0,view==0?4:Infinity).map(r=>'<section class=record>'+(view?'<input name=pick type=checkbox value="'+r.id+'">':'')+'<div><b>'+esc(r.name)+'</b> '+tag(r.protocol.type)+'<p>'+r.date.slice(0,19).replace('T',' ')+' · '+r.id.slice(0,6)+' · '+esc(r.bank)+'</p></div><div>'+r.status+' '+esc(r.reason)+'<p>'+r.done+'/'+r.total+' 页 · '+r.done*3+' 题 · '+r.calls+' 请求 · '+r.cache+' 缓存</p></div><div>'+actions(r)+btn('查看报告 →',"go('4/"+r.id+"')")+'</div></section>').join('')||'<section>尚无运行记录，选择模型开始评测。</section>'
+}
+function actions(r){return r.status=='已完成'?'':btn(['排队','运行中'].includes(r.status)?'取消':'继续 / 重试',"control('"+(['排队','运行中'].includes(r.status)?'cancel':'retry')+"','"+r.id+"')")}
+async function bank(){
+ body.innerHTML='<h1>题库预览</h1><div class=bar>'+select('ds',Object.keys(db.banks),'','readBank()')+'<a href="/bank/index.json" download>下载标注模板</a><label>导入 JSON <input type=file onchange="upload(this)" accept=".json"></label></div><div id=bfilters></div><div id=gallery></div>'
+ await readBank()
+}
+async function upload(e){let name=await api({op:'import',pages:JSON.parse(await e.files[0].text())});await load();ds.value=name;readBank()}
+async function readBank(){
+ preview=await api({op:'preview',bank:ds.value})
+ bfilters.innerHTML='<div class=bar>'+select('bs',uniq(preview.map(p=>p.scene)),'全部场景','galleryShow()')+select('site',uniq(preview.map(p=>p.site)),'全部站点','galleryShow()')+select('bt',Object.values(kinds),'全部题型','galleryShow()')+'<label><input type=checkbox id=answers onchange=galleryShow()> 管理 · 显示答案</label></div>'
+ galleryShow()
+}
+function galleryShow(){gallery.innerHTML=preview.filter(p=>(!bs.value||p.scene==bs.value)&&(!site.value||site.value==p.site)).map(p=>'<section><a target=_blank href=/bank/'+p.page_id+'.png><img loading=lazy src=/bank/'+p.page_id+'.png></a><h3>'+p.page_id+'　'+esc(p.title)+'</h3>'+tag(p.site)+' '+tag(p.scene)+' 自建渲染'+p.questions.filter(q=>!bt.value||kinds[q.task_type]==bt.value).map(q=>'<p>'+esc(q.instruction)+' '+esc(Object.entries(q.options).join(' '))+(answers.checked?' → '+json(q.reference):'')+'</p>').join('')+'</section>').join('')||'无匹配页面'}
+
+function differences(a,b){return Object.keys(a.protocol).filter(k=>a.protocol[k]!==b.protocol[k])}
+async function show(ids){
+ data=await Promise.all(ids.map(api))
+ let [a,b]=data
+ diff=b?differences(a,b):[]
+ scene=kind=filter='';limits={}
+ let others=db.runs.filter(r=>r.id!=a.id)
+ body.innerHTML='<div class=bar>'+btn('← 历史','go(2)')+tag(a.protocol.type)+' '+tag(a.bank)+'<span>'+a.protocol.rule+' · 原图</span>'+(!b?'<select onchange="if(this.value)go(\'3/'+a.id+'/\'+this.value)"><option value="">选择历史运行比较</option>'+others.map(r=>'<option value="'+r.id+'">'+esc(r.name)+' '+r.date.slice(0,19)+' '+r.id.slice(0,5)+'</option>').join('')+'</select>':'')+'</div><h1>'+data.map(r=>esc(r.name)).join('　×　')+'　'+(b?'选型比较':'评测报告')+'</h1>'
+ if(diff.length){body.innerHTML+='<section>评测条件不同，已隔离。差异字段 '+diff.join('、')+'</section>';return}
+ body.innerHTML+='<section><div class=bar>'+select('sc',uniq(a.pages.map(p=>p.scene)),'全部场景','scene=this.value;render()')+(b?['关键错选 / 次','中位时延 / ms','每页成本 / 分'].map((s,i)=>'<label>'+s+' <input min=0 type=number placeholder=不限 oninput="limit('+i+',this)"></label>').join(''):'')+'</div><div id=decision></div></section><div id=cards></div><div id=matrix></div><div id=pair></div><h2>逐题证据</h2><div class=bar>'+select('kt',Object.values(kinds),'全部题型','kind=this.value;table()')+select('ft',['只看错题','关键错选','无效回答',...(b?['双方正确','仅 A 正确','仅 B 正确','双方错误','缺题']:[])],'全部结果','filter=this.value;table()')+['CSV','JSON','摘要','复核表'].map((x,i)=>btn('导出 '+x,'downloadFile('+i+')')).join('')+'</div><div id=rows></div>'
+ render()
+}
+function limit(i,e){limits[i]=e.value===''?null:Math.max(0,+e.value);render()}
+const sum=(a,k)=>a.filter(x=>x[k]).length, scope=a=>a.filter(x=>!scene||x.scene==scene)
+function judge(d,l){
+ let reasons=[]
+ ;[d.risk&&!d.missing?d.critical:null,d.ms,d.price].forEach((v,i)=>{if(l[i]!=null&&(v==null||v>l[i]))reasons.push(['关键错选','时延','费用'][i]+(v==null?'无法判断':'超限'))})
+ return reasons.join('、')
+}
+function render(){
+ let [a,b]=data,complete=data.every(r=>r.status=='已完成'),arr=data.map(r=>{
+ let rr=scope(r.rows),pages=scope(r.pages),req=pages.map(p=>r.results[p.page_id]),times=req.map(v=>v?.ms).filter(x=>x!=null).sort((a,b)=>a-b),n=times.length
+ let d={name:r.name,id:r.id,correct:sum(rr,'ok'),total:rr.length,valid:sum(rr,'valid'),risk:sum(rr,'risk'),critical:sum(rr,'critical'),missing:rr.filter(x=>x.risk&&(!x.valid||x.label.includes('重叠'))).length,ms:n===pages.length?(times[n>>1]+times[(n-1)>>1])/2:null,price:req.every(x=>x?.cost!=null&&!x.cache)?req.reduce((a,v)=>a+v.cost,0)/pages.length:null}
+ d.reason=judge(d,limits);return d})
+ let winners=xs=>{let top=xs.filter(d=>d.correct==Math.max(...xs.map(x=>x.correct)));return top.length?(top.length>1?'并列 · ':'')+top.map(x=>x.name).join(' / '):'无合格候选'}
+ let top=winners(arr.filter(d=>!d.reason)),base=winners(arr)
+ verdict=!complete?'未完整执行，仅作探索，不排名':b?'当前选择 · '+top+'　'+(base==top?'与基线一致':'基线为 '+base):'端到端正确率　'+pct(arr[0].correct,arr[0].total)
+ decision.innerHTML='<h2>'+esc(verdict)+'</h2><p>'+a.protocol.type+' · '+(a.config.demo?'仅用于验证软件流程，不代表模型能力。':'固定价估算，实扣未知。')+' 每页三题，缺失和异常计入总分分母。缓存不作新测量。</p>'
+ cards.innerHTML=arr.map((d,i)=>{let r=data[i];return '<section><h3>'+('AB'[i])+'　'+esc(d.name)+'　'+tag(r.status)+' '+actions(r)+'</h3><p>'+r.done+'/'+r.total+' 页 · '+r.stats.failed+' 失败 · '+r.calls+' 请求 · '+r.cache+' 缓存 · '+esc(r.reason)+'</p><b class=big>'+pct(d.correct,d.total)+'</b>　'+d.correct+' / '+d.total+' 正确<p>有效 '+d.valid+'/'+d.total+' ('+pct(d.valid,d.total)+')　有效题正确率 '+pct(d.correct,d.valid)+'</p><p>⚑ 关键错选 '+(d.risk?d.critical+'/'+d.risk+'　待定 '+d.missing:'不适用')+'</p><p>中位 '+(d.ms?.toFixed(1)??'未知')+' ms　每页 '+(d.price??'未知')+' 分　全程 ¥'+(r.stats.cost==null?'未知':r.stats.cost/100)+'</p><p>每次 '+r.config.price+' 分 · '+esc(r.config.date||'模拟免费')+' · 修订 '+esc(r.config.revision)+'</p>'+tag(d.reason||(!complete?'待完成':'保留'))+'</section>'}).join('')
+ matrix.innerHTML='<section><h3>场景 × 题型　'+tag('正确 / 总题')+'</h3><div class=scroll><table><tr><th>业务场景</th>'+Object.values(kinds).map(t=>'<th>'+t+'</th>').join('')+'</tr>'+uniq(scope(a.rows).map(x=>x.scene)).map(s=>'<tr><td>'+esc(s)+'</td>'+Object.keys(kinds).map(k=>'<td>'+btn(data.map(r=>{let sub=r.rows.filter(x=>x.scene==s&&x.kind==k);return ratio(sub)+' '+pct(sum(sub,'ok'),sub.length)}).join('　/　'),"drill("+uniq(a.rows.map(x=>x.scene)).indexOf(s)+",'"+k+"')",'cell')+'</td>').join('')+'</tr>').join('')+'</table></div></section>'
+ comparison={};let buckets=['双方正确','仅 A 正确','仅 B 正确','双方错误','缺题']
+ if(b){
+ let byId=Object.fromEntries(b.rows.map(x=>[x.id,x]))
+ for(let x of scope(a.rows)){let y=byId[x.id];comparison[x.id]=buckets[!x.valid||!y?.valid?4:(x.ok?0:2)+(y.ok?0:1)]}
+ let v=Object.values(comparison)
+ pair.innerHTML='<section><b>共同有效 '+v.filter(x=>x!='缺题').length+'/'+v.length+'</b>　'+buckets.map(t=>btn(t+' '+v.filter(x=>x==t).length,"ft.value=filter='"+t+"';table()")).join('')+'<p>缺题含无效输出，四格只统计共同有效回答。</p></section>'
+ }
+ downloadData={type:a.protocol.type,verdict,limits,scene,comparison,metrics:arr,runs:data}
+ table()
+}
+function drill(i,k){scene=sc.value=uniq(data[0].rows.map(x=>x.scene))[i];kind=kt.value=kinds[k];filter=ft.value='';render();rows.scrollIntoView()}
+function table(){
+ current=scope(data[0].rows).filter(x=>(!kind||kinds[x.kind]==kind)&&(!filter||comparison[x.id]==filter||data.some(r=>{let y=r.rows.find(t=>t.id==x.id);return filter=='只看错题'?!y.ok:filter=='关键错选'?y.critical:filter=='无效回答'&&!y.valid})))
+ rows.innerHTML='<section><p>'+current.length+' 题 · 点击查看原图与预测</p>'+current.map((x,i)=>'<button class=row onclick="review('+i+',0)"><b>'+x.id+'</b><span>'+esc(data[0].pages.find(p=>p.page_id==x.page).questions.find(q=>q.question_id==x.id).instruction)+'</span>'+data.map(r=>{let y=r.rows.find(t=>t.id==x.id);return '<em class="'+(y.ok?'ok':'bad')+'">'+(y.critical?'⚑ ':'')+esc(y.label)+'</em>'}).join('')+'</button>').join('')+'</section>'
+}
+function review(i,j){
+ pos=i;selected=j
+ let x=current[i],r=data[j],y=r.rows.find(t=>t.id==x.id),p=r.pages.find(t=>t.page_id==x.page),q=p.questions.find(t=>t.question_id==x.id)
+ let rect=(e,c)=>{let [a,b,d,f]=e.bbox;return '<rect class="'+c+'" x="'+a+'" y="'+b+'" width="'+(d-a)+'" height="'+(f-b)+'" />'}
+ modal.innerHTML='<div class=bar>'+btn('关闭 ×','modal.close()')+tag(r.protocol.type)+data.map((d,n)=>btn(esc(d.name),'review(pos,'+n+')',n==j?'primary':'')).join('')+btn('上一题','review(Math.max(0,pos-1),selected)')+btn('下一题','review(Math.min(current.length-1,pos+1),selected)')+'</div><h2>'+x.id+'　'+esc(q.instruction)+'</h2><div class=proof><div><div class=scroll><div id=pic><img src=/bank/'+x.page+'.png><svg viewBox="0 0 1100 640">'+p.controls.filter(e=>x.kind=='P'&&q.reference.includes(e.element_id)).map(e=>rect(e,'target')).join('')+(y.hits||[]).map(e=>rect(e,'hit')).join('')+(y.pixel?'<circle class=point cx="'+y.pixel[0]+'" cy="'+y.pixel[1]+'" r="10"/>':'')+'</svg></div></div>'+['目标框','命中框','预测点'].map((t,k)=>'<label><input type=checkbox checked onchange="all(\'.'+['target','hit','point'][k]+'\').forEach(e=>e.style.display=this.checked?\'\':\'none\')">'+t+'　</label>').join('')+btn('放大 / 适应',"pic.classList.toggle('zoom')")+'</div><article><h3>'+esc(y.label)+'</h3><p>'+esc((y.hits||[]).map(e=>e.object_id+' · '+e.action_id).join(' / '))+'</p><p>参考 '+json(q.reference)+'　预测 '+json(y.value)+'</p><p>'+['规范化精确匹配','唯一选项 '+json(q.options),'0–1000 映射原图，框右下不含']['TCP'.indexOf(x.kind)]+'</p><details><summary>模型原答与用量</summary><pre>'+json(r.results[x.page])+'</pre></details><textarea id=note placeholder="复核意见，单独保存">'+esc(r.notes[x.id])+'</textarea>'+btn('保存复核','saveNote()','primary')+'</article></div>'
+ if(!modal.open)modal.showModal()
+}
+async function saveNote(){let r=data[selected],qid=current[pos].id;await api({op:'note',qid,text:note.value,id:r.id});r.notes[qid]=note.value;notify('已保存');modal.close()}
+function downloadFile(i){
+ let quote=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"'
+ let content=i==3?'\uFEFF'+[['类型','运行','题号','判定','复核意见','一致/争议/待定'],...data.flatMap(r=>scope(r.rows).filter((x,n)=>!x.ok||n%10==0).map(x=>[r.protocol.type,r.id,x.id,x.label,r.notes[x.id], '待定']))].map(a=>a.map(quote).join(',')).join('\r\n'):i==0?'\uFEFF'+[['类型','运行','模型','题号','场景','正确','有效','判定','关键错选','复核','配对'],...data.flatMap(r=>scope(r.rows).map(x=>[r.protocol.type,r.id,r.name,x.id,x.scene,x.ok,x.valid,x.label,x.critical,r.notes[x.id],comparison[x.id]]))].map(a=>a.map(quote).join(',')).join('\r\n'):i==1?JSON.stringify(downloadData,null,2):[data[0].protocol.type,scene||'全部场景',verdict,'上限（次、毫秒、分） '+JSON.stringify(limits),...downloadData.metrics.map(d=>d.name+' '+d.id+' 正确 '+d.correct+'/'+d.total+' 关键错选 '+d.critical+'/'+d.risk+' '+(d.reason||'保留')),'差异题 '+Object.keys(comparison).filter(k=>comparison[k].startsWith('仅')).join(' '),'仅限当前样本'].join('\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'application/octet-stream'}));a.download='GUI-'+data[0].protocol.type+'-'+Date.now()+['.csv','.json','.txt','-review.csv'][i];a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+load()</script></html>
+

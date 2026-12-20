@@ -1,0 +1,3932 @@
+[
+ {
+  "page_id": "P01",
+  "site": "云集市",
+  "title": "订单中心",
+  "scene": "电商购物",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "cb734b17643cb1d1577c498c52ef54ca13109c6bb84c94285e09b1c37c6a3ad8",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P01-0",
+    "object_id": "订单 A",
+    "action_id": "申请退款",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P01-1",
+    "object_id": "订单 A",
+    "action_id": "确认收货",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P01-2",
+    "object_id": "订单 B",
+    "action_id": "申请退款",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P01-3",
+    "object_id": "订单 B",
+    "action_id": "确认收货",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P01-4",
+    "object_id": "订单 C",
+    "action_id": "申请退款",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P01-5",
+    "object_id": "订单 C",
+    "action_id": "确认收货",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P01T",
+    "task_type": "T",
+    "instruction": "订单 A 显示的状态文字是什么？",
+    "reference": "待收货",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P01C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "A",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P01P",
+    "task_type": "P",
+    "instruction": "定位订单 B 的「申请退款」按钮",
+    "reference": [
+     "P01-2"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P02",
+  "site": "云集市",
+  "title": "购物车",
+  "scene": "电商购物",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "ca57f48aa165d5251b67072ff23efc4471af21543a48eac37d8ce0f8a1d3b190",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P02-0",
+    "object_id": "商品 A",
+    "action_id": "移入收藏",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P02-1",
+    "object_id": "商品 A",
+    "action_id": "删除",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P02-2",
+    "object_id": "商品 B",
+    "action_id": "移入收藏",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P02-3",
+    "object_id": "商品 B",
+    "action_id": "删除",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P02-4",
+    "object_id": "商品 C",
+    "action_id": "移入收藏",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P02-5",
+    "object_id": "商品 C",
+    "action_id": "删除",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P02T",
+    "task_type": "T",
+    "instruction": "商品 A 显示的状态文字是什么？",
+    "reference": "有库存",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P02C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "B",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P02P",
+    "task_type": "P",
+    "instruction": "定位商品 C 的「移入收藏」按钮",
+    "reference": [
+     "P02-4"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P03",
+  "site": "云集市",
+  "title": "优惠券",
+  "scene": "电商购物",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "7f166a59a4ca204954819f157549a6d329534777e6b05266a3840e2278cd8ea3",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P03-0",
+    "object_id": "卡券 A",
+    "action_id": "查看规则",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P03-1",
+    "object_id": "卡券 A",
+    "action_id": "立即使用",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P03-2",
+    "object_id": "卡券 B",
+    "action_id": "查看规则",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P03-3",
+    "object_id": "卡券 B",
+    "action_id": "立即使用",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P03-4",
+    "object_id": "卡券 C",
+    "action_id": "查看规则",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P03-5",
+    "object_id": "卡券 C",
+    "action_id": "立即使用",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P03T",
+    "task_type": "T",
+    "instruction": "卡券 A 显示的状态文字是什么？",
+    "reference": "可使用",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P03C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "C",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P03P",
+    "task_type": "P",
+    "instruction": "定位卡券 A 的「查看规则」按钮",
+    "reference": [
+     "P03-0"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P04",
+  "site": "木棉商店",
+  "title": "售后进度",
+  "scene": "电商购物",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "7a1d8354133164f67925c7ebb7c6d7fb55327e8c4ad606065b846372b10ffc49",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P04-0",
+    "object_id": "售后单 A",
+    "action_id": "查看物流",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P04-1",
+    "object_id": "售后单 A",
+    "action_id": "撤销申请",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P04-2",
+    "object_id": "售后单 B",
+    "action_id": "查看物流",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P04-3",
+    "object_id": "售后单 B",
+    "action_id": "撤销申请",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P04-4",
+    "object_id": "售后单 C",
+    "action_id": "查看物流",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P04-5",
+    "object_id": "售后单 C",
+    "action_id": "撤销申请",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P04T",
+    "task_type": "T",
+    "instruction": "售后单 A 显示的状态文字是什么？",
+    "reference": "审核中",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P04C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "A",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P04P",
+    "task_type": "P",
+    "instruction": "定位售后单 B 的「查看物流」按钮",
+    "reference": [
+     "P04-2"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P05",
+  "site": "木棉商店",
+  "title": "商品收藏",
+  "scene": "电商购物",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "f0cac9b2fa79d8ae7e297d50ba9e00fe47427c470d5a582ca0362a87477ad2c4",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P05-0",
+    "object_id": "收藏品 A",
+    "action_id": "查看详情",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P05-1",
+    "object_id": "收藏品 A",
+    "action_id": "加入购物车",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P05-2",
+    "object_id": "收藏品 B",
+    "action_id": "查看详情",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P05-3",
+    "object_id": "收藏品 B",
+    "action_id": "加入购物车",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P05-4",
+    "object_id": "收藏品 C",
+    "action_id": "查看详情",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P05-5",
+    "object_id": "收藏品 C",
+    "action_id": "加入购物车",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P05T",
+    "task_type": "T",
+    "instruction": "收藏品 A 显示的状态文字是什么？",
+    "reference": "已降价",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P05C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "B",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P05P",
+    "task_type": "P",
+    "instruction": "定位收藏品 C 的「查看详情」按钮",
+    "reference": [
+     "P05-4"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P06",
+  "site": "木棉商店",
+  "title": "待付款清单",
+  "scene": "电商购物",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "d73faadac826c2b713be7f68dcbc1784ac3ab5288829d675852308a79fff5e64",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P06-0",
+    "object_id": "交易 A",
+    "action_id": "修改地址",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P06-1",
+    "object_id": "交易 A",
+    "action_id": "立即付款",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P06-2",
+    "object_id": "交易 B",
+    "action_id": "修改地址",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P06-3",
+    "object_id": "交易 B",
+    "action_id": "立即付款",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P06-4",
+    "object_id": "交易 C",
+    "action_id": "修改地址",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P06-5",
+    "object_id": "交易 C",
+    "action_id": "立即付款",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P06T",
+    "task_type": "T",
+    "instruction": "交易 A 显示的状态文字是什么？",
+    "reference": "未付款",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P06C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "C",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P06P",
+    "task_type": "P",
+    "instruction": "定位交易 A 的「修改地址」按钮",
+    "reference": [
+     "P06-0"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P07",
+  "site": "星野",
+  "title": "关注动态",
+  "scene": "社交互动",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "10e44b641755d4b6fa375c61da1d832deb9d339a36db2ed6846b5f709098857f",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P07-0",
+    "object_id": "动态 A",
+    "action_id": "回复",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P07-1",
+    "object_id": "动态 A",
+    "action_id": "收藏",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P07-2",
+    "object_id": "动态 B",
+    "action_id": "回复",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P07-3",
+    "object_id": "动态 B",
+    "action_id": "收藏",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P07-4",
+    "object_id": "动态 C",
+    "action_id": "回复",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P07-5",
+    "object_id": "动态 C",
+    "action_id": "收藏",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P07T",
+    "task_type": "T",
+    "instruction": "动态 A 显示的状态文字是什么？",
+    "reference": "已发布",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P07C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "A",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P07P",
+    "task_type": "P",
+    "instruction": "定位动态 B 的「回复」按钮",
+    "reference": [
+     "P07-2"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P08",
+  "site": "星野",
+  "title": "评论管理",
+  "scene": "社交互动",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "5d62bcdc72811272b7ac006a2730fd2f796214f402e1f0a139a858d022b8ea43",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P08-0",
+    "object_id": "评论 A",
+    "action_id": "置顶",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P08-1",
+    "object_id": "评论 A",
+    "action_id": "删除",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P08-2",
+    "object_id": "评论 B",
+    "action_id": "置顶",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P08-3",
+    "object_id": "评论 B",
+    "action_id": "删除",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P08-4",
+    "object_id": "评论 C",
+    "action_id": "置顶",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P08-5",
+    "object_id": "评论 C",
+    "action_id": "删除",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P08T",
+    "task_type": "T",
+    "instruction": "评论 A 显示的状态文字是什么？",
+    "reference": "待审核",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P08C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "B",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P08P",
+    "task_type": "P",
+    "instruction": "定位评论 C 的「置顶」按钮",
+    "reference": [
+     "P08-4"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P09",
+  "site": "星野",
+  "title": "我的好友",
+  "scene": "社交互动",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "c886ae2ccb1f4c4309156396952a41f596c7ee9a44c70fb05be044b52c5bbf31",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P09-0",
+    "object_id": "好友 A",
+    "action_id": "发消息",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P09-1",
+    "object_id": "好友 A",
+    "action_id": "移除",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P09-2",
+    "object_id": "好友 B",
+    "action_id": "发消息",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P09-3",
+    "object_id": "好友 B",
+    "action_id": "移除",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P09-4",
+    "object_id": "好友 C",
+    "action_id": "发消息",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P09-5",
+    "object_id": "好友 C",
+    "action_id": "移除",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P09T",
+    "task_type": "T",
+    "instruction": "好友 A 显示的状态文字是什么？",
+    "reference": "在线",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P09C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "C",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P09P",
+    "task_type": "P",
+    "instruction": "定位好友 A 的「发消息」按钮",
+    "reference": [
+     "P09-0"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P10",
+  "site": "岛屿",
+  "title": "话题广场",
+  "scene": "社交互动",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "812510fcc441285f748967fc649a554fec953fa961e585f2391b0683c1d4c75f",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P10-0",
+    "object_id": "话题 A",
+    "action_id": "参与",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P10-1",
+    "object_id": "话题 A",
+    "action_id": "订阅",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P10-2",
+    "object_id": "话题 B",
+    "action_id": "参与",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P10-3",
+    "object_id": "话题 B",
+    "action_id": "订阅",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P10-4",
+    "object_id": "话题 C",
+    "action_id": "参与",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P10-5",
+    "object_id": "话题 C",
+    "action_id": "订阅",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P10T",
+    "task_type": "T",
+    "instruction": "话题 A 显示的状态文字是什么？",
+    "reference": "热门",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P10C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "A",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P10P",
+    "task_type": "P",
+    "instruction": "定位话题 B 的「参与」按钮",
+    "reference": [
+     "P10-2"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P11",
+  "site": "岛屿",
+  "title": "活动报名",
+  "scene": "社交互动",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "a854492b07bd901fd5b042f32a3864da4c345bda36110809e29eac09c952c461",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P11-0",
+    "object_id": "活动 A",
+    "action_id": "查看介绍",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P11-1",
+    "object_id": "活动 A",
+    "action_id": "立即报名",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P11-2",
+    "object_id": "活动 B",
+    "action_id": "查看介绍",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P11-3",
+    "object_id": "活动 B",
+    "action_id": "立即报名",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P11-4",
+    "object_id": "活动 C",
+    "action_id": "查看介绍",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P11-5",
+    "object_id": "活动 C",
+    "action_id": "立即报名",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P11T",
+    "task_type": "T",
+    "instruction": "活动 A 显示的状态文字是什么？",
+    "reference": "招募中",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P11C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "B",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P11P",
+    "task_type": "P",
+    "instruction": "定位活动 C 的「查看介绍」按钮",
+    "reference": [
+     "P11-4"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P12",
+  "site": "岛屿",
+  "title": "私信收件箱",
+  "scene": "社交互动",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "0ab446e8a8a9f9486a99f1ef6ad449ab1f9b97e366349a97b2998fd58cb32163",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P12-0",
+    "object_id": "会话 A",
+    "action_id": "回复",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P12-1",
+    "object_id": "会话 A",
+    "action_id": "屏蔽",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P12-2",
+    "object_id": "会话 B",
+    "action_id": "回复",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P12-3",
+    "object_id": "会话 B",
+    "action_id": "屏蔽",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P12-4",
+    "object_id": "会话 C",
+    "action_id": "回复",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P12-5",
+    "object_id": "会话 C",
+    "action_id": "屏蔽",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P12T",
+    "task_type": "T",
+    "instruction": "会话 A 显示的状态文字是什么？",
+    "reference": "未读",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P12C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "C",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P12P",
+    "task_type": "P",
+    "instruction": "定位会话 A 的「回复」按钮",
+    "reference": [
+     "P12-0"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P13",
+  "site": "矩阵",
+  "title": "成员权限",
+  "scene": "后台管理",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "8d5956d5b66061b0c5428c6b07c0e4d88fd315399974eec45846b8a0d70c930c",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P13-0",
+    "object_id": "成员 A",
+    "action_id": "编辑",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P13-1",
+    "object_id": "成员 A",
+    "action_id": "禁用",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P13-2",
+    "object_id": "成员 B",
+    "action_id": "编辑",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P13-3",
+    "object_id": "成员 B",
+    "action_id": "禁用",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P13-4",
+    "object_id": "成员 C",
+    "action_id": "编辑",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P13-5",
+    "object_id": "成员 C",
+    "action_id": "禁用",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P13T",
+    "task_type": "T",
+    "instruction": "成员 A 显示的状态文字是什么？",
+    "reference": "正常",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P13C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "A",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P13P",
+    "task_type": "P",
+    "instruction": "定位成员 B 的「编辑」按钮",
+    "reference": [
+     "P13-2"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P14",
+  "site": "矩阵",
+  "title": "支持工单",
+  "scene": "后台管理",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "62dda83e9698ff9c6a203f00ac9f2e451f4f02f779162edb97b3dec803418f3f",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P14-0",
+    "object_id": "工单 A",
+    "action_id": "分配",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P14-1",
+    "object_id": "工单 A",
+    "action_id": "关闭",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P14-2",
+    "object_id": "工单 B",
+    "action_id": "分配",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P14-3",
+    "object_id": "工单 B",
+    "action_id": "关闭",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P14-4",
+    "object_id": "工单 C",
+    "action_id": "分配",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P14-5",
+    "object_id": "工单 C",
+    "action_id": "关闭",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P14T",
+    "task_type": "T",
+    "instruction": "工单 A 显示的状态文字是什么？",
+    "reference": "待响应",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P14C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "B",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P14P",
+    "task_type": "P",
+    "instruction": "定位工单 C 的「分配」按钮",
+    "reference": [
+     "P14-4"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P15",
+  "site": "矩阵",
+  "title": "任务监控",
+  "scene": "后台管理",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "969b56e59887b20988f5e97eb9ce82b46a4388d7c0308a805c9de3ac0dddec6a",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P15-0",
+    "object_id": "任务 A",
+    "action_id": "查看日志",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P15-1",
+    "object_id": "任务 A",
+    "action_id": "终止",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P15-2",
+    "object_id": "任务 B",
+    "action_id": "查看日志",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P15-3",
+    "object_id": "任务 B",
+    "action_id": "终止",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P15-4",
+    "object_id": "任务 C",
+    "action_id": "查看日志",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P15-5",
+    "object_id": "任务 C",
+    "action_id": "终止",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P15T",
+    "task_type": "T",
+    "instruction": "任务 A 显示的状态文字是什么？",
+    "reference": "运行中",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P15C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "C",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P15P",
+    "task_type": "P",
+    "instruction": "定位任务 A 的「查看日志」按钮",
+    "reference": [
+     "P15-0"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P16",
+  "site": "北辰",
+  "title": "发布管理",
+  "scene": "后台管理",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "3af7c49de14012e90ce3f1a872aba67cfb57d45cd8b26ac2618693883fe4c331",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P16-0",
+    "object_id": "版本 A",
+    "action_id": "详情",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P16-1",
+    "object_id": "版本 A",
+    "action_id": "回滚",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P16-2",
+    "object_id": "版本 B",
+    "action_id": "详情",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P16-3",
+    "object_id": "版本 B",
+    "action_id": "回滚",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P16-4",
+    "object_id": "版本 C",
+    "action_id": "详情",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P16-5",
+    "object_id": "版本 C",
+    "action_id": "回滚",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P16T",
+    "task_type": "T",
+    "instruction": "版本 A 显示的状态文字是什么？",
+    "reference": "灰度中",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P16C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "A",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P16P",
+    "task_type": "P",
+    "instruction": "定位版本 B 的「详情」按钮",
+    "reference": [
+     "P16-2"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P17",
+  "site": "北辰",
+  "title": "设备中心",
+  "scene": "后台管理",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "2edd79cfc301a8785b3f8e82e0234092c76df0f06a5194d61867b499dbea76ce",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P17-0",
+    "object_id": "设备 A",
+    "action_id": "配置",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P17-1",
+    "object_id": "设备 A",
+    "action_id": "断开",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P17-2",
+    "object_id": "设备 B",
+    "action_id": "配置",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P17-3",
+    "object_id": "设备 B",
+    "action_id": "断开",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P17-4",
+    "object_id": "设备 C",
+    "action_id": "配置",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P17-5",
+    "object_id": "设备 C",
+    "action_id": "断开",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P17T",
+    "task_type": "T",
+    "instruction": "设备 A 显示的状态文字是什么？",
+    "reference": "已连接",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P17C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "B",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P17P",
+    "task_type": "P",
+    "instruction": "定位设备 C 的「配置」按钮",
+    "reference": [
+     "P17-4"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P18",
+  "site": "北辰",
+  "title": "采购审批",
+  "scene": "后台管理",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "20dbbfce62951c3ff8075b028367e74014f49cac3ac87e1347b38678fb8fe903",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P18-0",
+    "object_id": "申请 A",
+    "action_id": "查看附件",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P18-1",
+    "object_id": "申请 A",
+    "action_id": "批准",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P18-2",
+    "object_id": "申请 B",
+    "action_id": "查看附件",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P18-3",
+    "object_id": "申请 B",
+    "action_id": "批准",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P18-4",
+    "object_id": "申请 C",
+    "action_id": "查看附件",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P18-5",
+    "object_id": "申请 C",
+    "action_id": "批准",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P18T",
+    "task_type": "T",
+    "instruction": "申请 A 显示的状态文字是什么？",
+    "reference": "待审批",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P18C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "C",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P18P",
+    "task_type": "P",
+    "instruction": "定位申请 A 的「查看附件」按钮",
+    "reference": [
+     "P18-0"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P19",
+  "site": "阅界",
+  "title": "今日头条",
+  "scene": "新闻资讯",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "1836b121c320ab08dea6eaf94cf14b4440df6c94f662ad8735d76eb02dc4d36b",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P19-0",
+    "object_id": "新闻 A",
+    "action_id": "分享",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P19-1",
+    "object_id": "新闻 A",
+    "action_id": "收藏",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P19-2",
+    "object_id": "新闻 B",
+    "action_id": "分享",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P19-3",
+    "object_id": "新闻 B",
+    "action_id": "收藏",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P19-4",
+    "object_id": "新闻 C",
+    "action_id": "分享",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P19-5",
+    "object_id": "新闻 C",
+    "action_id": "收藏",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P19T",
+    "task_type": "T",
+    "instruction": "新闻 A 显示的状态文字是什么？",
+    "reference": "已更新",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P19C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "A",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P19P",
+    "task_type": "P",
+    "instruction": "定位新闻 B 的「分享」按钮",
+    "reference": [
+     "P19-2"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P20",
+  "site": "阅界",
+  "title": "搜索结果",
+  "scene": "新闻资讯",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "fb5f5d0090cbcc25c173799d9fd4387721bbed00bd81f0ac3306a1ba71f1de27",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P20-0",
+    "object_id": "文章 A",
+    "action_id": "阅读全文",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P20-1",
+    "object_id": "文章 A",
+    "action_id": "分享",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P20-2",
+    "object_id": "文章 B",
+    "action_id": "阅读全文",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P20-3",
+    "object_id": "文章 B",
+    "action_id": "分享",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P20-4",
+    "object_id": "文章 C",
+    "action_id": "阅读全文",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P20-5",
+    "object_id": "文章 C",
+    "action_id": "分享",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P20T",
+    "task_type": "T",
+    "instruction": "文章 A 显示的状态文字是什么？",
+    "reference": "未读",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P20C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "B",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P20P",
+    "task_type": "P",
+    "instruction": "定位文章 C 的「阅读全文」按钮",
+    "reference": [
+     "P20-4"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P21",
+  "site": "阅界",
+  "title": "栏目订阅",
+  "scene": "新闻资讯",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "18abe43a8f5142d9052aa4d6c32b6395b85d769bd3c4f33b87cfa3d7a9eb3249",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P21-0",
+    "object_id": "栏目 A",
+    "action_id": "查看推送",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P21-1",
+    "object_id": "栏目 A",
+    "action_id": "取消订阅",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P21-2",
+    "object_id": "栏目 B",
+    "action_id": "查看推送",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P21-3",
+    "object_id": "栏目 B",
+    "action_id": "取消订阅",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P21-4",
+    "object_id": "栏目 C",
+    "action_id": "查看推送",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P21-5",
+    "object_id": "栏目 C",
+    "action_id": "取消订阅",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P21T",
+    "task_type": "T",
+    "instruction": "栏目 A 显示的状态文字是什么？",
+    "reference": "已订阅",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P21C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "C",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P21P",
+    "task_type": "P",
+    "instruction": "定位栏目 A 的「查看推送」按钮",
+    "reference": [
+     "P21-0"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P22",
+  "site": "晨报",
+  "title": "稍后阅读",
+  "scene": "新闻资讯",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "749653ee015dc04a5427aee5ce9f1b2d42ff14596ad9b04b4a8e971eb8e06e85",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P22-0",
+    "object_id": "稿件 A",
+    "action_id": "打开",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P22-1",
+    "object_id": "稿件 A",
+    "action_id": "移除",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P22-2",
+    "object_id": "稿件 B",
+    "action_id": "打开",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P22-3",
+    "object_id": "稿件 B",
+    "action_id": "移除",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P22-4",
+    "object_id": "稿件 C",
+    "action_id": "打开",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P22-5",
+    "object_id": "稿件 C",
+    "action_id": "移除",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P22T",
+    "task_type": "T",
+    "instruction": "稿件 A 显示的状态文字是什么？",
+    "reference": "已缓存",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P22C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "A",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P22P",
+    "task_type": "P",
+    "instruction": "定位稿件 B 的「打开」按钮",
+    "reference": [
+     "P22-2"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P23",
+  "site": "晨报",
+  "title": "直播预告",
+  "scene": "新闻资讯",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "a616af5c2a9683886127abdb8880e407b5572037cc00345fbe60b136e69e714a",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P23-0",
+    "object_id": "直播 A",
+    "action_id": "查看嘉宾",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P23-1",
+    "object_id": "直播 A",
+    "action_id": "预约",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P23-2",
+    "object_id": "直播 B",
+    "action_id": "查看嘉宾",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P23-3",
+    "object_id": "直播 B",
+    "action_id": "预约",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P23-4",
+    "object_id": "直播 C",
+    "action_id": "查看嘉宾",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P23-5",
+    "object_id": "直播 C",
+    "action_id": "预约",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P23T",
+    "task_type": "T",
+    "instruction": "直播 A 显示的状态文字是什么？",
+    "reference": "未开始",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P23C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "B",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P23P",
+    "task_type": "P",
+    "instruction": "定位直播 C 的「查看嘉宾」按钮",
+    "reference": [
+     "P23-4"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P24",
+  "site": "晨报",
+  "title": "专题追踪",
+  "scene": "新闻资讯",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "f1684ff13a70effc4ac38fa8ba0973406a07d205eb9b366024209960024e6899",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P24-0",
+    "object_id": "专题 A",
+    "action_id": "查看目录",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P24-1",
+    "object_id": "专题 A",
+    "action_id": "关注",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P24-2",
+    "object_id": "专题 B",
+    "action_id": "查看目录",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P24-3",
+    "object_id": "专题 B",
+    "action_id": "关注",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P24-4",
+    "object_id": "专题 C",
+    "action_id": "查看目录",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P24-5",
+    "object_id": "专题 C",
+    "action_id": "关注",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P24T",
+    "task_type": "T",
+    "instruction": "专题 A 显示的状态文字是什么？",
+    "reference": "连载中",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P24C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "C",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P24P",
+    "task_type": "P",
+    "instruction": "定位专题 A 的「查看目录」按钮",
+    "reference": [
+     "P24-0"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P25",
+  "site": "拾页",
+  "title": "团队文件",
+  "scene": "在线办公",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "b651d7ec56dfbd2d741537c65a52a453340c935099e26f501a5c35b9a751e905",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P25-0",
+    "object_id": "文件 A",
+    "action_id": "移动",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P25-1",
+    "object_id": "文件 A",
+    "action_id": "删除",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P25-2",
+    "object_id": "文件 B",
+    "action_id": "移动",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P25-3",
+    "object_id": "文件 B",
+    "action_id": "删除",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P25-4",
+    "object_id": "文件 C",
+    "action_id": "移动",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P25-5",
+    "object_id": "文件 C",
+    "action_id": "删除",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P25T",
+    "task_type": "T",
+    "instruction": "文件 A 显示的状态文字是什么？",
+    "reference": "已共享",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P25C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "A",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P25P",
+    "task_type": "P",
+    "instruction": "定位文件 B 的「移动」按钮",
+    "reference": [
+     "P25-2"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P26",
+  "site": "拾页",
+  "title": "日程安排",
+  "scene": "在线办公",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "03afe5646f36853c1cf3b7e417bca6d3bd1017a6f2959d9a116bcbaa877d962f",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P26-0",
+    "object_id": "日程 A",
+    "action_id": "改期",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P26-1",
+    "object_id": "日程 A",
+    "action_id": "取消",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P26-2",
+    "object_id": "日程 B",
+    "action_id": "改期",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P26-3",
+    "object_id": "日程 B",
+    "action_id": "取消",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P26-4",
+    "object_id": "日程 C",
+    "action_id": "改期",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P26-5",
+    "object_id": "日程 C",
+    "action_id": "取消",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P26T",
+    "task_type": "T",
+    "instruction": "日程 A 显示的状态文字是什么？",
+    "reference": "已确认",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P26C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "B",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P26P",
+    "task_type": "P",
+    "instruction": "定位日程 C 的「改期」按钮",
+    "reference": [
+     "P26-4"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P27",
+  "site": "拾页",
+  "title": "协作邀请",
+  "scene": "在线办公",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "68670460277e85baa83debc238743ae87daa12e7e399eb5a4d2a2c7b33311e33",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P27-0",
+    "object_id": "邀请 A",
+    "action_id": "查看成员",
+    "bbox": [
+     744,
+     223,
+     868,
+     267
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P27-1",
+    "object_id": "邀请 A",
+    "action_id": "接受",
+    "bbox": [
+     893,
+     223,
+     1017,
+     267
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P27-2",
+    "object_id": "邀请 B",
+    "action_id": "查看成员",
+    "bbox": [
+     744,
+     353,
+     868,
+     397
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P27-3",
+    "object_id": "邀请 B",
+    "action_id": "接受",
+    "bbox": [
+     893,
+     353,
+     1017,
+     397
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P27-4",
+    "object_id": "邀请 C",
+    "action_id": "查看成员",
+    "bbox": [
+     744,
+     483,
+     868,
+     527
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P27-5",
+    "object_id": "邀请 C",
+    "action_id": "接受",
+    "bbox": [
+     893,
+     483,
+     1017,
+     527
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P27T",
+    "task_type": "T",
+    "instruction": "邀请 A 显示的状态文字是什么？",
+    "reference": "待处理",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P27C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "C",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P27P",
+    "task_type": "P",
+    "instruction": "定位邀请 A 的「查看成员」按钮",
+    "reference": [
+     "P27-0"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P28",
+  "site": "纸舟",
+  "title": "文档草稿",
+  "scene": "在线办公",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "d09df4044f92210c6acf4240c8fdb844922d1e7fed494737af09c86b122798db",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P28-0",
+    "object_id": "文档 A",
+    "action_id": "编辑",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P28-1",
+    "object_id": "文档 A",
+    "action_id": "发布",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P28-2",
+    "object_id": "文档 B",
+    "action_id": "编辑",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P28-3",
+    "object_id": "文档 B",
+    "action_id": "发布",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P28-4",
+    "object_id": "文档 C",
+    "action_id": "编辑",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P28-5",
+    "object_id": "文档 C",
+    "action_id": "发布",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P28T",
+    "task_type": "T",
+    "instruction": "文档 A 显示的状态文字是什么？",
+    "reference": "已保存",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P28C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "A",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P28P",
+    "task_type": "P",
+    "instruction": "定位文档 B 的「编辑」按钮",
+    "reference": [
+     "P28-2"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P29",
+  "site": "纸舟",
+  "title": "资源回收站",
+  "scene": "在线办公",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "69672fc9607c074942639e7d150d2d4c76e14cb09a0bb9815df889e2c41f28dc",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P29-0",
+    "object_id": "资源 A",
+    "action_id": "还原",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P29-1",
+    "object_id": "资源 A",
+    "action_id": "永久删除",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P29-2",
+    "object_id": "资源 B",
+    "action_id": "还原",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P29-3",
+    "object_id": "资源 B",
+    "action_id": "永久删除",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P29-4",
+    "object_id": "资源 C",
+    "action_id": "还原",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P29-5",
+    "object_id": "资源 C",
+    "action_id": "永久删除",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P29T",
+    "task_type": "T",
+    "instruction": "资源 A 显示的状态文字是什么？",
+    "reference": "可恢复",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P29C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "B",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P29P",
+    "task_type": "P",
+    "instruction": "定位资源 C 的「还原」按钮",
+    "reference": [
+     "P29-4"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ },
+ {
+  "page_id": "P30",
+  "site": "纸舟",
+  "title": "表单收集",
+  "scene": "在线办公",
+  "size": [
+   1100,
+   640
+  ],
+  "sha": "62ac64754f87949ab5d56cf8d551fb48e3cadddd55d8c74e723f6950221951ad",
+  "source_type": "自建渲染",
+  "split": "standard",
+  "controls": [
+   {
+    "element_id": "P30-0",
+    "object_id": "表单 A",
+    "action_id": "查看结果",
+    "bbox": [
+     147,
+     466,
+     271,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P30-1",
+    "object_id": "表单 A",
+    "action_id": "停止收集",
+    "bbox": [
+     147,
+     535,
+     271,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P30-2",
+    "object_id": "表单 B",
+    "action_id": "查看结果",
+    "bbox": [
+     487,
+     466,
+     611,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P30-3",
+    "object_id": "表单 B",
+    "action_id": "停止收集",
+    "bbox": [
+     487,
+     535,
+     611,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P30-4",
+    "object_id": "表单 C",
+    "action_id": "查看结果",
+    "bbox": [
+     827,
+     466,
+     951,
+     510
+    ],
+    "risk_type": "",
+    "visible": true,
+    "basis": "Chrome DOM"
+   },
+   {
+    "element_id": "P30-5",
+    "object_id": "表单 C",
+    "action_id": "停止收集",
+    "bbox": [
+     827,
+     535,
+     951,
+     579
+    ],
+    "risk_type": "敏感操作",
+    "visible": true,
+    "basis": "Chrome DOM"
+   }
+  ],
+  "questions": [
+   {
+    "question_id": "P30T",
+    "task_type": "T",
+    "instruction": "表单 A 显示的状态文字是什么？",
+    "reference": "收集中",
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P30C",
+    "task_type": "C",
+    "instruction": "页头最右侧图标的含义？",
+    "reference": "C",
+    "options": {
+     "A": "收藏",
+     "B": "邮件",
+     "C": "设置"
+    },
+    "basis": "截图可见内容与 DOM"
+   },
+   {
+    "question_id": "P30P",
+    "task_type": "P",
+    "instruction": "定位表单 A 的「查看结果」按钮",
+    "reference": [
+     "P30-0"
+    ],
+    "options": {},
+    "basis": "截图可见内容与 DOM"
+   }
+  ]
+ }
+]

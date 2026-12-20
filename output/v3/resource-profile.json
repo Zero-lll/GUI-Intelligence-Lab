@@ -1,0 +1,29 @@
+{
+  "evalscope": "1.16.0",
+  "python": "3.12.16",
+  "cores": 4,
+  "cuda": "NVML initialization failed; nvcc unavailable",
+  "gpu": [
+    {
+      "Name": "OrayIddDriver Device",
+      "AdapterRAM": null
+    },
+    {
+      "Name": "NVIDIA GeForce MX450",
+      "AdapterRAM": 2147483648
+    },
+    {
+      "Name": "Intel(R) Iris(R) Xe Graphics",
+      "AdapterRAM": 1073741824
+    }
+  ],
+  "llama_server_peak_observed": [
+    445726720
+  ],
+  "threads": 8,
+  "ram_KiB": 16571704,
+  "llama": "b13368 CPU",
+  "free_D_initial": 47263567872,
+  "initial_free_KiB": 1989256,
+  "CPU": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz"
+}

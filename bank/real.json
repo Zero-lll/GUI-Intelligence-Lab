@@ -1,0 +1,2578 @@
+{
+  "type": "真实本机推理",
+  "source": "OS-Copilot/ScreenSpot-v2",
+  "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+  "license": "Apache-2.0 dataset metadata",
+  "split": "web",
+  "method": "Lab 32 / v2.0",
+  "input_sha": "1a1754bae729ab8e6233c24b676abce352ed6387a760d07e38345bd1e2d0f019",
+  "manifest_sha": "374e44c780c243d0c3ddc32e6c0bcc0093516b240e6f1fbe363a825a70961047",
+  "rule": "xywh to xyxy half-open, round half up, 0–1000",
+  "vlm": {
+    "name": "SmolVLM-256M-Instruct Q8_0",
+    "runtime": "llama.cpp b13368 CPU",
+    "temperature": 0,
+    "seed": 42,
+    "prompt": "Locate the UI element in this screenshot for this instruction: {}. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+    "grammar": "root ::= \"[\" num \",\" num \"]\"\nnum ::= \"1000\" | [1-9] [0-9] [0-9] | [1-9] [0-9] | [0-9]",
+    "max_tokens": 24
+  },
+  "ocr": {
+    "name": "RapidOCR ONNX 1.4.4 / PP-OCRv4",
+    "matcher": "Jaccard x confidence; abstain if zero"
+  },
+  "scope": "exploratory subset only",
+  "api_fee_cny": 0,
+  "summary": {
+    "all": {
+      "vlm": {
+        "n": 32,
+        "executed": 32,
+        "hit": 0,
+        "valid": 32,
+        "ms": 10083.77,
+        "origin": 26,
+        "tokens": 8681
+      },
+      "ocr": {
+        "n": 32,
+        "executed": 32,
+        "hit": 10,
+        "valid": 28,
+        "ms": 9633.845000000001,
+        "origin": 0,
+        "tokens": null
+      }
+    },
+    "text": {
+      "vlm": {
+        "n": 16,
+        "executed": 16,
+        "hit": 0,
+        "valid": 16,
+        "ms": 10552.23,
+        "origin": 13,
+        "tokens": 4340
+      },
+      "ocr": {
+        "n": 16,
+        "executed": 16,
+        "hit": 9,
+        "valid": 16,
+        "ms": 9633.845000000001,
+        "origin": 0,
+        "tokens": null
+      }
+    },
+    "icon": {
+      "vlm": {
+        "n": 16,
+        "executed": 16,
+        "hit": 0,
+        "valid": 16,
+        "ms": 9941.015,
+        "origin": 13,
+        "tokens": 4341
+      },
+      "ocr": {
+        "n": 16,
+        "executed": 16,
+        "hit": 1,
+        "valid": 12,
+        "ms": 9639.630000000001,
+        "origin": 0,
+        "tokens": null
+      }
+    },
+    "gitlab": {
+      "vlm": {
+        "n": 8,
+        "executed": 8,
+        "hit": 0,
+        "valid": 8,
+        "ms": 11261.985,
+        "origin": 7,
+        "tokens": 2162
+      },
+      "ocr": {
+        "n": 8,
+        "executed": 8,
+        "hit": 2,
+        "valid": 7,
+        "ms": 12877.720000000001,
+        "origin": 0,
+        "tokens": null
+      }
+    },
+    "shop": {
+      "vlm": {
+        "n": 8,
+        "executed": 8,
+        "hit": 0,
+        "valid": 8,
+        "ms": 10284.58,
+        "origin": 5,
+        "tokens": 2183
+      },
+      "ocr": {
+        "n": 8,
+        "executed": 8,
+        "hit": 1,
+        "valid": 8,
+        "ms": 9200.235,
+        "origin": 0,
+        "tokens": null
+      }
+    },
+    "forum": {
+      "vlm": {
+        "n": 8,
+        "executed": 8,
+        "hit": 0,
+        "valid": 8,
+        "ms": 9885.925,
+        "origin": 6,
+        "tokens": 2166
+      },
+      "ocr": {
+        "n": 8,
+        "executed": 8,
+        "hit": 2,
+        "valid": 6,
+        "ms": 8023.18,
+        "origin": 0,
+        "tokens": null
+      }
+    },
+    "tool": {
+      "vlm": {
+        "n": 8,
+        "executed": 8,
+        "hit": 0,
+        "valid": 8,
+        "ms": 9183.765,
+        "origin": 8,
+        "tokens": 2170
+      },
+      "ocr": {
+        "n": 8,
+        "executed": 8,
+        "hit": 5,
+        "valid": 7,
+        "ms": 11358.855,
+        "origin": 0,
+        "tokens": null
+      }
+    }
+  },
+  "rows": [
+    {
+      "img_filename": "web_e0f18fd6-2a59-4fab-89f0-864c70bba241.png",
+      "bbox": [
+        2344,
+        204,
+        190,
+        70
+      ],
+      "instruction": "create a new issue",
+      "data_type": "text",
+      "data_source": "gitlab",
+      "index": 13,
+      "id": "W013",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "4198d939543eea7b6a32fb07835e80efcbf958c4bad198f80d85d95c23aa52d1",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        2344,
+        204,
+        2534,
+        274
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 264,
+          "total_tokens": 270,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "306411e46c816d3c9df4c8c5c40e25c3ca80d79239d35d66533d780d8a9ba0ec",
+        "ms": 5915.13,
+        "id": "W013",
+        "timestamp": 1797733283.2946975,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          953.2453,
+          165.7401
+        ],
+        "similarity": 0.6495417224036322,
+        "fingerprint": "306411e46c816d3c9df4c8c5c40e25c3ca80d79239d35d66533d780d8a9ba0ec",
+        "ms": 14883.08,
+        "id": "W013",
+        "timestamp": 1797733298.361017,
+        "model": "ocr",
+        "regions": 70,
+        "valid": true,
+        "pixel": [
+          2439,
+          239
+        ],
+        "hit": true
+      }
+    },
+    {
+      "img_filename": "web_5a35d9c2-2c2d-4a49-ad0a-1408d9cac78e.png",
+      "bbox": [
+        2020,
+        118,
+        183,
+        46
+      ],
+      "instruction": "add a todo",
+      "data_type": "text",
+      "data_source": "gitlab",
+      "index": 32,
+      "id": "W032",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "67c5b51ac559099700f14ecfb430b8b1377d8f56ec7d629895c6b3f46bf99edf",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        2020,
+        118,
+        2203,
+        164
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 264,
+          "total_tokens": 270,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "b5bc7cd6a002e02e08045e0f70f099f654a7f781d7aea853420a4fbd1dd0e149",
+        "ms": 7692.77,
+        "id": "W032",
+        "timestamp": 1797733290.9898536,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          825.6753,
+          98.7293
+        ],
+        "similarity": 0.31237475077311194,
+        "fingerprint": "b5bc7cd6a002e02e08045e0f70f099f654a7f781d7aea853420a4fbd1dd0e149",
+        "ms": 9470.54,
+        "id": "W032",
+        "timestamp": 1797733307.8353884,
+        "model": "ocr",
+        "regions": 71,
+        "valid": true,
+        "pixel": [
+          2113,
+          142
+        ],
+        "hit": true
+      }
+    },
+    {
+      "img_filename": "web_bcce7aec-b36a-42c5-8beb-ead23f5ada2c.png",
+      "bbox": [
+        197,
+        232,
+        1279,
+        68
+      ],
+      "instruction": "view issues i've created",
+      "data_type": "text",
+      "data_source": "gitlab",
+      "index": 9,
+      "id": "W009",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "13f78d7ba18430e7a604091ef964046ecf35a63a7eab3afe43a09c9a2bf97457",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        197,
+        232,
+        1476,
+        300
+      ],
+      "vlm": {
+        "raw": "[12,12]",
+        "point": [
+          12,
+          12
+        ],
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 265,
+          "total_tokens": 273,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "1b1b2d5233b63c352f8b7e50754a8aeb7eacf1fa5924bd159101f45d9195eccd",
+        "ms": 11122.53,
+        "id": "W009",
+        "timestamp": 1797733302.1165366,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          31,
+          17
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          146.9828,
+          142.0629
+        ],
+        "similarity": 0.1982273607026963,
+        "fingerprint": "1b1b2d5233b63c352f8b7e50754a8aeb7eacf1fa5924bd159101f45d9195eccd",
+        "ms": 11585.99,
+        "id": "W009",
+        "timestamp": 1797733319.4273937,
+        "model": "ocr",
+        "regions": 57,
+        "valid": true,
+        "pixel": [
+          376,
+          204
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_af76d21a-0a23-49c3-bc5b-842073bf28af.png",
+      "bbox": [
+        610,
+        109,
+        610,
+        68
+      ],
+      "instruction": "search my projects",
+      "data_type": "text",
+      "data_source": "gitlab",
+      "index": 23,
+      "id": "W023",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "62f555fc83dfc442845ab894515c443b18faa5bc129badfb2082ab6ceb848999",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        610,
+        109,
+        1220,
+        177
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 263,
+          "total_tokens": 269,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "07dfdc536d00491abb74ef9745c749fd9947cc28bec281fbe12367720fdd3e7d",
+        "ms": 11401.44,
+        "id": "W023",
+        "timestamp": 1797733313.523612,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          93.0303,
+          143.8499
+        ],
+        "similarity": 0.4990573674440384,
+        "fingerprint": "07dfdc536d00491abb74ef9745c749fd9947cc28bec281fbe12367720fdd3e7d",
+        "ms": 11465.0,
+        "id": "W023",
+        "timestamp": 1797733330.8960917,
+        "model": "ocr",
+        "regions": 53,
+        "valid": true,
+        "pixel": [
+          238,
+          207
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_6466b8cc-deea-451a-8019-d0684052d771.png",
+      "bbox": [
+        2412,
+        1113,
+        112,
+        62
+      ],
+      "instruction": "enable notifications",
+      "data_type": "icon",
+      "data_source": "gitlab",
+      "index": 63,
+      "id": "W063",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "f21ffeb209d6696774d3fd602ed43f4e9adfde4023b6bc6a2fbc042ba20e9f2c",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        2412,
+        1113,
+        2524,
+        1175
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 262,
+          "total_tokens": 268,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "e33e8e66d8e705019a5ab1051bc4f66ffd626c140004d1bce314349da5e88188",
+        "ms": 12473.84,
+        "id": "W063",
+        "timestamp": 1797733326.0026684,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          823.4063,
+          794.3016
+        ],
+        "similarity": 0.4998179330275609,
+        "fingerprint": "e33e8e66d8e705019a5ab1051bc4f66ffd626c140004d1bce314349da5e88188",
+        "ms": 15550.16,
+        "id": "W063",
+        "timestamp": 1797733346.4522429,
+        "model": "ocr",
+        "regions": 74,
+        "valid": true,
+        "pixel": [
+          2107,
+          1143
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_c8e2a933-b6e5-4046-a360-5dbd54dc9753.png",
+      "bbox": [
+        2467,
+        123,
+        71,
+        72
+      ],
+      "instruction": "close the window",
+      "data_type": "icon",
+      "data_source": "gitlab",
+      "index": 38,
+      "id": "W038",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "85fd547b8fceb3ca80466164182d9d22d9f338500fd3f2d45ba37c91b9084dda",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        2467,
+        123,
+        2538,
+        195
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 263,
+          "total_tokens": 269,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "c7593f6048c114c7d9a9bbcd00340e09961a233e74ef77d6e30d4530d6dcfd6f",
+        "ms": 11507.2,
+        "id": "W038",
+        "timestamp": 1797733337.5160067,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": null,
+        "similarity": 0,
+        "fingerprint": "c7593f6048c114c7d9a9bbcd00340e09961a233e74ef77d6e30d4530d6dcfd6f",
+        "ms": 14169.45,
+        "id": "W038",
+        "timestamp": 1797733360.627694,
+        "model": "ocr",
+        "regions": 69,
+        "valid": false,
+        "pixel": null,
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_b97bb6a3-999c-463a-b957-5584c14c8395.png",
+      "bbox": [
+        662,
+        702,
+        109,
+        64
+      ],
+      "instruction": "Click the thumbs down icon on this issue",
+      "data_type": "icon",
+      "data_source": "gitlab",
+      "index": 28,
+      "id": "W028",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "a94884520f0e18f556f5b6256eb6016a22df0c54f0ae8891f91631ef2171c894",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        662,
+        702,
+        771,
+        766
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 268,
+          "total_tokens": 274,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "d759c0c0ce294b15c05d3d4c484e25338d3fee2f2691d74716b8a30e2020d0bd",
+        "ms": 12798.79,
+        "id": "W028",
+        "timestamp": 1797733350.318931,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          817.6077,
+          814.4048
+        ],
+        "similarity": 0.24660391062498094,
+        "fingerprint": "d759c0c0ce294b15c05d3d4c484e25338d3fee2f2691d74716b8a30e2020d0bd",
+        "ms": 14191.15,
+        "id": "W028",
+        "timestamp": 1797733374.8238223,
+        "model": "ocr",
+        "regions": 74,
+        "valid": true,
+        "pixel": [
+          2092,
+          1172
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_4befbc37-411b-4621-8a3c-c1d95676efa1.png",
+      "bbox": [
+        2203,
+        659,
+        111,
+        66
+      ],
+      "instruction": "download the project",
+      "data_type": "icon",
+      "data_source": "gitlab",
+      "index": 65,
+      "id": "W065",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "fa4ba04901e00d8137cbbb22f15bebc3ec0873a0518c6ea9ae11b4a13eaf29fd",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        2203,
+        659,
+        2314,
+        725
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 263,
+          "total_tokens": 269,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "1a35e7a88325918421504dde78ac258e557f8b8ac5ee44d3501134d78aee197b",
+        "ms": 9959.75,
+        "id": "W065",
+        "timestamp": 1797733360.2839196,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          81.433,
+          151.8912
+        ],
+        "similarity": 0.3316082766181544,
+        "fingerprint": "1a35e7a88325918421504dde78ac258e557f8b8ac5ee44d3501134d78aee197b",
+        "ms": 8819.1,
+        "id": "W065",
+        "timestamp": 1797733383.6465552,
+        "model": "ocr",
+        "regions": 69,
+        "valid": true,
+        "pixel": [
+          208,
+          219
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_d00882a8-4d93-4116-91ad-e8bb8fdd8ff2.png",
+      "bbox": [
+        618,
+        903,
+        330,
+        79
+      ],
+      "instruction": "change password",
+      "data_type": "text",
+      "data_source": "shop",
+      "index": 103,
+      "id": "W103",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "d41b18f32e550331a94f360744446368294ea4e1fd673e9885482015eb8e82e5",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        618,
+        903,
+        948,
+        982
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 262,
+          "total_tokens": 268,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "5904175e70858e39087177f244bf8f4c75a39adf90a9019c880fff8d82dacb04",
+        "ms": 11130.86,
+        "id": "W103",
+        "timestamp": 1797733371.4199023,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          307.0756,
+          656.2593
+        ],
+        "similarity": 0.49215364158153535,
+        "fingerprint": "5904175e70858e39087177f244bf8f4c75a39adf90a9019c880fff8d82dacb04",
+        "ms": 9507.75,
+        "id": "W103",
+        "timestamp": 1797733393.158558,
+        "model": "ocr",
+        "regions": 48,
+        "valid": true,
+        "pixel": [
+          786,
+          944
+        ],
+        "hit": true
+      }
+    },
+    {
+      "img_filename": "web_j2wrmj.png",
+      "bbox": [
+        1472,
+        723,
+        329,
+        83
+      ],
+      "instruction": "choose the 1Tb storage",
+      "data_type": "text",
+      "data_source": "shop",
+      "index": 411,
+      "id": "W411",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha": "a5f67062a220fd3f50480e43f72a3627c881a0f4d751ba514e5bb8e12877024b",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        1472,
+        723,
+        1801,
+        806
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 267,
+          "total_tokens": 273,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "952a503ef9eed433f79535f3359624dde24a4322bf10de76339dab49f3bfd80b",
+        "ms": 10353.68,
+        "id": "W411",
+        "timestamp": 1797733381.7767656,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          864.5128,
+          804.4486
+        ],
+        "similarity": 0.493209578593572,
+        "fingerprint": "952a503ef9eed433f79535f3359624dde24a4322bf10de76339dab49f3bfd80b",
+        "ms": 5053.05,
+        "id": "W411",
+        "timestamp": 1797733398.2154577,
+        "model": "ocr",
+        "regions": 23,
+        "valid": true,
+        "pixel": [
+          1659,
+          868
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_70a307b8-62fb-4d66-921a-7c4445af3e65.png",
+      "bbox": [
+        341,
+        927,
+        275,
+        52
+      ],
+      "instruction": "switch on \"show password\"",
+      "data_type": "text",
+      "data_source": "shop",
+      "index": 132,
+      "id": "W132",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "8144c83dd02a7a9f323bda53532e38ea5d13a27328bcc76a700c407cc3bfdee8",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        341,
+        927,
+        616,
+        979
+      ],
+      "vlm": {
+        "raw": "[42,100]",
+        "point": [
+          42,
+          100
+        ],
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 265,
+          "total_tokens": 274,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "0ad89b3a3634c29543656a6a271eb265fb0dcc0026a96e36736240cf9b67c8b6",
+        "ms": 10780.74,
+        "id": "W132",
+        "timestamp": 1797733392.5600312,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          107,
+          144
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          94.2909,
+          584.7811
+        ],
+        "similarity": 0.9970017552375794,
+        "fingerprint": "0ad89b3a3634c29543656a6a271eb265fb0dcc0026a96e36736240cf9b67c8b6",
+        "ms": 6774.56,
+        "id": "W132",
+        "timestamp": 1797733404.9929368,
+        "model": "ocr",
+        "regions": 26,
+        "valid": true,
+        "pixel": [
+          241,
+          842
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_7ywy7e.png",
+      "bbox": [
+        964,
+        473,
+        337,
+        186
+      ],
+      "instruction": "switch the payment option to upgrade program",
+      "data_type": "text",
+      "data_source": "shop",
+      "index": 384,
+      "id": "W384",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha": "991080aa2423cc0f46db30507c26264ffee9ab6b8a38ff92ddb48ead4016558a",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        964,
+        473,
+        1301,
+        659
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 267,
+          "total_tokens": 273,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "ca75fc94502458da1c0fdc1ccd178f65364e264306d658bef6d2ae367211e7e6",
+        "ms": 10750.78,
+        "id": "W384",
+        "timestamp": 1797733403.3151124,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          770.9745,
+          461.5385
+        ],
+        "similarity": 0.2829253817243235,
+        "fingerprint": "ca75fc94502458da1c0fdc1ccd178f65364e264306d658bef6d2ae367211e7e6",
+        "ms": 9759.94,
+        "id": "W384",
+        "timestamp": 1797733414.7567694,
+        "model": "ocr",
+        "regions": 47,
+        "valid": true,
+        "pixel": [
+          1480,
+          498
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_9043e264-b5ec-4da5-ae7a-b19cfc1d178b.png",
+      "bbox": [
+        2266,
+        684,
+        120,
+        67
+      ],
+      "instruction": "adjust the number of items shown per page",
+      "data_type": "icon",
+      "data_source": "shop",
+      "index": 106,
+      "id": "W106",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "5e1ba3fb6e6ff52ab0f10a63b58da2e758d1ecb5783678359050e886d792ff4b",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        2266,
+        684,
+        2386,
+        751
+      ],
+      "vlm": {
+        "raw": "[100,55]",
+        "point": [
+          100,
+          55
+        ],
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 268,
+          "total_tokens": 277,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "0b6eb4475b64abba7307b1afaa20d025f31d5fc9de68c7d089337e0c28726fe4",
+        "ms": 8540.48,
+        "id": "W106",
+        "timestamp": 1797733411.8600929,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          256,
+          79
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          961.8172,
+          503.9214
+        ],
+        "similarity": 0.32873988151550293,
+        "fingerprint": "0b6eb4475b64abba7307b1afaa20d025f31d5fc9de68c7d089337e0c28726fe4",
+        "ms": 6851.13,
+        "id": "W106",
+        "timestamp": 1797733421.6113648,
+        "model": "ocr",
+        "regions": 35,
+        "valid": true,
+        "pixel": [
+          2461,
+          725
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_844d70be-3743-409c-abf0-a148975fdbc8.png",
+      "bbox": [
+        518,
+        769,
+        186,
+        79
+      ],
+      "instruction": "adjusting the display layout of items",
+      "data_type": "icon",
+      "data_source": "shop",
+      "index": 115,
+      "id": "W115",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "8ac8f880018786ab024b2534866027973a4ce25fb3b203099451e89183ae8b0f",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        518,
+        769,
+        704,
+        848
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 266,
+          "total_tokens": 272,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "d2f6613567cd49f85ba124dcb1851598ba6734901c17234097ab479dd3f0c04d",
+        "ms": 8581.69,
+        "id": "W115",
+        "timestamp": 1797733420.4474382,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          334.5561,
+          562.8909
+        ],
+        "similarity": 0.13294931419757233,
+        "fingerprint": "d2f6613567cd49f85ba124dcb1851598ba6734901c17234097ab479dd3f0c04d",
+        "ms": 9015.21,
+        "id": "W115",
+        "timestamp": 1797733430.6346102,
+        "model": "ocr",
+        "regions": 43,
+        "valid": true,
+        "pixel": [
+          856,
+          810
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_d3f48983-3396-4249-990c-d1214fbed944.png",
+      "bbox": [
+        777,
+        1231,
+        53,
+        64
+      ],
+      "instruction": "favorite the blueberry drink",
+      "data_type": "icon",
+      "data_source": "shop",
+      "index": 94,
+      "id": "W094",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "5c0c2020d430a1fa1996f7589aa7d5c119a437e4725029a510ac0d611839e727",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        777,
+        1231,
+        830,
+        1295
+      ],
+      "vlm": {
+        "raw": "[4,16]",
+        "point": [
+          4,
+          16
+        ],
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 265,
+          "total_tokens": 272,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "90ea923ad4191b283f5f0ab86fa96c5a024c9528deec37640855597521e0440d",
+        "ms": 10207.79,
+        "id": "W094",
+        "timestamp": 1797733430.6614668,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          10,
+          23
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          297.9995,
+          624.5409
+        ],
+        "similarity": 0.16176519470830117,
+        "fingerprint": "90ea923ad4191b283f5f0ab86fa96c5a024c9528deec37640855597521e0440d",
+        "ms": 9385.26,
+        "id": "W094",
+        "timestamp": 1797733440.0248272,
+        "model": "ocr",
+        "regions": 63,
+        "valid": true,
+        "pixel": [
+          763,
+          899
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_35ra1b.png",
+      "bbox": [
+        1402,
+        593,
+        59,
+        28
+      ],
+      "instruction": "star the awesome-huggingface project",
+      "data_type": "icon",
+      "data_source": "shop",
+      "index": 377,
+      "id": "W377",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha": "19a42eafe3316378704af9fcaad42ab942bde166f0a25d06f05e971c0b552b2a",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        1402,
+        593,
+        1461,
+        621
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 268,
+          "total_tokens": 274,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "2791021521ab8a5416c2cafe6316d3e3767419e6bfdd9e2f811650b7252126f0",
+        "ms": 10215.48,
+        "id": "W377",
+        "timestamp": 1797733440.8801782,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          261.0735,
+          558.1557
+        ],
+        "similarity": 0.4997359937237155,
+        "fingerprint": "2791021521ab8a5416c2cafe6316d3e3767419e6bfdd9e2f811650b7252126f0",
+        "ms": 14044.83,
+        "id": "W377",
+        "timestamp": 1797733454.0744467,
+        "model": "ocr",
+        "regions": 101,
+        "valid": true,
+        "pixel": [
+          501,
+          602
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_ff1666cb-81cb-4180-94ee-661a111749e4.png",
+      "bbox": [
+        1295,
+        509,
+        1065,
+        120
+      ],
+      "instruction": "check the letters",
+      "data_type": "text",
+      "data_source": "forum",
+      "index": 180,
+      "id": "W180",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "f42ff5a1aee1ddd8add2acfef5b319be142413ec58fbf10f928bc46fcfd3309b",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        1295,
+        509,
+        2360,
+        629
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 263,
+          "total_tokens": 269,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "3bb928587730f0453156d2c427b24a035e8af1dbce01dcd1d180b0631332e54c",
+        "ms": 9849.57,
+        "id": "W180",
+        "timestamp": 1797733450.7384493,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          579.3594,
+          395.3638
+        ],
+        "similarity": 0.9848776784810153,
+        "fingerprint": "3bb928587730f0453156d2c427b24a035e8af1dbce01dcd1d180b0631332e54c",
+        "ms": 9275.51,
+        "id": "W180",
+        "timestamp": 1797733463.35841,
+        "model": "ocr",
+        "regions": 20,
+        "valid": true,
+        "pixel": [
+          1483,
+          569
+        ],
+        "hit": true
+      }
+    },
+    {
+      "img_filename": "web_28c3aef4-8c82-4746-8cfa-3aa747127c97.png",
+      "bbox": [
+        435,
+        409,
+        164,
+        82
+      ],
+      "instruction": "search with the current search query",
+      "data_type": "text",
+      "data_source": "forum",
+      "index": 188,
+      "id": "W188",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "8dea3b097a280c31cd98fbde2923a3e6fcd3072271b52a800fba4929610395a5",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        435,
+        409,
+        599,
+        491
+      ],
+      "vlm": {
+        "raw": "[13,11]",
+        "point": [
+          13,
+          11
+        ],
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 266,
+          "total_tokens": 274,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "ed581ffc4b3fd34ca1b8b1a0c7bbe4c721d55e1fbf0ca36375330ba3371aedb2",
+        "ms": 9539.63,
+        "id": "W188",
+        "timestamp": 1797733460.2808335,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          33,
+          16
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          124.2925,
+          234.9846
+        ],
+        "similarity": 0.6601938505967457,
+        "fingerprint": "ed581ffc4b3fd34ca1b8b1a0c7bbe4c721d55e1fbf0ca36375330ba3371aedb2",
+        "ms": 10506.09,
+        "id": "W188",
+        "timestamp": 1797733473.8682585,
+        "model": "ocr",
+        "regions": 24,
+        "valid": true,
+        "pixel": [
+          318,
+          338
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_6df9c1d5-2acf-4f59-94d6-2fd9362dd8af.png",
+      "bbox": [
+        380,
+        1262,
+        131,
+        55
+      ],
+      "instruction": "follow sadie gurman",
+      "data_type": "text",
+      "data_source": "forum",
+      "index": 203,
+      "id": "W203",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "64d2cac181dd87fe245be7429b4146840abf69d3633a60bd94393ad39e84a6ea",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        380,
+        1262,
+        511,
+        1317
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 266,
+          "total_tokens": 272,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "be4d2eaddcf268bfb317cad6a3fece5a92286336173d93447c241619bb864cd5",
+        "ms": 9206.13,
+        "id": "W203",
+        "timestamp": 1797733469.492523,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          94.0387,
+          897.0515
+        ],
+        "similarity": 0.633404180738661,
+        "fingerprint": "be4d2eaddcf268bfb317cad6a3fece5a92286336173d93447c241619bb864cd5",
+        "ms": 8565.32,
+        "id": "W203",
+        "timestamp": 1797733482.4393737,
+        "model": "ocr",
+        "regions": 26,
+        "valid": true,
+        "pixel": [
+          241,
+          1291
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_533f02b1-e687-462f-9d14-5a25f54d9464.png",
+      "bbox": [
+        96,
+        372,
+        297,
+        86
+      ],
+      "instruction": "create a new page",
+      "data_type": "text",
+      "data_source": "forum",
+      "index": 196,
+      "id": "W196",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "05a5197cf2401ad5af16e5d508bf63149b1e50142cca4b0f227e6d91b5b7aa69",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        96,
+        372,
+        393,
+        458
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 264,
+          "total_tokens": 270,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "006dcd90d0481f9172916b78853d01b1b72f884dc30bdf43149b685a6d2458e0",
+        "ms": 19874.93,
+        "id": "W196",
+        "timestamp": 1797733489.3720791,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          95.5514,
+          289.9335
+        ],
+        "similarity": 0.6644996727506319,
+        "fingerprint": "006dcd90d0481f9172916b78853d01b1b72f884dc30bdf43149b685a6d2458e0",
+        "ms": 3384.42,
+        "id": "W196",
+        "timestamp": 1797733485.8292286,
+        "model": "ocr",
+        "regions": 13,
+        "valid": true,
+        "pixel": [
+          245,
+          417
+        ],
+        "hit": true
+      }
+    },
+    {
+      "img_filename": "web_4bf90a3b-dcde-4d16-ba02-470eb8976199.png",
+      "bbox": [
+        201,
+        416,
+        1141,
+        693
+      ],
+      "instruction": "check the shown image",
+      "data_type": "icon",
+      "data_source": "forum",
+      "index": 190,
+      "id": "W190",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "6ee9d7d8ae24f466425efe7c72a63237de0c9d21f204b4dbaf64cdb59a42d4cf",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        201,
+        416,
+        1342,
+        1109
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 264,
+          "total_tokens": 270,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "87d5eb6ec4d3700ca35080335aabd4c4acf8fb571acd28373fcaf219b3a42b7d",
+        "ms": 18607.49,
+        "id": "W190",
+        "timestamp": 1797733507.9905024,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": null,
+        "similarity": 0,
+        "fingerprint": "87d5eb6ec4d3700ca35080335aabd4c4acf8fb571acd28373fcaf219b3a42b7d",
+        "ms": 8302.53,
+        "id": "W190",
+        "timestamp": 1797733494.1390445,
+        "model": "ocr",
+        "regions": 47,
+        "valid": false,
+        "pixel": null,
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_aa8f1636-1c5c-4a79-b8d9-f92956ba78e9.png",
+      "bbox": [
+        122,
+        591,
+        57,
+        49
+      ],
+      "instruction": "support the second book",
+      "data_type": "icon",
+      "data_source": "forum",
+      "index": 148,
+      "id": "W148",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "b9ec93b59eda5b132cb8304d32bb1787932b6fd6280bf239c5c2e19b0837080d",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        122,
+        591,
+        179,
+        640
+      ],
+      "vlm": {
+        "raw": "[1,524]",
+        "point": [
+          1,
+          524
+        ],
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 264,
+          "total_tokens": 272,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "6e26ab6a3ca964522dab5a27eb20dd181ce0d1c99e78e47028a3eeb03117c83c",
+        "ms": 9060.09,
+        "id": "W148",
+        "timestamp": 1797733517.0592802,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          3,
+          754
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          143.9574,
+          687.0843
+        ],
+        "similarity": 0.16145767768224079,
+        "fingerprint": "6e26ab6a3ca964522dab5a27eb20dd181ce0d1c99e78e47028a3eeb03117c83c",
+        "ms": 7743.83,
+        "id": "W148",
+        "timestamp": 1797733501.8890078,
+        "model": "ocr",
+        "regions": 35,
+        "valid": true,
+        "pixel": [
+          368,
+          989
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_e22bd6de-3985-4ccc-a316-eb383a03475f.png",
+      "bbox": [
+        16,
+        21,
+        92,
+        83
+      ],
+      "instruction": "open the menu",
+      "data_type": "icon",
+      "data_source": "forum",
+      "index": 186,
+      "id": "W186",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "04871f85089702368451223bfe37bba6ad46b5c412617a9afb9cd9ae690a2eda",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        16,
+        21,
+        108,
+        104
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 263,
+          "total_tokens": 269,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "294c7e3383fd2481810197293921b1dc925627922a441f817dca142f346d5bd1",
+        "ms": 13791.38,
+        "id": "W186",
+        "timestamp": 1797733530.8648891,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": null,
+        "similarity": 0,
+        "fingerprint": "294c7e3383fd2481810197293921b1dc925627922a441f817dca142f346d5bd1",
+        "ms": 3749.89,
+        "id": "W186",
+        "timestamp": 1797733505.6514916,
+        "model": "ocr",
+        "regions": 1,
+        "valid": false,
+        "pixel": null,
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_6c4e07ff-3589-4a78-99cf-fcf703a33a74.png",
+      "bbox": [
+        439,
+        481,
+        563,
+        81
+      ],
+      "instruction": "change the time zone",
+      "data_type": "icon",
+      "data_source": "forum",
+      "index": 171,
+      "id": "W171",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "726097733533bace9a0adbf9177a2f582f8b601402de6018ce06462f251ba5ca",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        439,
+        481,
+        1002,
+        562
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 264,
+          "total_tokens": 270,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "3b183c15675053458b5697e93bc1f98388d81f2d927dfe74cfcc357fe08946d2",
+        "ms": 9922.28,
+        "id": "W171",
+        "timestamp": 1797733540.7930422,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          132.8644,
+          363.1986
+        ],
+        "similarity": 0.9896427591641744,
+        "fingerprint": "3b183c15675053458b5697e93bc1f98388d81f2d927dfe74cfcc357fe08946d2",
+        "ms": 6912.41,
+        "id": "W171",
+        "timestamp": 1797733512.571007,
+        "model": "ocr",
+        "regions": 41,
+        "valid": true,
+        "pixel": [
+          340,
+          523
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_dfacd48d-d2c2-492f-b94c-41e6a34ea99f.png",
+      "bbox": [
+        1000,
+        1305,
+        322,
+        46
+      ],
+      "instruction": "enter the wikipedia page of champions league",
+      "data_type": "text",
+      "data_source": "tool",
+      "index": 294,
+      "id": "W294",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "bbe5ef052e95987cbfa53ec9acb9a6e439ea33db6efb82c5e36eb3b3d379c3f2",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        1000,
+        1305,
+        1322,
+        1351
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 267,
+          "total_tokens": 273,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "98ef2e27ad4e6be95876337bb3994587f20fc49a04feb1d6f0251f0491987cd4",
+        "ms": 9273.48,
+        "id": "W294",
+        "timestamp": 1797733550.0741286,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          499.439,
+          925.1961
+        ],
+        "similarity": 0.1633187011224494,
+        "fingerprint": "98ef2e27ad4e6be95876337bb3994587f20fc49a04feb1d6f0251f0491987cd4",
+        "ms": 18845.33,
+        "id": "W294",
+        "timestamp": 1797733531.4238455,
+        "model": "ocr",
+        "regions": 43,
+        "valid": true,
+        "pixel": [
+          1278,
+          1331
+        ],
+        "hit": true
+      }
+    },
+    {
+      "img_filename": "web_40de46fb-69c0-4de1-b4c6-9349c812450e.png",
+      "bbox": [
+        885,
+        258,
+        260,
+        93
+      ],
+      "instruction": "view the english wiki",
+      "data_type": "text",
+      "data_source": "tool",
+      "index": 253,
+      "id": "W253",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "aa1a6c46f22e7c0234a105f3a1c89ee4c987a57f3fb15dcfb859214739679f39",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        885,
+        258,
+        1145,
+        351
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 264,
+          "total_tokens": 270,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "bafce540c1f9be43b5666898660e94129a6a6e855ef9c8bb7791d71b71943ebd",
+        "ms": 11496.47,
+        "id": "W253",
+        "timestamp": 1797733561.5759435,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          397.0805,
+          202.8194
+        ],
+        "similarity": 0.4954293966293335,
+        "fingerprint": "bafce540c1f9be43b5666898660e94129a6a6e855ef9c8bb7791d71b71943ebd",
+        "ms": 5392.2,
+        "id": "W253",
+        "timestamp": 1797733536.8212495,
+        "model": "ocr",
+        "regions": 35,
+        "valid": true,
+        "pixel": [
+          1016,
+          292
+        ],
+        "hit": true
+      }
+    },
+    {
+      "img_filename": "web_45f9eb11-1663-440f-9e73-78a34793ac95.png",
+      "bbox": [
+        42,
+        1239,
+        389,
+        127
+      ],
+      "instruction": "get citation of current webpage",
+      "data_type": "text",
+      "data_source": "tool",
+      "index": 323,
+      "id": "W323",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "a19a9eebb92c1d22ffa25969e8b8a8d74838ac61731b397b3ec4a9e6ed8d117c",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        42,
+        1239,
+        431,
+        1366
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 265,
+          "total_tokens": 271,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "06033f9fd6d65d6f731a08aa897365c1e30ac982e85da35b1e0602d0b1d9f1ed",
+        "ms": 17079.57,
+        "id": "W323",
+        "timestamp": 1797733578.6644416,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          107.6529,
+          906.433
+        ],
+        "similarity": 0.33177923162778217,
+        "fingerprint": "06033f9fd6d65d6f731a08aa897365c1e30ac982e85da35b1e0602d0b1d9f1ed",
+        "ms": 16788.93,
+        "id": "W323",
+        "timestamp": 1797733553.6188462,
+        "model": "ocr",
+        "regions": 39,
+        "valid": true,
+        "pixel": [
+          275,
+          1304
+        ],
+        "hit": true
+      }
+    },
+    {
+      "img_filename": "web_e067ae0f-989b-4e7f-9891-aea5d284a8de.png",
+      "bbox": [
+        604,
+        21,
+        156,
+        79
+      ],
+      "instruction": "view my map's history",
+      "data_type": "text",
+      "data_source": "tool",
+      "index": 233,
+      "id": "W233",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "95a5270c88e77962aff19e755bbf49b11277fa95a35915ca172886ebdc09a2e5",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        604,
+        21,
+        760,
+        100
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 265,
+          "total_tokens": 271,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "5cc7827c15dc3c4d8a9a5605a3b97bf7c82cf43850bbce32de391146ee1b2ade",
+        "ms": 9626.86,
+        "id": "W233",
+        "timestamp": 1797733588.3066947,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          265.9809,
+          43.7804
+        ],
+        "similarity": 0.33318529242560974,
+        "fingerprint": "5cc7827c15dc3c4d8a9a5605a3b97bf7c82cf43850bbce32de391146ee1b2ade",
+        "ms": 9974.72,
+        "id": "W233",
+        "timestamp": 1797733563.6100338,
+        "model": "ocr",
+        "regions": 42,
+        "valid": true,
+        "pixel": [
+          681,
+          63
+        ],
+        "hit": true
+      }
+    },
+    {
+      "img_filename": "web_78657904-325d-4ee2-b319-36dc1abe7e54.png",
+      "bbox": [
+        2332,
+        414,
+        93,
+        42
+      ],
+      "instruction": "show content of reinforcement learning",
+      "data_type": "icon",
+      "data_source": "tool",
+      "index": 330,
+      "id": "W330",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "a378c2c9f40a90e953f6318609bf6cd5346573e6432e20fa35bce0599915190f",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        2332,
+        414,
+        2425,
+        456
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 265,
+          "total_tokens": 271,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "07e61cac6e43b10fd3fa6ca267a2fb289eb941c727a2bab886161b6eed06112f",
+        "ms": 8703.05,
+        "id": "W330",
+        "timestamp": 1797733597.0171776,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          806.2625,
+          306.9096
+        ],
+        "similarity": 0.6532989108201228,
+        "fingerprint": "07e61cac6e43b10fd3fa6ca267a2fb289eb941c727a2bab886161b6eed06112f",
+        "ms": 17749.22,
+        "id": "W330",
+        "timestamp": 1797733581.3723304,
+        "model": "ocr",
+        "regions": 55,
+        "valid": true,
+        "pixel": [
+          2063,
+          442
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_2bda50e8-15d0-473a-a8cb-bd0777963756.png",
+      "bbox": [
+        1798,
+        747,
+        489,
+        544
+      ],
+      "instruction": "open the logo of arsenal f.c ",
+      "data_type": "icon",
+      "data_source": "tool",
+      "index": 287,
+      "id": "W287",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "db2eaccc94aee813517d332af11b0dd166dab71b395a62b0843305efe6d553ef",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        1798,
+        747,
+        2287,
+        1291
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 268,
+          "total_tokens": 274,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "62c742f1eabc95fadc9f8265065438bb6369f6ef9db961264f5aa97e7a5afbdd",
+        "ms": 9094.05,
+        "id": "W287",
+        "timestamp": 1797733606.1194756,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          333.5476,
+          188.077
+        ],
+        "similarity": 0.7491247542202473,
+        "fingerprint": "62c742f1eabc95fadc9f8265065438bb6369f6ef9db961264f5aa97e7a5afbdd",
+        "ms": 10444.63,
+        "id": "W287",
+        "timestamp": 1797733591.825602,
+        "model": "ocr",
+        "regions": 49,
+        "valid": true,
+        "pixel": [
+          854,
+          271
+        ],
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_77e68e05-bbe4-4f54-96fa-79f714c17505.png",
+      "bbox": [
+        350,
+        1400,
+        49,
+        40
+      ],
+      "instruction": "check language setting",
+      "data_type": "icon",
+      "data_source": "tool",
+      "index": 266,
+      "id": "W266",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "26f035eeb1b48a38594144fbfb4172b9aa7425737a2fb08e6cf05ea21151dc27",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        350,
+        1400,
+        399,
+        1440
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 263,
+          "total_tokens": 269,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "e1851756ef12667b5c9d6b26e7ae05b3285e5c2f4c5ce6f96bfbe8422e3837aa",
+        "ms": 8781.28,
+        "id": "W266",
+        "timestamp": 1797733614.90674,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": null,
+        "similarity": 0,
+        "fingerprint": "e1851756ef12667b5c9d6b26e7ae05b3285e5c2f4c5ce6f96bfbe8422e3837aa",
+        "ms": 9894.0,
+        "id": "W266",
+        "timestamp": 1797733601.7266128,
+        "model": "ocr",
+        "regions": 49,
+        "valid": false,
+        "pixel": null,
+        "hit": false
+      }
+    },
+    {
+      "img_filename": "web_b2914206-25b0-46b6-a829-c1208293c3ac.png",
+      "bbox": [
+        202,
+        7,
+        470,
+        126
+      ],
+      "instruction": "go to homepage of wikipedia",
+      "data_type": "icon",
+      "data_source": "tool",
+      "index": 297,
+      "id": "W297",
+      "size": [
+        2560,
+        1440
+      ],
+      "sha": "8f149cd8e6a82c88a8ccf4a070f0d807ffeca81ae7b249714283e6b2e19cb257",
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "target": [
+        202,
+        7,
+        672,
+        133
+      ],
+      "vlm": {
+        "raw": "[0,0]",
+        "point": [
+          0,
+          0
+        ],
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 265,
+          "total_tokens": 271,
+          "prompt_tokens_details": {
+            "cached_tokens": 6
+          }
+        },
+        "sent_size": [
+          1024,
+          576
+        ],
+        "finish": "stop",
+        "fingerprint": "89cddd1f033cc76a14cd6ec3b562aea9c13b756a9ae7735f2440423c4eb9c4e4",
+        "ms": 6358.85,
+        "id": "W297",
+        "timestamp": 1797733621.2726333,
+        "model": "vlm",
+        "valid": true,
+        "pixel": [
+          0,
+          0
+        ],
+        "hit": false
+      },
+      "ocr": {
+        "point": [
+          199.4226,
+          40.2065
+        ],
+        "similarity": 0.48356430066956413,
+        "fingerprint": "89cddd1f033cc76a14cd6ec3b562aea9c13b756a9ae7735f2440423c4eb9c4e4",
+        "ms": 12273.08,
+        "id": "W297",
+        "timestamp": 1797733614.008942,
+        "model": "ocr",
+        "regions": 41,
+        "valid": true,
+        "pixel": [
+          510,
+          58
+        ],
+        "hit": true
+      }
+    }
+  ]
+}

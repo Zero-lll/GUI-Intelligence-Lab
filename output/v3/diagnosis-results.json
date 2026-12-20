@@ -1,0 +1,690 @@
+[
+ {
+  "id": "W013",
+  "arm": "V2",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 264,
+   "total_tokens": 270,
+   "prompt_tokens_details": {
+    "cached_tokens": 6
+   }
+  },
+  "ms": 5915.13
+ },
+ {
+  "id": "W013",
+  "arm": "no_image",
+  "image": null,
+  "prompt": "Locate the UI element in this screenshot for this instruction: create a new issue. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 62,
+   "total_tokens": 68,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "ms": 1103.66,
+  "sent": null
+ },
+ {
+  "id": "W013",
+  "arm": "shuffle",
+  "image": "W063",
+  "prompt": "Locate the UI element in this screenshot for this instruction: create a new issue. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 264,
+   "total_tokens": 270,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 43195.76,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W013",
+  "arm": "free",
+  "image": "W013",
+  "prompt": "Where is the element to create a new issue? Return [x,y] from 0 to 1000.",
+  "raw": " Open.",
+  "usage": {
+   "completion_tokens": 3,
+   "prompt_tokens": 235,
+   "total_tokens": 238,
+   "prompt_tokens_details": {
+    "cached_tokens": 6
+   }
+  },
+  "ms": 22290.01,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W013",
+  "arm": "pixel",
+  "image": "W013",
+  "prompt": "Locate create a new issue in the 1024x576 image in pixels. Return JSON {\"x\":number,\"y\":number}.",
+  "raw": " {\n    \"x\": \"1\", \"y\": \"1\", \"z\": \"1\"\n}",
+  "usage": {
+   "completion_tokens": 23,
+   "prompt_tokens": 241,
+   "total_tokens": 264,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 1382.7,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W013",
+  "arm": "unit",
+  "image": "W013",
+  "prompt": "Give the point for create a new issue as fractions from 0 to 1. Only [x,y].",
+  "raw": " 1.",
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 232,
+   "total_tokens": 236,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 753.43,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W013",
+  "arm": "describe",
+  "image": "W013",
+  "prompt": "Describe the page, read the first visible heading, then say whether this is present: create a new issue",
+  "raw": " Page.",
+  "usage": {
+   "completion_tokens": 3,
+   "prompt_tokens": 230,
+   "total_tokens": 233,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 905.01,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W063",
+  "arm": "V2",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 262,
+   "total_tokens": 268,
+   "prompt_tokens_details": {
+    "cached_tokens": 6
+   }
+  },
+  "ms": 12473.84
+ },
+ {
+  "id": "W063",
+  "arm": "no_image",
+  "image": null,
+  "prompt": "Locate the UI element in this screenshot for this instruction: enable notifications. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 60,
+   "total_tokens": 66,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 686.97,
+  "sent": null
+ },
+ {
+  "id": "W063",
+  "arm": "shuffle",
+  "image": "W103",
+  "prompt": "Locate the UI element in this screenshot for this instruction: enable notifications. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 262,
+   "total_tokens": 268,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 12782.78,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W063",
+  "arm": "free",
+  "image": "W063",
+  "prompt": "Where is the element to enable notifications? Return [x,y] from 0 to 1000.",
+  "raw": " On the right side of the screen.",
+  "usage": {
+   "completion_tokens": 9,
+   "prompt_tokens": 233,
+   "total_tokens": 242,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 966.23,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W063",
+  "arm": "pixel",
+  "image": "W063",
+  "prompt": "Locate enable notifications in the 1024x576 image in pixels. Return JSON {\"x\":number,\"y\":number}.",
+  "raw": " {\n    \"x\": \"1024\",\n    \"y\": \"576\"\n}",
+  "usage": {
+   "completion_tokens": 23,
+   "prompt_tokens": 239,
+   "total_tokens": 262,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 1590.64,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W063",
+  "arm": "unit",
+  "image": "W063",
+  "prompt": "Give the point for enable notifications as fractions from 0 to 1. Only [x,y].",
+  "raw": " [x,y]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 230,
+   "total_tokens": 236,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 1388.93,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W063",
+  "arm": "describe",
+  "image": "W063",
+  "prompt": "Describe the page, read the first visible heading, then say whether this is present: enable notifications",
+  "raw": " Page.",
+  "usage": {
+   "completion_tokens": 3,
+   "prompt_tokens": 228,
+   "total_tokens": 231,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 597.72,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W103",
+  "arm": "V2",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 262,
+   "total_tokens": 268,
+   "prompt_tokens_details": {
+    "cached_tokens": 6
+   }
+  },
+  "ms": 11130.86
+ },
+ {
+  "id": "W103",
+  "arm": "no_image",
+  "image": null,
+  "prompt": "Locate the UI element in this screenshot for this instruction: change password. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 60,
+   "total_tokens": 66,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 488.82,
+  "sent": null
+ },
+ {
+  "id": "W103",
+  "arm": "shuffle",
+  "image": "W106",
+  "prompt": "Locate the UI element in this screenshot for this instruction: change password. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 262,
+   "total_tokens": 268,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 10213.4,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W103",
+  "arm": "free",
+  "image": "W103",
+  "prompt": "Where is the element to change password? Return [x,y] from 0 to 1000.",
+  "raw": " My Account.",
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 233,
+   "total_tokens": 237,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 1473.18,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W106",
+  "arm": "V2",
+  "raw": "[100,55]",
+  "usage": {
+   "completion_tokens": 9,
+   "prompt_tokens": 268,
+   "total_tokens": 277,
+   "prompt_tokens_details": {
+    "cached_tokens": 6
+   }
+  },
+  "ms": 8540.48
+ },
+ {
+  "id": "W106",
+  "arm": "no_image",
+  "image": null,
+  "prompt": "Locate the UI element in this screenshot for this instruction: adjust the number of items shown per page. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 66,
+   "total_tokens": 72,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 1205.11,
+  "sent": null
+ },
+ {
+  "id": "W106",
+  "arm": "shuffle",
+  "image": "W180",
+  "prompt": "Locate the UI element in this screenshot for this instruction: adjust the number of items shown per page. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 268,
+   "total_tokens": 274,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 17143.73,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W106",
+  "arm": "free",
+  "image": "W106",
+  "prompt": "Where is the element to adjust the number of items shown per page? Return [x,y] from 0 to 1000.",
+  "raw": " One Stop Market.",
+  "usage": {
+   "completion_tokens": 5,
+   "prompt_tokens": 239,
+   "total_tokens": 244,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 1538.53,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W180",
+  "arm": "V2",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 263,
+   "total_tokens": 269,
+   "prompt_tokens_details": {
+    "cached_tokens": 6
+   }
+  },
+  "ms": 9849.57
+ },
+ {
+  "id": "W180",
+  "arm": "no_image",
+  "image": null,
+  "prompt": "Locate the UI element in this screenshot for this instruction: check the letters. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 61,
+   "total_tokens": 67,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 661.53,
+  "sent": null
+ },
+ {
+  "id": "W180",
+  "arm": "shuffle",
+  "image": "W190",
+  "prompt": "Locate the UI element in this screenshot for this instruction: check the letters. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 263,
+   "total_tokens": 269,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 10383.07,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W180",
+  "arm": "free",
+  "image": "W180",
+  "prompt": "Where is the element to check the letters? Return [x,y] from 0 to 1000.",
+  "raw": " [0, 1000]",
+  "usage": {
+   "completion_tokens": 10,
+   "prompt_tokens": 234,
+   "total_tokens": 244,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 499.44,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W190",
+  "arm": "V2",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 264,
+   "total_tokens": 270,
+   "prompt_tokens_details": {
+    "cached_tokens": 6
+   }
+  },
+  "ms": 18607.49
+ },
+ {
+  "id": "W190",
+  "arm": "no_image",
+  "image": null,
+  "prompt": "Locate the UI element in this screenshot for this instruction: check the shown image. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 62,
+   "total_tokens": 68,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 237.98,
+  "sent": null
+ },
+ {
+  "id": "W190",
+  "arm": "shuffle",
+  "image": "W294",
+  "prompt": "Locate the UI element in this screenshot for this instruction: check the shown image. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 264,
+   "total_tokens": 270,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 8440.88,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W190",
+  "arm": "free",
+  "image": "W190",
+  "prompt": "Where is the element to check the shown image? Return [x,y] from 0 to 1000.",
+  "raw": " [0, 100]",
+  "usage": {
+   "completion_tokens": 9,
+   "prompt_tokens": 235,
+   "total_tokens": 244,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 552.23,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W294",
+  "arm": "V2",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 267,
+   "total_tokens": 273,
+   "prompt_tokens_details": {
+    "cached_tokens": 6
+   }
+  },
+  "ms": 9273.48
+ },
+ {
+  "id": "W294",
+  "arm": "no_image",
+  "image": null,
+  "prompt": "Locate the UI element in this screenshot for this instruction: enter the wikipedia page of champions league. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 65,
+   "total_tokens": 71,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 289.95,
+  "sent": null
+ },
+ {
+  "id": "W294",
+  "arm": "shuffle",
+  "image": "W330",
+  "prompt": "Locate the UI element in this screenshot for this instruction: enter the wikipedia page of champions league. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 267,
+   "total_tokens": 273,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 7948.77,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W294",
+  "arm": "free",
+  "image": "W294",
+  "prompt": "Where is the element to enter the wikipedia page of champions league? Return [x,y] from 0 to 1000.",
+  "raw": " Champions League.",
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 238,
+   "total_tokens": 242,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 477.13,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W330",
+  "arm": "V2",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 265,
+   "total_tokens": 271,
+   "prompt_tokens_details": {
+    "cached_tokens": 6
+   }
+  },
+  "ms": 8703.05
+ },
+ {
+  "id": "W330",
+  "arm": "no_image",
+  "image": null,
+  "prompt": "Locate the UI element in this screenshot for this instruction: show content of reinforcement learning. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 63,
+   "total_tokens": 69,
+   "prompt_tokens_details": {
+    "cached_tokens": 3
+   }
+  },
+  "ms": 236.81,
+  "sent": null
+ },
+ {
+  "id": "W330",
+  "arm": "shuffle",
+  "image": "W013",
+  "prompt": "Locate the UI element in this screenshot for this instruction: show content of reinforcement learning. Give its center point as [x,y]. Coordinates are normalized from 0 to 1000, from the top left to the bottom right. Output only the point.",
+  "raw": "[0,0]",
+  "usage": {
+   "completion_tokens": 6,
+   "prompt_tokens": 265,
+   "total_tokens": 271,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 635.48,
+  "sent": [
+   1024,
+   576
+  ]
+ },
+ {
+  "id": "W330",
+  "arm": "free",
+  "image": "W330",
+  "prompt": "Where is the element to show content of reinforcement learning? Return [x,y] from 0 to 1000.",
+  "raw": " [0, 1000]",
+  "usage": {
+   "completion_tokens": 10,
+   "prompt_tokens": 236,
+   "total_tokens": 246,
+   "prompt_tokens_details": {
+    "cached_tokens": 204
+   }
+  },
+  "ms": 533.28,
+  "sent": [
+   1024,
+   576
+  ]
+ }
+]

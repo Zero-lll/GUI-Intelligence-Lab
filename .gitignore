@@ -1,0 +1,15 @@
+.*
+!.gitignore
+!.gitattributes
+!.env.example
+state/
+models.json
+bank/local/
+output/raw/
+output/master/E1*.json
+*.log
+*.db*
+*.sqlite
+*.zip
+__pycache__/
+dist/
