@@ -1,0 +1,1172 @@
+{
+  "title": "云端同题 · 2026/12/20 21:43:54 · 5 张 · 22 题",
+  "rows": [
+    {
+      "id": "WC3-0026",
+      "page": "34589720c5bce37e396a92914da758f3df868d43ec7a82a3cda5d3a50e926fee",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Start free trial for Premium",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        1216,
+        1441
+      ],
+      "evidence": {
+        "q": "Start free trial for Premium",
+        "box": [
+          1140,
+          557,
+          1299,
+          601
+        ],
+        "size": [
+          1710,
+          854
+        ],
+        "points": [
+          [
+            1215,
+            581
+          ],
+          [
+            1229,
+            582
+          ]
+        ]
+      },
+      "pageMs": [
+        3649,
+        4323
+      ],
+      "tokens": [
+        1025,
+        1670
+      ]
+    },
+    {
+      "id": "WC0-0369",
+      "page": "34589720c5bce37e396a92914da758f3df868d43ec7a82a3cda5d3a50e926fee",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Sign up for free tier",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        1216,
+        1441
+      ],
+      "evidence": {
+        "q": "Sign up for free tier",
+        "box": [
+          428,
+          557,
+          555,
+          601
+        ],
+        "size": [
+          1710,
+          854
+        ],
+        "points": [
+          [
+            489,
+            581
+          ],
+          [
+            517,
+            582
+          ]
+        ]
+      },
+      "pageMs": [
+        3649,
+        4323
+      ],
+      "tokens": [
+        1025,
+        1670
+      ]
+    },
+    {
+      "id": "WC1-0340",
+      "page": "34589720c5bce37e396a92914da758f3df868d43ec7a82a3cda5d3a50e926fee",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Start free trial for standard tier",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        1216,
+        1441
+      ],
+      "evidence": {
+        "q": "Start free trial for standard tier",
+        "box": [
+          777,
+          557,
+          935,
+          601
+        ],
+        "size": [
+          1710,
+          854
+        ],
+        "points": [
+          [
+            851,
+            582
+          ],
+          [
+            861,
+            582
+          ]
+        ]
+      },
+      "pageMs": [
+        3649,
+        4323
+      ],
+      "tokens": [
+        1025,
+        1670
+      ]
+    },
+    {
+      "id": "WC2-0489",
+      "page": "5664b68127cc9a17cc7d8c377e4ca6e30590062a50a7b4d7d4071affb29cefd4",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "View results history",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        824,
+        917
+      ],
+      "evidence": {
+        "q": "View results history",
+        "box": [
+          561,
+          1049,
+          733,
+          1085
+        ],
+        "size": [
+          1096,
+          1096
+        ],
+        "points": [
+          [
+            643,
+            1065
+          ],
+          [
+            671,
+            1073
+          ]
+        ]
+      },
+      "pageMs": [
+        4122,
+        4585
+      ],
+      "tokens": [
+        930,
+        1480
+      ]
+    },
+    {
+      "id": "WC2-0143",
+      "page": "5664b68127cc9a17cc7d8c377e4ca6e30590062a50a7b4d7d4071affb29cefd4",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Sign up",
+      "hits": [
+        false,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        824,
+        917
+      ],
+      "evidence": {
+        "q": "Sign up",
+        "box": [
+          368,
+          1040,
+          540,
+          1095
+        ],
+        "size": [
+          1096,
+          1096
+        ],
+        "points": [
+          [
+            912,
+            31
+          ],
+          [
+            474,
+            1073
+          ]
+        ]
+      },
+      "pageMs": [
+        4122,
+        4585
+      ],
+      "tokens": [
+        930,
+        1480
+      ]
+    },
+    {
+      "id": "WC3-0018",
+      "page": "5664b68127cc9a17cc7d8c377e4ca6e30590062a50a7b4d7d4071affb29cefd4",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Start the speedtest",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        824,
+        917
+      ],
+      "evidence": {
+        "q": "Start the speedtest",
+        "box": [
+          470,
+          505,
+          650,
+          685
+        ],
+        "size": [
+          1096,
+          1096
+        ],
+        "points": [
+          [
+            558,
+            596
+          ],
+          [
+            573,
+            603
+          ]
+        ]
+      },
+      "pageMs": [
+        4122,
+        4585
+      ],
+      "tokens": [
+        930,
+        1480
+      ]
+    },
+    {
+      "id": "WC2-0486",
+      "page": "5664b68127cc9a17cc7d8c377e4ca6e30590062a50a7b4d7d4071affb29cefd4",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Switch server",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        824,
+        917
+      ],
+      "evidence": {
+        "q": "Switch server",
+        "box": [
+          628,
+          779,
+          859,
+          803
+        ],
+        "size": [
+          1096,
+          1096
+        ],
+        "points": [
+          [
+            681,
+            788
+          ],
+          [
+            710,
+            792
+          ]
+        ]
+      },
+      "pageMs": [
+        4122,
+        4585
+      ],
+      "tokens": [
+        930,
+        1480
+      ]
+    },
+    {
+      "id": "WC0-0235",
+      "page": "5664b68127cc9a17cc7d8c377e4ca6e30590062a50a7b4d7d4071affb29cefd4",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "Request assistance",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        824,
+        917
+      ],
+      "evidence": {
+        "q": "Request assistance",
+        "box": [
+          896,
+          17,
+          933,
+          53
+        ],
+        "size": [
+          1096,
+          1096
+        ],
+        "points": [
+          [
+            914,
+            31
+          ],
+          [
+            915,
+            34
+          ]
+        ]
+      },
+      "pageMs": [
+        4122,
+        4585
+      ],
+      "tokens": [
+        930,
+        1480
+      ]
+    },
+    {
+      "id": "WC0-0232",
+      "page": "e50948c534935c888226720d22169b21be5187722ce993a16fb21a956b5fcbe0",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "Open navigation menu",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        720,
+        871
+      ],
+      "evidence": {
+        "q": "Open navigation menu",
+        "box": [
+          1021,
+          21,
+          1061,
+          61
+        ],
+        "size": [
+          1096,
+          844
+        ],
+        "points": [
+          [
+            1036,
+            40
+          ],
+          [
+            1036,
+            39
+          ]
+        ]
+      },
+      "pageMs": [
+        3600,
+        4353
+      ],
+      "tokens": [
+        765,
+        1207
+      ]
+    },
+    {
+      "id": "WC1-0188",
+      "page": "e50948c534935c888226720d22169b21be5187722ce993a16fb21a956b5fcbe0",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Decline cookies",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        720,
+        871
+      ],
+      "evidence": {
+        "q": "Decline cookies",
+        "box": [
+          792,
+          774,
+          953,
+          794
+        ],
+        "size": [
+          1096,
+          844
+        ],
+        "points": [
+          [
+            865,
+            784
+          ],
+          [
+            864,
+            784
+          ]
+        ]
+      },
+      "pageMs": [
+        3600,
+        4353
+      ],
+      "tokens": [
+        765,
+        1207
+      ]
+    },
+    {
+      "id": "WC3-0041",
+      "page": "e50948c534935c888226720d22169b21be5187722ce993a16fb21a956b5fcbe0",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Log in to the account",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        720,
+        871
+      ],
+      "evidence": {
+        "q": "Log in to the account",
+        "box": [
+          723,
+          16,
+          812,
+          66
+        ],
+        "size": [
+          1096,
+          844
+        ],
+        "points": [
+          [
+            756,
+            40
+          ],
+          [
+            766,
+            39
+          ]
+        ]
+      },
+      "pageMs": [
+        3600,
+        4353
+      ],
+      "tokens": [
+        765,
+        1207
+      ]
+    },
+    {
+      "id": "WC1-0051",
+      "page": "e50948c534935c888226720d22169b21be5187722ce993a16fb21a956b5fcbe0",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Contact sales representative",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        720,
+        871
+      ],
+      "evidence": {
+        "q": "Contact sales representative",
+        "box": [
+          596,
+          29,
+          703,
+          54
+        ],
+        "size": [
+          1096,
+          844
+        ],
+        "points": [
+          [
+            645,
+            37
+          ],
+          [
+            648,
+            40
+          ]
+        ]
+      },
+      "pageMs": [
+        3600,
+        4353
+      ],
+      "tokens": [
+        765,
+        1207
+      ]
+    },
+    {
+      "id": "WC0-0084",
+      "page": "e50948c534935c888226720d22169b21be5187722ce993a16fb21a956b5fcbe0",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Accept cookies",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        720,
+        871
+      ],
+      "evidence": {
+        "q": "Accept cookies",
+        "box": [
+          676,
+          700,
+          1048,
+          749
+        ],
+        "size": [
+          1096,
+          844
+        ],
+        "points": [
+          [
+            838,
+            720
+          ],
+          [
+            859,
+            724
+          ]
+        ]
+      },
+      "pageMs": [
+        3600,
+        4353
+      ],
+      "tokens": [
+        765,
+        1207
+      ]
+    },
+    {
+      "id": "WC1-0433",
+      "page": "065729f40dfd550fc1241080ade515a369170eb0944eb29f26729f9431ff8eab",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "contact sales",
+      "hits": [
+        false,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        622,
+        741
+      ],
+      "evidence": {
+        "q": "contact sales",
+        "box": [
+          162,
+          657,
+          276,
+          690
+        ],
+        "size": [
+          855,
+          929
+        ],
+        "points": [
+          [
+            215,
+            619
+          ],
+          [
+            206,
+            671
+          ]
+        ]
+      },
+      "pageMs": [
+        2488,
+        2962
+      ],
+      "tokens": [
+        661,
+        1022
+      ]
+    },
+    {
+      "id": "WC1-0257",
+      "page": "065729f40dfd550fc1241080ade515a369170eb0944eb29f26729f9431ff8eab",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "Open side menu",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        622,
+        741
+      ],
+      "evidence": {
+        "q": "Open side menu",
+        "box": [
+          775,
+          32,
+          823,
+          64
+        ],
+        "size": [
+          855,
+          929
+        ],
+        "points": [
+          [
+            800,
+            44
+          ],
+          [
+            796,
+            49
+          ]
+        ]
+      },
+      "pageMs": [
+        2488,
+        2962
+      ],
+      "tokens": [
+        661,
+        1022
+      ]
+    },
+    {
+      "id": "WC1-0016",
+      "page": "065729f40dfd550fc1241080ade515a369170eb0944eb29f26729f9431ff8eab",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "reject cookies",
+      "hits": [
+        false,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        622,
+        741
+      ],
+      "evidence": {
+        "q": "reject cookies",
+        "box": [
+          450,
+          864,
+          543,
+          897
+        ],
+        "size": [
+          855,
+          929
+        ],
+        "points": [
+          [
+            495,
+            821
+          ],
+          [
+            496,
+            878
+          ]
+        ]
+      },
+      "pageMs": [
+        2488,
+        2962
+      ],
+      "tokens": [
+        661,
+        1022
+      ]
+    },
+    {
+      "id": "WC0-0460",
+      "page": "065729f40dfd550fc1241080ade515a369170eb0944eb29f26729f9431ff8eab",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Back to stripe homepage",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        622,
+        741
+      ],
+      "evidence": {
+        "q": "Back to stripe homepage",
+        "box": [
+          29,
+          32,
+          96,
+          65
+        ],
+        "size": [
+          855,
+          929
+        ],
+        "points": [
+          [
+            56,
+            44
+          ],
+          [
+            59,
+            50
+          ]
+        ]
+      },
+      "pageMs": [
+        2488,
+        2962
+      ],
+      "tokens": [
+        661,
+        1022
+      ]
+    },
+    {
+      "id": "WC2-0158",
+      "page": "02d685c0c304a8f66ce4cf18ced21d40c8d4efde85f39f7a013e471f056b352d",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Start game",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        796,
+        814
+      ],
+      "evidence": {
+        "q": "Start game",
+        "box": [
+          40,
+          632,
+          157,
+          680
+        ],
+        "size": [
+          1096,
+          1096
+        ],
+        "points": [
+          [
+            95,
+            654
+          ],
+          [
+            98,
+            654
+          ]
+        ]
+      },
+      "pageMs": [
+        3982,
+        4068
+      ],
+      "tokens": [
+        928,
+        1476
+      ]
+    },
+    {
+      "id": "WC0-0389",
+      "page": "02d685c0c304a8f66ce4cf18ced21d40c8d4efde85f39f7a013e471f056b352d",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Change language",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        796,
+        814
+      ],
+      "evidence": {
+        "q": "Change language",
+        "box": [
+          875,
+          0,
+          1020,
+          28
+        ],
+        "size": [
+          1096,
+          1096
+        ],
+        "points": [
+          [
+            941,
+            14
+          ],
+          [
+            926,
+            15
+          ]
+        ]
+      },
+      "pageMs": [
+        3982,
+        4068
+      ],
+      "tokens": [
+        928,
+        1476
+      ]
+    },
+    {
+      "id": "WC1-0091",
+      "page": "02d685c0c304a8f66ce4cf18ced21d40c8d4efde85f39f7a013e471f056b352d",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Browse clearance items",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        796,
+        814
+      ],
+      "evidence": {
+        "q": "Browse clearance items",
+        "box": [
+          1001,
+          128,
+          1063,
+          168
+        ],
+        "size": [
+          1096,
+          1096
+        ],
+        "points": [
+          [
+            1031,
+            144
+          ],
+          [
+            1029,
+            147
+          ]
+        ]
+      },
+      "pageMs": [
+        3982,
+        4068
+      ],
+      "tokens": [
+        928,
+        1476
+      ]
+    },
+    {
+      "id": "WC2-0296",
+      "page": "02d685c0c304a8f66ce4cf18ced21d40c8d4efde85f39f7a013e471f056b352d",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "普通目标",
+      "target": "Perform search",
+      "hits": [
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        796,
+        814
+      ],
+      "evidence": {
+        "q": "Perform search",
+        "box": [
+          347,
+          58,
+          627,
+          98
+        ],
+        "size": [
+          1096,
+          1096
+        ],
+        "points": [
+          [
+            596,
+            75
+          ],
+          [
+            596,
+            76
+          ]
+        ]
+      },
+      "pageMs": [
+        3982,
+        4068
+      ],
+      "tokens": [
+        928,
+        1476
+      ]
+    },
+    {
+      "id": "WC0-0298",
+      "page": "02d685c0c304a8f66ce4cf18ced21d40c8d4efde85f39f7a013e471f056b352d",
+      "scene": "人工浏览",
+      "site": "WebClick",
+      "kind": "未标注类型",
+      "area": "小目标",
+      "target": "Check road bikes",
+      "hits": [
+        true,
+        false
+      ],
+      "invalid": [
+        false,
+        false
+      ],
+      "times": [
+        796,
+        814
+      ],
+      "evidence": {
+        "q": "Check road bikes",
+        "box": [
+          99,
+          128,
+          131,
+          168
+        ],
+        "size": [
+          1096,
+          1096
+        ],
+        "points": [
+          [
+            112,
+            144
+          ],
+          [
+            127,
+            785
+          ]
+        ]
+      },
+      "pageMs": [
+        3982,
+        4068
+      ],
+      "tokens": [
+        928,
+        1476
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash",
+      "rev": "deepseek-v4.1-flash-1017",
+      "date": "2026-12-20T13:43:55.700Z",
+      "cache": 0,
+      "regions": 0
+    },
+    {
+      "id": "qwen3.5-flash",
+      "name": "千问 3.5 Flash",
+      "rev": "qwen3.5-flash",
+      "date": "2026-12-20T13:43:03.366Z",
+      "cache": 5,
+      "regions": 0
+    }
+  ],
+  "type": "CloseAI · 同页多目标",
+  "task": "控件定位",
+  "pageSeed": 32,
+  "finger": "cloud-v3 · 32",
+  "subsetNote": "新推理 5 次 · 复用实测 5 次 · 共同完成 5/5 张网页、22 个元素 · 预测框取中心 18 次 · 小数坐标换算 0 次。耗时按同页目标均摊，未完成网页不计分。"
+}

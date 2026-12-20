@@ -1,12 +1,20 @@
 # GUI Intelligence Lab
 
-**网页 GUI 理解评测与模型选型工作台** · [在线体验](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/) · [直接打开对比报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/compare/examples) · [查看公开题库](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/datasets)
+**网页 GUI 理解评测与模型选型工作台** · [在线体验](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/) · [直接打开对比报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html) · [查看公开题库](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/#6/datasets)
 
 同一张网页、同一句指令，哪些模型能准确找到目标？如果页面上有三个同名按钮，它们能点对指定订单的那一个吗？工作台把这两个问题拆成公开网页定位和受控对象消歧实验，让用户从场景得分回到单题证据。
 
+## 读懂一次模型对比
+
+[打开交互报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html) · 5 张 WebClick 人工浏览网页，22 个目标。千问和 DeepSeek 共同命中 18 题。点击 4 道分歧题，可以查看同一截图上的目标框和两款模型的落点。抽样编号 32，结果仅供样本复核。
+
+![同题对比摘要与逐题复核](docs/pro/report34.png)
+
+网页等权得分先按页平均，再按场景平均。逐题命中率按目标统计。耗时和 Token 用量按网页去重。示例由已验证的[实测记录](docs/pro/cloud-comparison.json)和公开截图构建，无需调用模型。构建后运行 python report_check.py 可断网验证内嵌证据、筛选和移动端宽度。
+
 ## 在云端对比五个模型
 
-[进入工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=33) → 勾选 DeepSeek、千问、MiniMax、Kimi、GLM 中的一款或多款 → 选择场景 → 开始云端评测 → 在报告中复核落点、下载结果。建议先选人工浏览和快速模式，查看多目标落点。
+[进入工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=34) → 勾选 DeepSeek、千问、MiniMax、Kimi、GLM 中的一款或多款 → 选择场景 → 开始云端评测 → 在报告中复核落点、下载结果。建议先选人工浏览和快速模式，查看多目标落点。
 
 ![云端模型选择](docs/pro/cloud31.png)
 
@@ -20,7 +28,7 @@
 
 ## 浏览器本地推理
 
-[打开在线工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=33) → 切换到 **浏览器本地推理** → 勾选 **Florence-2 Base FT** 与 **Florence-2 Base** → 选择一个场景 → 样本量选 **试用 · 每场景 1 张** → **开始浏览器实测**。完成后点逐题命中图，查看公开答案框和模型落点。下载报告可以离线查看指标。刷新会清除本次测试记录。
+[打开在线工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=34) → 切换到 **浏览器本地推理** → 勾选 **Florence-2 Base FT** 与 **Florence-2 Base** → 选择一个场景 → 样本量选 **试用 · 每场景 1 张** → **开始浏览器实测**。完成后点逐题命中图，查看公开答案框和模型落点。下载报告可以离线查看指标。刷新会清除本次测试记录。
 
 ![浏览器视觉模型选择](docs/pro/vision30.png)
 
@@ -43,7 +51,7 @@
 
 ![七个场景的浏览器实测，两种匹配策略共用 OCR 结果，小样本仅用于流程演示](docs/pro/result28.png)
 
-浏览器版与本地版共用七个公开场景、题目、答案框和按网页抽样规则。网页截图按原尺寸转为 WebP，压缩可能影响识别精度。默认选人工浏览，每场景 15 张。浏览器按页运行英文 Tesseract OCR，用短语匹配和首词匹配两种策略预测落点，再与公开答案框比较。纯图标和语义指令是这两种策略的局限。自建网页和历史模型成绩均不参与现场计分。下载报告保留指标与坐标，原图复核请在工作台进行。
+浏览器版与本地版共用七个公开场景、题目、答案框和按网页抽样规则。网页截图按原尺寸转为 WebP，压缩可能影响识别精度。默认选人工浏览，每场景 15 张。浏览器按页运行英文 Tesseract OCR，用短语匹配和首词匹配两种策略预测落点，再与公开答案框比较。纯图标和语义指令是这两种策略的局限。自建网页和历史模型成绩均不参与现场计分。线上报告导出保留指标和坐标，另尝试内嵌前 20 张公开截图。
 
 线上版复建需先按下文恢复两套公开数据，再运行 `python release.py pages` 和 `python hosted.py`，然后用 `python -m http.server 8937 --bind 127.0.0.1 --directory dist/hosted` 预览。另开终端运行 `python online_check.py` 可测试现场识别、落点和导出。运行 `python vision_check.py` 可在本地预览站点对 W037 做双模型浏览器实测，首次下载约 580 MB。依赖及许可见 [视觉模型组件](browser-vlm/NOTICE.txt) 和 [浏览器 OCR 说明](browser-ocr/NOTICE.txt)。
 
@@ -51,7 +59,7 @@
 
 | 版本 | 建议操作 | 数据范围 |
 | --- | --- | --- |
-| [GitHub Pages](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=33) | 选择云端模型与场景，或在浏览器运行视觉模型和 OCR，查看错例，导出报告 | 公开标注截图现场识别、归档实测 |
+| [GitHub Pages](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=34) | 选择云端模型与场景，或在浏览器运行视觉模型和 OCR，查看错例，导出报告 | 公开标注截图现场识别、归档实测 |
 | [离线体验](public/index.html) | 下载仓库后双击 `public/index.html` | 只读归档与交互报告，无需网络和密钥 |
 | 本地工作台 | 运行 `start.cmd`，恢复截图与推理环境，选择场景并提交任务 | 支持实际推理、队列、失败复核、同题比较与本机报告 |
 

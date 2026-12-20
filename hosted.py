@@ -6,6 +6,12 @@ def build():
  site=Path('dist/hosted')
  site.mkdir(parents=True,exist_ok=True)
  src=Path('dist/pages/index.html').read_text('utf8')
+ start=' function experiment(root,sets,state,host)'
+ end=' function present(node,groups,drill=false,extra=[])'
+ renderer=Path('bank/pro.js').read_text('utf8')
+ from report_sample import build_sample
+ build_sample(site,renderer[renderer.index(start):renderer.index(end)])
+ src=src[:src.index(start)]+renderer[renderer.index(start):renderer.index(end)]+src[src.index(end):]
  entry=" if(page==='datasets')datasets()"
  assert src.count(entry)==1
  from hosted_bank import export

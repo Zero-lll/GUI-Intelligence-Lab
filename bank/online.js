@@ -48,14 +48,14 @@ async function run31(job){
   }
   if(result?.state==='limit'){job.stop=true;throw Error('额度不足')}
   if(result?.state!=='done')throw Error('未完成')
-  const {points,ms,fractions,at}=result.data
+  const {points,ms,fractions,at,tokens}=result.data
   converted+=fractions.length;boxes+=result.data.boxes?.length||0
   stats[i].success++
   if(result.cached)stats[i].cached++
   stats[i].dates.push(at)
   return ids.map(id=>{
    const point=points[id]
-   return {point:point?[Math.min(p.w-1,Math.floor(point[0]*p.w/1000)),Math.min(p.h-1,Math.floor(point[1]*p.h/1000))]:null,ms:Math.round(ms/ids.length)}
+   return {point:point?[Math.min(p.w-1,Math.floor(point[0]*p.w/1000)),Math.min(p.h-1,Math.floor(point[1]*p.h/1000))]:null,ms:Math.round(ms/ids.length),pageMs:ms,tokens}
   })
  }
  for(const p of job.ids){
@@ -118,7 +118,7 @@ function score27(p,q,row,methods){
  const [l,t,r,b]=q.box
  return {id:q.id,page:p.sha,scene:label(p.scene),site:p.source,kind:({text:'文字控件',icon:'图标'})[p.kind]||p.kind,area:q.fine?'小目标':'普通目标',target:q.question,
   hits:points.map(v=>!!v&&l<=v[0]&&v[0]<r&&t<=v[1]&&v[1]<b),
-  invalid:points.map(v=>!v),times:methods.map(k=>row[k].ms),
+  invalid:points.map(v=>!v),times:methods.map(k=>row[k].ms),pageMs:methods.map(k=>row[k].pageMs),tokens:methods.map(k=>row[k].tokens),
   evidence:{box:q.box,q:q.question,size:[p.w,p.h],points}}
 }
 function cards28(root,list){
@@ -152,7 +152,7 @@ function gallery28(){
 
 function onlineHome(){
  head(0)
- $('leaf').innerHTML='<div class="desk11"><div><small>GUI Intelligence Lab　 /　 公开网页实测</small><h1>网页理解评测</h1>'+hint('用 WebClick 和 ScreenSpot-v2 的真实网页截图与公开答案框，现场测试控件定位。无需密钥。')+line(action('next27','选择场景 →')+btn('demo11','查看公开题库实测'))+'</div><div class="recent11"><button id="case26"><small>在线实测 · 7 个场景</small><b>选择网页与任务 ↗</b></button><button id="sites26"><small>公开题库 · 7 个场景</small><b>585 张网页 · 1,763 道题 ↗</b></button></div></div>'+
+ $('leaf').innerHTML='<div class="desk11"><div><small>GUI Intelligence Lab　 /　 公开网页实测</small><h1>网页理解评测</h1>'+hint('用 WebClick 和 ScreenSpot-v2 的真实网页截图与公开答案框，现场测试控件定位。无需密钥。')+line(action('next27','选择场景 →')+btn('demo11','看双模型对比报告'))+'</div><div class="recent11"><button id="case26"><small>在线实测 · 7 个场景</small><b>选择网页与任务 ↗</b></button><button id="sites26"><small>公开题库 · 7 个场景</small><b>585 张网页 · 1,763 道题 ↗</b></button></div></div>'+
  pane('<h2>选择参评模型</h2>'+line((lab27.cloud?action:btn)('cloud31','云端模型 · 5 款')+(lab27.cloud?btn:action)('browser31','浏览器本地推理'))+hint(lab27.cloud?'直接勾选模型，用相同的公开网页对比定位结果。访客无需密钥，首次请求由项目承担，重复选择复用实测。':'Florence-2 直接读取网页和指令。Base 与 Base FT 是同规模的不同权重，Large FT 更耗内存。Tesseract 两项共用英文 OCR，仅作基线。')+
  '<details id="picker12" open><summary id="chooseModels12">选择模型与定位方法</summary><div id="choices12">'+Object.entries(methods27).filter(([k])=>Boolean(cloud31[k])===lab27.cloud).map(([k,name])=>'<label><input type="checkbox" value="'+k+'" '+(lab27.methods.includes(k)?'checked':'')+'><b>'+name+'</b><small>'+(lab27.cloud?k:({'base-ft':'视觉语言模型 · 微调版 · 约 278 MB',base:'视觉语言模型 · 基础版 · 约 278 MB','large-ft':'视觉语言模型 · 大型微调版 · 约 833 MB',pair:'优先匹配指令中的连续词组和日期',first:'按阅读顺序取首个匹配的关键词'})[k])+'</small></label>').join('')+'</div></details>'+hint(lab27.cloud?'标准模式每场景 15 张。每张自动匹配 1 到 5 个已标注目标，同页合并推理。':'免费 · 无需密钥。首次启动从 Hugging Face 下载权重，浏览器可缓存。推荐电脑 Chrome，先选试用 1 张。截图和指令在设备内处理。')+line(action('goData','下一步 · 选择场景 →')+btn('archive27','查看四模型历史实验')))
  function change31(use){
@@ -167,7 +167,7 @@ function onlineHome(){
  }
  sync();on('choices12',sync,'onchange')
  for(const id of ['goData','next27'])on(id,()=>route('configure'))
- on('archive27',()=>route('compare/examples'));on('demo11',()=>route('compare/examples'));on('case26',()=>route('configure'));on('sites26',()=>route('datasets'))
+ on('archive27',()=>route('compare/examples'));on('demo11',()=>location.assign('comparison.html'));on('case26',()=>route('configure'));on('sites26',()=>route('datasets'))
 }
 function configure27(){
  const cloud=lab27.cloud
@@ -342,7 +342,7 @@ function board27(){
   el.innerHTML='<div class="head24"><h1>工作台</h1>'+line(link('','新建评测')+link('compare/examples','历史报告'))+'</div>'+
   pane('<h2>评测队列</h2>'+(j?'<p>'+(j.stop?'正在停止':esc(j.current+' · '+j.status))+' · '+j.done+' / '+j.total+' 页次</p><progress style="width:100%" max="'+j.total+'" value="'+j.done+'"></progress>'+hint(j.methods.map(k=>methods27[k]).join(' · '))+btn('stop27','停止评测'):hint(esc(lab27.error)||'当前没有运行中的任务。'))+hint('浏览器测试记录保留在本标签页，刷新后清空。可下载报告留存。'))+'<div id="online27"></div>'
   on('stop27',()=>{j.stop=true;j.cancel?.();repaint()})
-  if(!j&&lab27.history.length&&!(lab27.error&&lab27.selected<0))experiment($('online27'),lab27.history,{index:lab27.selected||0,a:0,b:1},{download,image:id=>images28.get(id)})
+  if(!j&&lab27.history.length&&!(lab27.error&&lab27.selected<0))experiment($('online27'),lab27.history,{index:lab27.selected||0,a:0,b:1},{download,publicImages:true,image:id=>images28.get(id)})
   else if(!j)$('online27').innerHTML=line(action('start27','开始在线测试 →')+btn('sample27','查看 40 题公开复验'))
   on('start27',()=>route(''));on('sample27',()=>route('compare/examples'))
  }
