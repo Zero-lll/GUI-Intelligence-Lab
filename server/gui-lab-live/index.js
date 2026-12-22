@@ -15,10 +15,10 @@ async function infer(i,task,url){
  const ordered=i===1&&task.ids.length>1
  const extra=i===2?{}:i===1?{enable_thinking:false,...(ordered?{response_format:{type:'json_object'}}:{})}:{thinking:{type:'disabled'}}
  const prompt=ordered?[
-  'Locate the center of each requested control on this screenshot.',
-  'Output only a JSON object with one property "points". Its value is an array of exactly '+task.ids.length+' coordinate pairs in input order.',
-  'Each pair is [x,y] using integers from 0 to 999 relative to the full image, origin top left. Use null for a missing item. No labels or explanations.',
-  'Requests in order: '+JSON.stringify(task.ids.map(id=>task.page.targets[id]))
+  'For each GUI task, locate exactly ONE best matching control in this screenshot.',
+  'Return JSON with a "results" array of objects. Each object has "label" (the exact task ID) and "bbox_2d" ([left,top,right,bottom] integers from 0 to 1000).',
+  'Use one box per task, never multiple candidates. Include all '+task.ids.length+' task IDs exactly once. No prose.',
+  JSON.stringify(task.ids.map((id,i)=>({label:'T'+(i+1),instruction:task.page.targets[id]})))
  ].join(' '):buildPrompt(task)
  const content=[{type:'image_url',image_url:{url}},{type:'text',text:prompt}]
  const r=await fetch('https://api.openai-proxy.org/v1/chat/completions',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+process.env.CLOSEAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model,messages:[{role:'user',content}],max_tokens:i===2?2048:512,...extra}),signal:AbortSignal.timeout(68000)})
@@ -29,7 +29,17 @@ async function infer(i,task,url){
  const raw=choice.message?.content
  const text=Array.isArray(raw)&&raw.every(x=>x?.type==='text'&&typeof x.text==='string')?raw.map(x=>x.text).join(''):raw
  if(typeof text!=='string')throw Error('incomplete')
- return {...parse(text,task.ids,task.page.targets,{ordered}),format:ordered?'ordered-v1':'keyed',ms:Date.now()-t,at:new Date().toISOString(),tokens:Number(data.usage?.total_tokens)||null}
+ const usage={format:ordered?'labeled-box-v1':'keyed',ms:Date.now()-t,at:new Date().toISOString(),tokens:Number(data.usage?.total_tokens)||null}
+ try{
+  return {...parse(text,task.ids,task.page.targets,{ordered}),...usage}
+ }catch(e){
+  // Only retain structure, allowed protocol fields and coordinates, never arbitrary output.
+  const allow=new Set(['label','task','task_id','id','bbox_2d','bbox','point','point_2d','points','results','x','y','coordinates','T1','T2','T3','T4','T5','null'])
+  const shape=text.slice(0,2048).replace(/[a-zA-Z_][a-zA-Z_0-9]*/g,k=>allow.has(k)?k:'_')
+   .replace(/[^a-zA-Z_0-9{}[\],:."\s-]/g,'_').replace(/\d{5,}/g,'_')
+  e.diagnostic={...usage,shape}
+  throw e
+ }
 }
 exports.main=async event=>{
  let stage='meter'
@@ -62,7 +72,7 @@ exports.main=async event=>{
    const code=e.name==='TimeoutError'?'timeout':e.name==='TypeError'?'network':
      ['refusal','empty_response','duplicate_id','parse_failure','incomplete'].includes(e.message)?e.message:
      /^upstream-/.test(e.message)?'upstream':'parse_failure'
-   return reply({...await meter('failed',job,{code,at:new Date().toISOString()}),cached:false})
+   return reply({...await meter('failed',job,{code,at:new Date().toISOString(),...e.diagnostic}),cached:false})
   }
   return reply({...await meter('done',job,result),cached:false})
  }catch(e){return reply({error:stage,code:/^meter-\d+$/.test(e.message)?e.message:undefined},503)}
