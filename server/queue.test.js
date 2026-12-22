@@ -17,17 +17,17 @@ async function test(stop){
   const cached=Number(id)<5
   assert.equal(webp,cached?undefined:id)
   peak=Math.max(peak,++active)
-  await new Promise(ok=>setTimeout(ok,id==='0'?120:15))
+  await new Promise(ok=>setTimeout(ok,id==='0'&&model===methods[0]&&!stop?1650:15))
   if(stop)job.stop=true
   active--
   return {state:'done',cached,data:{points:{[id]:[Number(id)*10,methods.indexOf(model)*10]},ms:1}}
  }
  for(const p of ids.slice(0,5))for(const m of methods)job.states[ctx.slot32(m,p)]='done'
  await ctx.run31(job)
- assert.equal(active,0);assert.equal(peak,4)
- assert.equal(calls.size,stop?4:30);assert.equal(job.done,calls.size)
+ assert.equal(active,0);assert.equal(peak,stop?1:2)
+ assert.equal(calls.size,stop?1:30);assert.equal(job.done,stop?4:calls.size)
  const {rows,review}=history[0]
- assert.equal(rows.length,stop?2:15)
+ assert.equal(rows.length,stop?0:15)
  rows.forEach((r,i)=>{assert.equal(r.id,String(i));methods.forEach((m,j)=>assert.equal(String(r.results[m].point),i+','+j))})
  console.log('PASS simulated scheduler',{stop,peak,calls:calls.size,ms:review.taskMs})
 }
