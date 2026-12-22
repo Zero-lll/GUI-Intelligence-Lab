@@ -13,13 +13,16 @@ async function meter(op,job='',result=null){
 async function infer(i,task,url){
  const model=models[i],t=Date.now()
  const extra=i===2?{}:i===1?{enable_thinking:false}:{thinking:{type:'disabled'}}
- const content=[{type:'image_url',image_url:{url}},{type:'text',text:buildPrompt(task)}]
+ const content=[{type:'image_url',image_url:{url}},{type:'text',text:buildPrompt(task)+(i===1?' Output valid JSON only. Each T key must appear exactly once. Return a pair of integer coordinates or null for each key. No markdown, labels or explanation.':'')}]
  const r=await fetch('https://api.openai-proxy.org/v1/chat/completions',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+process.env.CLOSEAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model,messages:[{role:'user',content}],max_tokens:i===2?2048:512,...extra}),signal:AbortSignal.timeout(68000)})
  if(!r.ok)throw Error('upstream-'+r.status)
  const data=await r.json(),choice=data.choices?.[0]
  if(choice?.message?.refusal||choice?.finish_reason==='content_filter')throw Error('refusal')
- if(!choice||choice.finish_reason!=='stop'||typeof choice.message?.content!=='string')throw Error('incomplete')
- return {...parse(choice.message.content,task.ids,task.page.targets),ms:Date.now()-t,at:new Date().toISOString(),tokens:Number(data.usage?.total_tokens)||null}
+ if(!choice||choice.finish_reason!=='stop')throw Error('incomplete')
+ const raw=choice.message?.content
+ const text=Array.isArray(raw)&&raw.every(x=>x?.type==='text'&&typeof x.text==='string')?raw.map(x=>x.text).join(''):raw
+ if(typeof text!=='string')throw Error('incomplete')
+ return {...parse(text,task.ids,task.page.targets),ms:Date.now()-t,at:new Date().toISOString(),tokens:Number(data.usage?.total_tokens)||null}
 }
 exports.main=async event=>{
  let stage='meter'

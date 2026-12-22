@@ -16,3 +16,12 @@ const names={a:'Open app list',b:'Change language'}
 const batch=parse(JSON.stringify([{label:'Change language',bbox_2d:[10,20,90,100]},{label:'Open app list',bbox_2d:[2,3,5,6]}]),['a','b'],names)
 assert.deepEqual(batch.points,{a:[3.5,4.5],b:[50,60]})
 assert.throws(()=>parse('[{"label":"dup","bbox_2d":[0,0,20,20]}]',['a','b'],{a:'dup',b:'dup'}))
+
+// Alternate response formats, simulated. Never infer order from unlabeled objects.
+assert.deepEqual(parse('Result: [{"task_id":"t2","point":[3,4]},{"task_id":"T1","point":[5,6]}]',ids).points,
+ {[ids[0]]:[5,6],[ids[1]]:[3,4],[ids[2]]:null})
+assert.deepEqual(parse('<think>...</think>{"predictions":{"T1":"[91, 84]"}}',ids).points[ids[0]],[91,84])
+assert.deepEqual(parse(JSON.stringify('{"answer":{"T1":[9,8]}}'),ids).points[ids[0]],[9,8])
+assert.throws(()=>parse('{"t1":[1,2],"T1":[3,4]}',ids),/duplicate_id/)
+assert.throws(()=>parse('[{"T1":[3,4]}',ids),/parse_failure/)
+assert.throws(()=>parse('[{"point":[3,4]}]',ids),/parse_failure/)

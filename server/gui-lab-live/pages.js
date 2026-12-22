@@ -22,11 +22,25 @@ function parse(content,ids,questions={},adapter={}){
  if([...content.matchAll(/"(T[0-9]+)"\s*:/g)].some((m,i,a)=>a.findIndex(x=>x[1]===m[1])!==i))throw Error('duplicate_id')
 
  let data
- const clean=content.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')
+ const clean=content.trim().replace(/^<think>[\s\S]*?<\/think>\s*/i,'').replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')
  try{data=JSON.parse(clean)}catch{
-  try{data=JSON.parse(clean.slice(clean.indexOf('{'),clean.lastIndexOf('}')+1))}catch{}
+  // Accept a single complete JSON value surrounded by prose. Never recover
+  // an inner object from a truncated array or silently discard another answer.
+  const start=clean.search(/[\[{]/),end=Math.max(clean.lastIndexOf('}'),clean.lastIndexOf(']'))
+  if(start>=0&&end>start)try{data=JSON.parse(clean.slice(start,end+1))}catch{}
  }
- data=data?.points??data?.results??data
+ if(typeof data==='string')try{data=JSON.parse(data)}catch{}
+ const wrapped=data?.points??data?.results??data?.predictions??data?.answer
+ if(wrapped&&typeof wrapped==='object')data=wrapped
+ const tag=x=>typeof x==='string'?x.trim().replace(/^t([1-5])$/i,'T$1'):x
+ if(data&&!Array.isArray(data)&&typeof data==='object'){
+  const normalized=Object.create(null)
+  for(const [k,v] of Object.entries(data)){
+   if(Object.hasOwn(normalized,tag(k)))throw Error('duplicate_id')
+   normalized[tag(k)]=v
+  }
+  data=normalized
+ }
  const points={},fractions=[],boxes=[]
  const norm=v=>String(v||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]+$/,'')
  const uniqueLabel=id=>questions[id]&&ids.filter(k=>norm(questions[k])===norm(questions[id])).length===1
@@ -37,7 +51,7 @@ function parse(content,ids,questions={},adapter={}){
   let xy
   if(Array.isArray(data)){
    const matches=data.filter(x=>{
-    const label=x?.label??x?.id??x?.task
+    const label=tag(x?.task_id??x?.id??x?.task??x?.label)
     return [key,id].includes(label)||(uniqueLabel(id)&&norm(label)===norm(questions[id]))
    })
    if(matches.length>1)throw Error('duplicate_id')
@@ -47,6 +61,9 @@ function parse(content,ids,questions={},adapter={}){
   if(!Array.isArray(data)&&xy===undefined&&uniqueLabel(id))xy=data?.[questions[id]]
   const present=xy!==undefined||Object.hasOwn(data||{},key)||Object.hasOwn(data||{},id)
   if(present)recognized++
+  if(typeof xy==='string'&&/^\s*\[\s*\d+(?:\s*,\s*\d+){1,3}\s*\]\s*$/.test(xy)){
+   try{xy=JSON.parse(xy)}catch{}
+  }
   status[id]=!present?'missing_target':xy?.refusal?'refusal':'invalid_coordinate'
   const box=xy?.bbox_2d??xy?.bbox??(Array.isArray(xy)&&xy.length===4?xy:null)
   const bounds=(fraction)=>unit==='pixel'?[width,height]:fraction?[1,1]:[1000,1000]
