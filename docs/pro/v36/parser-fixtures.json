@@ -1,0 +1,8 @@
+[
+ {"id":"origin","response":{"T1":[0,0]},"adapter":{"unit":"grid"},"legacy":[0,0],"expected":[0,0]},
+ {"id":"fraction","response":{"T1":[0.5,0.25]},"adapter":{"unit":"fraction"},"legacy":[500,250],"expected":[500,250]},
+ {"id":"pixel-original","response":{"T1":[1200,400]},"adapter":{"unit":"pixel","width":2400,"height":1600},"legacy":null,"expected":[500,250]},
+ {"id":"pixel-resized","response":{"T1":[600,200]},"adapter":{"unit":"pixel","width":1200,"height":800},"legacy":[600,200],"expected":[500,250]},
+ {"id":"right-edge","response":{"T1":[1000,12]},"adapter":{"unit":"grid"},"legacy":null,"expected":null},
+ {"id":"bbox","response":{"T1":{"bbox":[10,20,90,100]}},"adapter":{"unit":"grid"},"legacy":[50,60],"expected":[50,60]}
+]

@@ -30,10 +30,17 @@ async function image32(p){
  })
 }
 async function run31(job){
+ const started=performance.now(),ledger=[]
+ const review={version:'cloud-v3 / 36',ledger,taskMs:null}
+ const safeCodes=new Set(['timeout','network','refusal','duplicate_id','parse_failure','invalid_coordinate','out_of_image','missing_target','upstream','empty_response','incomplete','limit','pending','image','service'])
+ const safeCode=v=>safeCodes.has(v)?v:'unknown_failure'
+ for(const p of job.ids)ledger.push({page:p.sha,scene:label(p.scene),ordinal:1,shared:false,requests:job.methods.map(()=>({
+  state:'unprocessed',cached:null,targets:Object.fromEntries(p.targets.map(q=>[q.id,'unprocessed'])),events:[]
+ }))})
  const rows=[],issues=[],stats=job.methods.map(()=>({cached:0,success:0,dates:[]}))
  job.total=job.methods.length*job.ids.length
  let converted=0,boxes=0,pages=0,last=0
- async function process(p,k,i,getImage){
+ async function process(p,k,i,getImage,rec){
   let result
   const ids=p.targets.map(q=>q.id)
   for(let attempt=0;attempt<24&&!job.stop;attempt++){
@@ -42,44 +49,72 @@ async function run31(job){
    await new Promise(ok=>setTimeout(ok,Math.max(0,last+420-Date.now())))
    if(job.stop)break
    last=Date.now()
-   result=await call31(body)
+   const since=performance.now()
+   try{result=await call31(body)}
+   catch(e){
+    const code=e.name==='TimeoutError'?'timeout':e.name==='TypeError'?'network':'service'
+    rec.events.push({attempt:attempt+1,code,waitMs:Math.round(performance.now()-since)})
+    throw Error(code)
+   }
+   rec.cached=result.cached??null
+   rec.events.push({attempt:attempt+1,code:result.state==='done'?'done':safeCode(result.data?.code||result.state),waitMs:Math.round(performance.now()-since)})
+   rec.at=result.data?.at||null
    if(result.state!=='pending')break
    await new Promise(ok=>setTimeout(ok,3500))
   }
   if(result?.state==='limit'){job.stop=true;throw Error('额度不足')}
-  if(result?.state!=='done')throw Error('未完成')
+  if(result?.state!=='done')throw Error(safeCode(result?.data?.code||result?.state))
   const {points,ms,fractions,at,tokens}=result.data
-  converted+=fractions.length;boxes+=result.data.boxes?.length||0
+  rec.ms=ms
+  rec.tokens=tokens
+  converted+=(fractions||[]).length;boxes+=result.data.boxes?.length||0
   stats[i].success++
   if(result.cached)stats[i].cached++
   stats[i].dates.push(at)
-  return ids.map(id=>{
-   const point=points[id]
+  return ids.map((id,j)=>{
+   let point=points[id]
+   if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite)){
+    rec.targets[id]=result.data.status?.[id]?safeCode(result.data.status[id]):'unknown_output'
+    point=null
+   }else if(point.some(v=>v<0||v>=1000)){
+    rec.targets[id]='out_of_image';point=null
+   }else{
+    const [x,y]=[Math.floor(point[0]*p.w/1000),Math.floor(point[1]*p.h/1000)]
+    const [l,t,r,b]=p.targets[j].box
+    rec.targets[id]=x>=l&&x<r&&y>=t&&y<b?'hit':'outside_box'
+   }
    return {point:point?[Math.min(p.w-1,Math.floor(point[0]*p.w/1000)),Math.min(p.h-1,Math.floor(point[1]*p.h/1000))]:null,ms:Math.round(ms/ids.length),pageMs:ms,tokens}
   })
  }
- for(const p of job.ids){
+ for(const [pageIndex,p] of job.ids.entries()){
+  const entry=ledger[pageIndex]
   let image
   const page={}
   for(const [i,k] of job.methods.entries()){
    if(job.stop)break
    job.current=cloud31[k];job.status=label(p.scene)+' · 本页 '+p.targets.length+' 个目标 · 已完成 '+rows.length+' 题';lab27.refresh?.()
-   try{page[k]=await process(p,k,i,()=>image??=image32(p))}
-   catch(e){issues.push(label(p.scene)+' / '+cloud31[k]+' '+(e.message==='额度不足'?'额度不足':'未完成'));if(job.stop)break;continue}
-   job.done++
+   const rec=entry.requests[i],start=performance.now()
+   try{page[k]=await process(p,k,i,()=>image??=image32(p),rec);rec.state='done'}
+   catch(e){
+    rec.state=safeCode(e.message)
+    for(const id of Object.keys(rec.targets))rec.targets[id]=rec.state
+    issues.push(label(p.scene)+' / '+cloud31[k]+' '+(e.message==='额度不足'?'额度不足':'未完成'));if(job.stop)break;continue}
+   finally{rec.waitMs=Math.round(performance.now()-start);job.done++}
   }
   if(job.methods.every(k=>page[k])){
+   entry.shared=true
    pages++
    p.targets.forEach((q,n)=>rows.push(score27(p,q,Object.fromEntries(job.methods.map(k=>[k,page[k][n]])),job.methods)))
   }
   if(job.stop)break
  }
  const count=stats.reduce((n,s)=>n+s.success,0),cached=stats.reduce((n,s)=>n+s.cached,0)
- const note='新推理 '+(count-cached)+' 次 · 复用实测 '+cached+' 次 · 共同完成 '+pages+'/'+job.ids.length+' 张网页、'+rows.length+' 个元素 · 预测框取中心 '+boxes+' 次 · 小数坐标换算 '+converted+' 次。耗时按同页目标均摊，未完成网页不计分。'
+ review.taskMs=Math.round(performance.now()-started)
+ const note='新推理成功 '+(count-cached)+' 次 · 复用实测 '+cached+' 次 · 共同完成 '+pages+'/'+job.ids.length+' 张网页、'+rows.length+' 个元素 · 预测框取中心 '+boxes+' 次 · 小数坐标换算 '+converted+' 次。耗时按同页目标均摊，未完成网页不计分。'
  lab27.error=(job.stop?'已停止。':'')+note+issues.slice(0,3).join('，')
- lab27.selected=rows.length?0:-1
- if(rows.length){
-  lab27.history.unshift({title:'云端同题 · '+new Date().toLocaleString('zh-CN')+' · '+pages+' 张 · '+rows.length+' 题',rows,models:job.methods.map((id,i)=>({id,name:cloud31[id],rev:id,date:stats[i].dates.sort().at(-1),cache:stats[i].cached,regions:0})),type:'CloseAI · 同页多目标',task:job.task,pageSeed:pages===job.ids.length?job.seed:null,finger:'cloud-v3 · '+job.seed,subsetNote:note})
+ lab27.selected=0
+ if(ledger.length){
+  lab27.history.unshift({review,title:'云端同题 · '+new Date().toLocaleString('zh-CN')+' · '+pages+' 张 · '+rows.length+' 题',rows,models:job.methods.map((id,i)=>({id,name:cloud31[id],rev:id,date:stats[i].dates.sort().at(-1),cache:stats[i].cached,regions:0})),type:'CloseAI · 同页多目标',task:job.task,pageSeed:job.seed,finger:'cloud-v3 · '+job.seed,subsetNote:note})
   lab27.history.length=Math.min(10,lab27.history.length)
  }
  lab27.job=null;lab27.refresh?.()
@@ -152,7 +187,7 @@ function gallery28(){
 
 function onlineHome(){
  head(0)
- $('leaf').innerHTML='<div class="desk11"><div><small>GUI Intelligence Lab　 /　 公开网页实测</small><h1>网页理解评测</h1>'+hint('用 WebClick 和 ScreenSpot-v2 的真实网页截图与公开答案框，现场测试控件定位。无需密钥。')+line(action('next27','选择场景 →')+btn('demo11','看五模型选型报告'))+'</div><div class="recent11"><button id="case26"><small>在线实测 · 7 个场景</small><b>选择网页与任务 ↗</b></button><button id="sites26"><small>公开题库 · 7 个场景</small><b>585 张网页 · 1,763 道题 ↗</b></button></div></div>'+
+ $('leaf').innerHTML='<div class="desk11"><div><small>GUI Intelligence Lab　 /　 公开网页实测 · V36</small><h1>网页理解评测</h1>'+hint('用 WebClick 和 ScreenSpot-v2 的真实网页截图与公开答案框，现场测试控件定位。无需密钥。')+line(action('next27','选择场景 →')+btn('demo11','看五模型选型报告'))+'</div><div class="recent11"><button id="case26"><small>在线实测 · 7 个场景</small><b>选择网页与任务 ↗</b></button><button id="sites26"><small>公开题库 · 7 个场景</small><b>585 张网页 · 1,763 道题 ↗</b></button></div></div>'+
  pane('<h2>选择参评模型</h2>'+line((lab27.cloud?action:btn)('cloud31','云端模型 · 5 款')+(lab27.cloud?btn:action)('browser31','浏览器本地推理'))+hint(lab27.cloud?'直接勾选模型，用相同的公开网页对比定位结果。访客无需密钥，首次请求由项目承担，重复选择复用实测。':'Florence-2 直接读取网页和指令。Base 与 Base FT 是同规模的不同权重，Large FT 更耗内存。Tesseract 两项共用英文 OCR，仅作基线。')+
  '<details id="picker12" open><summary id="chooseModels12">选择模型与定位方法</summary><div id="choices12">'+Object.entries(methods27).filter(([k])=>Boolean(cloud31[k])===lab27.cloud).map(([k,name])=>'<label><input type="checkbox" value="'+k+'" '+(lab27.methods.includes(k)?'checked':'')+'><b>'+name+'</b><small>'+(lab27.cloud?k:({'base-ft':'视觉语言模型 · 微调版 · 约 278 MB',base:'视觉语言模型 · 基础版 · 约 278 MB','large-ft':'视觉语言模型 · 大型微调版 · 约 833 MB',pair:'优先匹配指令中的连续词组和日期',first:'按阅读顺序取首个匹配的关键词'})[k])+'</small></label>').join('')+'</div></details>'+hint(lab27.cloud?'标准模式每场景 15 张。每张自动匹配 1 到 5 个已标注目标，同页合并推理。':'免费 · 无需密钥。首次启动从 Hugging Face 下载权重，浏览器可缓存。推荐电脑 Chrome，先选试用 1 张。截图和指令在设备内处理。')+line(action('goData','下一步 · 选择场景 →')+btn('archive27','查看四模型历史实验')))
  function change31(use){
@@ -167,7 +202,7 @@ function onlineHome(){
  }
  sync();on('choices12',sync,'onchange')
  for(const id of ['goData','next27'])on(id,()=>route('configure'))
- on('archive27',()=>route('compare/examples'));on('demo11',()=>location.assign('comparison.html'));on('case26',()=>route('configure'));on('sites26',()=>route('datasets'))
+ on('archive27',()=>route('compare/examples'));on('demo11',()=>location.assign('comparison.html?v=36'));on('case26',()=>route('configure'));on('sites26',()=>route('datasets'))
 }
 function configure27(){
  const cloud=lab27.cloud

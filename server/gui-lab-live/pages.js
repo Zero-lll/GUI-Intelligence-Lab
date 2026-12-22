@@ -11,7 +11,16 @@ function buildPrompt({page,ids}){
  const example=Object.fromEntries(ids.map((id,i)=>['T'+(i+1),'[x,y]']))
  return 'You are locating GUI controls on a screenshot. For each task, estimate the center of the correct control. Coordinates are integers from 0 to 999 relative to the entire screenshot, origin top left. Return one JSON object only. Use these exact keys and replace x,y with numbers. Format: '+JSON.stringify(example).replaceAll('"[x,y]"','[x,y]')+' Tasks: '+JSON.stringify(items)
 }
-function parse(content,ids,questions={}){
+function parse(content,ids,questions={},adapter={}){
+ if(!ids.length||new Set(ids).size!==ids.length)throw Error('duplicate_id')
+ if(typeof content!=='string'||!content.trim())throw Error('empty_response')
+ if(/^(I (cannot|can't)|sorry|拒绝|无法回答)/i.test(content.trim()))throw Error('refusal')
+ const status={}
+ const {unit='auto',width,height}=adapter
+ if(!['auto','pixel','fraction','grid'].includes(unit))throw Error('unit')
+ if(unit==='pixel'&&![width,height].every(n=>Number.isInteger(n)&&n>0))throw Error('size')
+ if([...content.matchAll(/"(T[0-9]+)"\s*:/g)].some((m,i,a)=>a.findIndex(x=>x[1]===m[1])!==i))throw Error('duplicate_id')
+
  let data
  const clean=content.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')
  try{data=JSON.parse(clean)}catch{
@@ -31,29 +40,42 @@ function parse(content,ids,questions={}){
     const label=x?.label??x?.id??x?.task
     return [key,id].includes(label)||(uniqueLabel(id)&&norm(label)===norm(questions[id]))
    })
+   if(matches.length>1)throw Error('duplicate_id')
    const entry=matches.length===1?matches[0]:undefined
    xy=entry??(data.length===ids.length&&data.every(x=>Array.isArray(x))?data[i]:undefined)
   }else xy=data?.[key]??data?.[id]??data?.[key.toLowerCase()]
   if(!Array.isArray(data)&&xy===undefined&&uniqueLabel(id))xy=data?.[questions[id]]
-  if(xy!==undefined||Object.hasOwn(data||{},key))recognized++
+  const present=xy!==undefined||Object.hasOwn(data||{},key)||Object.hasOwn(data||{},id)
+  if(present)recognized++
+  status[id]=!present?'missing_target':xy?.refusal?'refusal':'invalid_coordinate'
   const box=xy?.bbox_2d??xy?.bbox??(Array.isArray(xy)&&xy.length===4?xy:null)
-  if(Array.isArray(box)&&box.length===4&&box.every(x=>Number.isFinite(x)&&x>=0&&x<=1000)&&box[2]>box[0]&&box[3]>box[1]){
-   const fraction=box.every(x=>x<=1)
+  const bounds=(fraction)=>unit==='pixel'?[width,height]:fraction?[1,1]:[1000,1000]
+  if(box){
+   points[id]=null
+   if(!Array.isArray(box)||box.length!==4||!box.every(Number.isFinite)||box[2]<=box[0]||box[3]<=box[1])continue
+   const fraction=unit==='fraction'||(unit==='auto'&&box.every(x=>x<=1))
+   const size=bounds(fraction)
+   if(box.some((x,j)=>x<0||x>size[j%2])){status[id]='out_of_image';continue}
+   status[id]='valid'
    if(fraction)fractions.push(id)
    boxes.push(id)
-   points[id]=[(box[0]+box[2])/2,(box[1]+box[3])/2].map(x=>x*(fraction?1000:1))
+   points[id]=[(box[0]+box[2])/2,(box[1]+box[3])/2].map((x,j)=>x*1000/size[j])
    continue
   }
   xy=xy?.point_2d??xy?.point??xy?.coordinates??xy
   if(xy&&Object.hasOwn(xy,'x')&&Object.hasOwn(xy,'y'))xy=[xy.x,xy.y]
   points[id]=null
   if(!Array.isArray(xy)||xy.length!==2)continue
-  if(xy.every(x=>Number.isInteger(x)&&x>=0&&x<1000))points[id]=xy
-  else if(xy.every(x=>Number.isFinite(x)&&x>=0&&x<=1)){
-   points[id]=xy.map(x=>x*1000);fractions.push(id)
-  }
+  if(!xy.every(Number.isFinite))continue
+  const fractional=unit==='fraction'||(unit==='auto'&&xy.some(x=>!Number.isInteger(x))&&xy.every(x=>x>=0&&x<=1))
+  const size=bounds(fractional)
+  if(xy.some((x,j)=>x<0||x>=size[j])){status[id]='out_of_image';continue}
+  if(unit!=='pixel'&&!fractional&&!xy.every(Number.isInteger))continue
+  if(fractional)fractions.push(id)
+  points[id]=xy.map((v,j)=>v*1000/size[j])
+  status[id]='valid'
  }
- if(!recognized)throw Error('unrecognized output')
- return {points,fractions,boxes}
+ if(!recognized)throw Error('parse_failure')
+ return {points,fractions,boxes,status}
 }
 module.exports={resolve,parse,buildPrompt}

@@ -1,0 +1,30 @@
+name: offline-evidence
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python lab.py build
+      - run: python -m unittest discover -s tests
+      - run: node server/parse.test.js && node server/diagnostic.test.js
+      - run: python scripts/release/review.py
+      - run: python scripts/release/replay_choice.py docs/pro/v36/example.json
+      - run: python -m pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tests/browser/decision_check.py dist/review36/comparison.html dist/evidence
+        env:
+          LAB_CHROMIUM: '1'
+      - run: python tests/browser/task_sandbox.py
+        env:
+          LAB_CHROMIUM: '1'
+      - run: git diff --exit-code -- docs/pro/requests35.json docs/pro/five-models.json

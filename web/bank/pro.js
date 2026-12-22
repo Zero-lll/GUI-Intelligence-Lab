@@ -269,8 +269,180 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
   const uniq=a=>Array.from(new Set(a)),sum=a=>a.reduce((i,j)=>i+j,0),round=n=>+n.toFixed(1)
   const pct=(h,n)=>round(100*h/n)+'%', each=(list,fn)=>list.map(fn).join('')
   const sel=(key,title,list,v)=>`<label>${title}<select data-key="${key}">${each(list,([k,l])=>`<option value="${E(k)}" ${String(k)===String(v)?'selected':''}>${E(l)}</option>`)}</select></label>`
+  const presets36={
+   live:{complete:100,wait:5,min:75,penalty:2,budget:'',weights:{}},
+   batch:{complete:80,wait:15,min:60,penalty:1,budget:'',weights:{}}
+  }
+  let draftConfig=null,opinion36=null
+  function decision36(d){
+   const node=root.querySelector('#decision36')
+   if(!node)return
+   const a=d.review, ledger=a.ledger, models=d.models,rows=d.rows
+   const scenes=uniq(ledger.map(p=>p.scene)),first=ledger.filter(p=>p.ordinal===1)
+   const missing=scenes.filter(s=>!rows.some(q=>q.scene===s))
+   const sceneRates=(s,i,arr=rows)=>{
+    const items=arr.filter(q=>q.scene===s)
+    const pages=uniq(items.map(q=>q.page))
+    return pages.length?sum(pages.map(p=>{
+     const qs=items.filter(q=>q.page===p)
+     return sum(qs.map(q=>+q.hits[i]))/qs.length
+    }))/pages.length:null
+   }
+   const tbl=(head,body)=>'<div class="eScroll"><table><thead><tr>'+each(head,x=>'<th>'+x+'</th>')+'</tr></thead><tbody>'+body+'</tbody></table></div>'
+   const tr=xs=>'<tr>'+each(xs,v=>'<td>'+v+'</td>')+'</tr>'
+   const frac=(h,n)=>n?h+'/'+n:'未验证'
+   const base=models.map((m,i)=>{
+    const calls=first.map(p=>p.requests[i])
+    const targets=calls.flatMap(c=>Object.values(c.targets))
+    const elapsed=uniq(rows.map(q=>q.page)).map(p=>rows.find(q=>q.page===p).pageMs?.[i])
+    const tokens=uniq(rows.map(q=>q.page)).map(p=>rows.find(q=>q.page===p).tokens?.[i])
+    const times=elapsed.length&&elapsed.every(v=>v>0)?elapsed.sort((x,y)=>x-y):null
+    const rates=scenes.map(s=>sceneRates(s,i))
+    const hits=sum(rows.map(q=>+q.hits[i]))
+    return {id:m.id,name:m.name,primary:targets.filter(x=>x==='hit').length,planned:targets.length,
+     completed:calls.filter(c=>c.state==='done').length,requests:calls.length,
+     valid:rows.filter(q=>!q.invalid[i]).length,hits,n:rows.length,rates,
+     macro:missing.length?null:sum(rates)/scenes.length,
+     p50:times?times[Math.ceil(times.length/2)-1]:null,p90:times?times[Math.ceil(times.length*.9)-1]:null,
+     tokenPerHit:hits&&tokens.every(t=>t>0)?sum(tokens)/hits:null,fen:a.cost?.[i]?.totalFen??null}
+   })
+   const leaveOut=scenes.map(scene=>{
+    const sub=rows.filter(q=>q.scene!==scene)
+    return {scene,n:sub.length,hits:models.map((_,i)=>sum(sub.map(q=>+q.hits[i])))}
+   })
+   const inputs=(name,label,value,step='any')=>`<label>${E(label)}<input type="number" step="${step}" min="0" name="${E(name)}" value="${E(value)}"></label>`
+   let mode='live',draft=null
+   const pagesByScene=scenes.map(scene=>({scene,groups:[]}))
+   const buckets=new Map()
+   for(const q of rows){
+    if(!buckets.has(q.page)){
+     const group=[]
+     buckets.set(q.page,group)
+     pagesByScene.find(x=>x.scene===q.scene).groups.push(group)
+    }
+    buckets.get(q.page).push(q)
+   }
+   const form=p=>inputs('wait','P50 上限 / 秒',p.wait)+inputs('min','首轮交付下限 %',p.min)+inputs('complete','请求完成下限 %',p.complete)+inputs('penalty','框外错误代价',p.penalty)+inputs('budget','首轮账单上限 / 分（可空）',p.budget)+
+    '<details><summary>场景权重 · 自动归一化</summary><div class="controls36">'+each(scenes,(s,i)=>inputs('s'+i,s,p.weights[s]??1))+'</div></details>'
+   const archive=!!a.sha256
+   const source=archive?'历史实测 · 全批次复算':'当前任务 · 仅已记录请求'
+   const fail=ledger.flatMap(p=>p.requests).filter(c=>c.state!=='done').length
+   node.innerHTML=`<style>
+   #decision36{background:#fff;border:1px solid #dce6f7;border-radius:16px;padding:18px;margin:10px 0 16px;line-height:1.65;color:#244163}
+   #decision36 h2{font-size:21px;margin:0 0 4px;color:#112950}
+   #decision36 p{margin:7px 0} #decision36 summary{cursor:pointer;font-weight:600;color:#3156aa;padding:7px 0}
+   #decision36 table{width:100%;font-size:13px;white-space:nowrap}#decision36 td,#decision36 th{padding:6px 10px}
+   #decision36 .controls36{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:8px 0}
+   #decision36 label{display:grid;gap:4px;max-width:100%}
+   #decision36 input{max-width:100%;width:112px;padding:7px;border:1px solid #cedbf2;border-radius:7px;font:inherit}
+   #decision36 .eScroll td:first-child{position:sticky;left:0;background:#edf4ff;color:#163467;font-weight:600}
+   #decision36>.eScroll td:nth-child(5){background:#e1f8f4;color:#056852;font-weight:700}
+   #decision36>.eScroll td:nth-child(2){font-weight:700;color:#164aa1}
+   #decision36 .answer36{background:#edf4ff;padding:12px 16px;border-radius:12px;margin:8px 0}
+   #decision36 button[aria-pressed=true],#decision36 #export36{background:#255bd5;color:white}
+   #decision36 .warn36{color:#864510}
+   #decision36 .eScroll{max-height:350px;overflow:auto}
+   @media(max-width:600px){#decision36 .controls36{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+   #decision36 input{width:100%;min-width:0}#decision36 .controls36 details{grid-column:1/-1}
+   #decision36 .eScroll td:first-child{min-width:120px;white-space:normal;overflow-wrap:normal}
+   #decision36>.eScroll:first-of-type{max-height:none}
+   #decision36>.eScroll table{font-size:12px;width:max-content}
+   #decision36>.eScroll td,#decision36>.eScroll th{padding:6px}
+   #decision36>.eScroll td:first-child{min-width:86px;width:86px}
+   #decision36>.eScroll th:first-child{position:sticky;left:0;background:#edf4ff}#decision36{padding:10px}#decision36 h2{font-size:17px}}
+   </style>
+   <div class="eTitle"><h2>该先复验哪两款模型？</h2><small>${source} · 全批次口径，不随下方图表筛选</small></div>
+   ${tbl(['模型','首轮交付','首轮请求完成','共同集有效点','共同集命中','场景等权'],each(base,b=>tr([E(b.name),frac(b.primary,b.planned),frac(b.completed,b.requests),frac(b.valid,b.n),frac(b.hits,b.n),b.macro==null?'未验证':round(b.macro*100)+'%'])))}
+   <p>首轮缺答计未交付。共同集只比较全员返回的页面，缺坐标计错。等权分先按页、再按场景平均。${fail} 条未完成记录（含补测）。</p>
+   <div class="ePair"><button id="live36">实时助手</button><button id="batch36">离线批处理</button><button id="export36">导出选型单 ↓</button></div>
+   <div class="controls36" id="form36"></div>
+   <div class="answer36" aria-live="polite"></div>
+   <details id="why36"><summary>候选顺序、硬限制与计分方式</summary><div></div>
+   <p>先检查原始单页推理 P50、首轮交付、请求完成和可选账单上限，未知不能通过。按业务权重平均各场景内的页均收益，命中 +1，框外扣错误代价，缺答扣 1。收益相同时依次看较低 P50 和每次命中的 Token 用量，仍相同沿用表序。Token 不能换算为货币。权重和门槛仅作演示。</p></details>
+   <details id="leave36"><summary>逐场景剔除 · 仅作敏感性检查，不影响原榜</summary>
+   ${tbl(['暂不计入',...models.map(m=>E(m.name))],each(leaveOut,r=>tr([E(r.scene),...r.hits.map(h=>frac(h,r.n))])))}
+   <p>每行只改变一次目标分母。小样本不作显著性推断。</p></details>
+   <details id="ledger36"><summary>查看分母、补测与逐目标状态 · ${ledger.length} 张网页</summary>
+   <p>每个场景的首轮题与补测题分别保存。原始调用时间可能早于复用时间，归档无重试时刻及原文时无法归因。${archive?'缓存等待与整批等待未验证。':'整批等待 '+E(a.taskMs)+' ms。'}</p>
+   ${each(ledger,p=>`<details><summary>${E(p.scene)} · ${p.ordinal===1?'首轮':'补测 #'+(p.ordinal-1)+' · 之前有模型未完成'} · ${p.shared?'进入共同集':'未进入共同集'} · ${E(p.page.slice(0,10))} · 未完成 ${E(p.requests.map((c,i)=>c.state==='done'?'':models[i].name).filter(Boolean).join('、')||'无')}</summary>${tbl(['模型','来源 / 状态','原始时间','原始耗时 ms','缓存等待 ms','题号与状态'],each(p.requests,(c,i)=>tr([E(models[i].name),E((c.cached==null?'未知':c.cached?'缓存':'非缓存')+' / '+c.state),E(c.at||'未验证'),E(c.ms??'未验证'),E(c.cached?c.waitMs??'未验证':'—'),each(Object.entries(c.targets),([id,v])=>E(id+' '+v)+'<br>')])))}</details>`)}
+   <p>hit 框内 · outside_box 框外 · unknown_output 无有效点且原因不明 · unknown_failure 失败且原因不明。单页样本不足 10 时最近秩 P90 即最大值。</p></details>
+   ${a.annotation?'<details><summary>W196 · 记录入口复核意见</summary>公开标注未改。'+E(a.annotation.source)+'<div class="controls36"><label>意见<select id="status36">'+each(a.annotation.allowed,s=>'<option>'+E(s)+'</option>')+'</select></label><label>判断来源（请勿填个人信息）<input id="source36" type="text" maxlength="120"></label></div>未审批，仅随选型单导出。<br>'+E(a.annotation.labelVersion)+'</details>':''}`
+   const find=s=>node.querySelector(s)
+   const config=find('#form36')
+   function update(){
+    draft=null
+    const field=k=>config.querySelector('[name="'+k+'"]').value
+    const weights=scenes.map((_,i)=>+field('s'+i)),total=sum(weights)
+    const complete=+field('complete'),wait=+field('wait'),min=+field('min'),penalty=+field('penalty'),budget=field('budget')===''?null:+field('budget')
+    const answer=find('.answer36')
+    find('#export36').disabled=true
+    if([...config.querySelectorAll('input')].some(e=>!e.validity.valid||(!e.value&&e.name!=='budget')||+e.value>1e8)||min>100||complete>100||!total){
+     answer.textContent='请检查输入。所有数值必须非负，交付率不超过 100%，权重总和必须大于零。'
+     find('#why36 div').textContent='参数无效';return
+    }
+    const ranking=base.map((b,i)=>{
+     const reasons=[]
+     if(missing.length)reasons.push('场景缺失 '+missing.join('、'))
+     if(!b.requests||100*b.completed/b.requests<complete)reasons.push('请求完成不足')
+     if(!b.planned||100*b.primary/b.planned<min)reasons.push('首轮交付未达标')
+     if(b.p50==null||b.p50>wait*1000)reasons.push('耗时未知或超限')
+     if(budget!=null&&(b.fen==null||b.fen>budget))reasons.push('账单未知或超限')
+     const byScene=pagesByScene.map(({groups:pages})=>{
+      return pages.length?sum(pages.map(group=>{
+       return sum(group.map(q=>q.hits[i]?1:q.invalid[i]?-1:-penalty))/group.length
+      }))/pages.length:null
+     })
+     const avg=vs=>missing.length?null:sum(vs.map((v,j)=>v*weights[j]))/total
+     return {...b,reasons,utility:avg(byScene),weighted:avg(b.rates)}
+    }).sort((x,y)=>Number(!!x.reasons.length)-Number(!!y.reasons.length)||y.utility-x.utility||x.p50-y.p50||(x.tokenPerHit??Infinity)-(y.tokenPerHit??Infinity))
+    const picks=ranking.filter(r=>!r.reasons.length).slice(0,2).map(r=>r.name)
+    const volatile=base.some((_,i)=>base.some((_,j)=>leaveOut.some(r=>r.hits[i]>r.hits[j])&&leaveOut.some(r=>r.hits[i]<r.hits[j])))
+    const sparse=uniq(rows.map(q=>q.page)).length<30||scenes.some(s=>uniq(rows.filter(q=>q.scene===s).map(q=>q.page)).length<2)
+    const changed=ranking.some((r,k)=>ranking.slice(k+1).some(t=>!r.reasons.length&&!t.reasons.length&&r.weighted>t.weighted&&r.macro<=t.macro))
+    const warning=(changed?'当前业务权重改变了等权顺序，请对高权重场景补测。':'')+(missing.length?'缺少共同页：'+E(missing.join('、'))+'。先补齐同题请求。':'')+(volatile?'剔除场景会反转部分模型顺序。请按业务流量核对权重。':'')+(sparse?'独立网页不足，建议每场景至少补到 5 页，固定题另做重复测试。':'')
+    const headline=picks.length?'优先复验 '+picks.map(E).join('、'):'无人达标，请先核查失败原因和硬限制。'
+    answer.innerHTML='<b style="font-size:17px">'+headline+'</b><br>'+ (picks.length?'通过硬限制后按加权收益、速度和用量排序。':'')+'<span class="warn36">'+warning+'</span>'
+    find('#why36 div').innerHTML=tbl(['模型','加权命中','页均收益','P50 秒','Token / 命中','硬限制'],each(ranking,r=>tr([E(r.name),r.weighted==null?'—':round(r.weighted*100)+'%',r.utility==null?'—':r.utility.toFixed(3),r.p50==null?'—':(r.p50/1000).toFixed(2),r.tokenPerHit==null?'—':round(r.tokenPerHit),E(r.reasons.join('、')||'通过')])))
+    find('#why36').open=!picks.length||find('#why36').open
+    draft={schema:'decision-36',source:a.version,sha256:a.sha256,seed:d.pageSeed,mode,wait,min,complete,penalty,budget,weights:Object.fromEntries(scenes.map((s,i)=>[s,weights[i]])),ranking,picks,warning,leaveOut,ledger,rows,taskMs:a.taskMs,pairs:a.pairs}
+    find('#export36').disabled=false
+   }
+   function setMode(id){
+    mode=id
+    for(const k of ['live','batch'])find('#'+k+'36').setAttribute('aria-pressed',String(k===mode))
+    config.innerHTML=form(presets36[id]);update()
+   }
+   if(a.annotation){
+    if(opinion36){
+     find('#status36').value=opinion36.status
+     find('#source36').value=opinion36.source
+    }
+    find('#status36').onchange=find('#source36').oninput=()=>{opinion36={status:find('#status36').value,source:find('#source36').value}}
+   }
+   config.oninput=update
+   for(const k of ['live','batch'])find('#'+k+'36').onclick=()=>setMode(k)
+   setMode(draftConfig?.mode||'live')
+   if(draftConfig){
+    for(const el of config.querySelectorAll('input'))el.value=draftConfig.values[el.name]
+    update()
+   }
+   config.addEventListener('input',()=>{draftConfig={mode,values:Object.fromEntries([...config.querySelectorAll('input')].map(el=>[el.name,el.value]))}})
+   for(const k of ['live','batch'])find('#'+k+'36').addEventListener('click',()=>{draftConfig={mode:k,values:Object.fromEntries([...config.querySelectorAll('input')].map(el=>[el.name,el.value]))}})
+   find('#export36').onclick=()=>{
+    if(!draft)return
+    const opinion=a.annotation?{...a.annotation,status:find('#status36').value,source:find('#source36').value.trim()||'未提供',approval:'未审批'}:null
+    const link=document.createElement('a')
+    link.href=URL.createObjectURL(new Blob([JSON.stringify({...draft,opinion},null,2)],{type:'application/json'}))
+    link.download='decision-36.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+   }
+  }
   function draw(){
    const d=sets[state.index],models=d.models,m=models.map((_,i)=>i),dims={scene:'网页场景',...(d.rows.some(r=>r.target)?{page:'网页'}:{}),kind:'视觉元素',area:'目标大小',id:'题目'}
+   if(!d.rows.length){
+    root.innerHTML='<style>'+css+style34+'</style><div class="exp9"><h2>无共同完成页，无法比较</h2><p>请先检查各页请求状态，再按原清单补测。</p><div id="decision36"></div></div>'
+    if(d.review)decision36(d)
+    return
+   }
    const filter=(q,except)=>Object.keys(dims).every(k=>k===except||!state[k]||q[k]===state[k])
    const rows=d.rows.filter(q=>filter(q)),n=rows.length
    const pick=each(Object.entries(dims),([k,title])=>{
@@ -303,6 +475,7 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
    const header=()=>`<div class="eTitle"><b role="heading" aria-level="1">模型对比实验报告</b><small>${E(d.type)}　·　同题计分　 /　 ${n} 题</small>${host?'<button id="save6">下载交互报告 ↓</button>':'<button id="pdf9">打印 / PDF</button>'}</div>
     <div class="ePick">${sel('index','数据集 · 实验',sets.map((s,i)=>[i,s.title]),state.index)}${pick}<button id="reset9">重置</button></div>
 
+    ${d.review&&n===d.rows.length&&!state.id?'<section id="decision36"></section>':''}
     ${hero34}
     <div class="eStats">${each(m,i=>metric(key(i),rate(rows,i),'逐题命中 · '+stats[i]+' / '+n+' 命中',colors[i]))}
     ${m.length>1?metric('逐题命中率极差',round(100*gap/n)+'<em> 个百分点</em>','最高与最低相差 '+gap+' 题','#ed7765'):''}
@@ -367,7 +540,7 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
     const src=host?.image(q.id)||d.pictures?.[q.page]
     const e=q.evidence
     const summary=each(m,i=>`<span>${key(i)}　${q.hits[i]?'命中':q.invalid[i]?'无效或缺答':'未命中'}${e?.points?.[i]?' · ('+e.points[i].join(', ')+')':''}</span>`)
-    if(!src)return '<div class="eCard"><div class="eTitle"><b>'+E(q.target||q.id)+'</b></div><div class="ePair">'+summary+'</div><small>该报告未内嵌截图。可凭题号 '+E(q.id)+' 回到工作台复核。</small></div>'
+    if(!src)return '<div class="eCard"><div class="eTitle"><b>'+E(q.target||q.id)+'</b></div><div class="ePair">'+summary+'</div><p>原图宽高 '+E(e?.size||'—')+' · 答案框 '+E(e?.box||'—')+'</p><small>该报告未内嵌截图。可凭题号 '+E(q.id)+' 回到工作台复核。</small></div>'
     let overlay=''
     if(e?.box&&e.size){
      const [x,y,x2,y2]=e.box
@@ -389,7 +562,7 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
    const med34=full34?latency34.map(a=>a[Math.ceil(a.length/2)-1]):[]
    const fastest34=med34.indexOf(Math.min(...med34))
    const method34=sampled?'网页等权':'逐题'
-   const title34=m.length===1?E(models[0].name)+' · '+rate(rows,0):edge34===0?'本组'+method34+'得分持平':E(leaders34.map(i=>models[i].name).join('、'))+' 的'+method34+'得分最高'
+   const title34=d.review?.ledger.some(p=>!d.rows.some(r=>r.scene===p.scene))?"缺少共同场景，仅展示已完成数据":m.length===1?E(models[0].name)+' · '+rate(rows,0):edge34===0?'本组'+method34+'得分持平':E(leaders34.map(i=>models[i].name).join('、'))+' 的'+method34+'得分最高'
    const legend34='<div class="legend34">'+each(m,key)+'</div>'
    const hero34=`<div class="hero34"><div><div class="tag34">同题对比　 /　${m.length} 个模型 · ${scenes.length} 个场景 · ${pages34.length} 张网页 · ${n} 个目标</div><h2>${title34}</h2>
    <p>${m.length>1?'最高与最低相差 '+edge34+' 个百分点。'+hitAll34+' 题全部命中，'+split34+' 题有分歧，'+missAll34+' 题全部未中。':stats[0]+' 题命中，'+(n-stats[0])+' 题未中。'}
@@ -418,10 +591,7 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
       }))+'<small>'+E(d.subsetNote)+' 首轮交付率 = 首轮实际命中数 ÷ 原定目标数。请求失败代表没有交付，不归为点错。共 '+a.attempts+' 条模型网页记录，其中 '+a.cached+' 条来自已有记录（含失败）。</small>',12)
     const matrix=panel('场景 × 模型','每格为命中数 / 标注数 · 颜色越深命中率越高',
       table(['场景',...m.map(key)],each(scenes,([name,qs])=>'<tr><td>'+E(name)+'</td>'+each(m,i=>'<td style="background:rgba(37,99,235,'+(.03+.24*count(qs,i)/qs.length)+')"><b>'+count(qs,i)+' / '+qs.length+'</b></td>')+'</tr>')),12)
-    const candidates=m.filter(i=>a.stats[i].primaryDone===a.originalPages&&stats[i]/n>=.8&&med34[i]<=5000)
-    const shortlist=panel('选型演示 · 交互型助手','示例门槛，非行业标准',
-      '<div class="ePair">'+(candidates.length?each(candidates,key):'本轮无符合条件的模型')+'</div><p>先要求首轮请求全部完成，再要求共同样本命中率 ≥ 80%、单页 P50 ≤ 5 秒。通过者进入下一轮复验，不能据此直接上线。</p><small>仅限单步定位。每场景一页，补测存在选择偏差，不能从本次结果推断长期稳定性或任务成功率。</small>',12)
-    return score+shortlist+matrix+original
+    return score+matrix+original
    }
 
    function insights34(){
@@ -520,6 +690,7 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
     root.querySelector(state.id?'[data-key=id]':'.eTiles').scrollIntoView({block:'center'})
    })
    root.querySelector('#reset9').onclick=()=>{state={index:state.index,a:0,b:1};draw()}
+   if(d.review)decision36(d)
    const review=root.querySelector('#review9')
    if(review)review.onclick=()=>host.review(models.map(r=>r.id))
    if(!host){root.querySelector('#pdf9').onclick=()=>window.print();return}
@@ -636,7 +807,7 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
   const current=db.runs.find(r=>r.status==='运行中')||db.runs.find(r=>active(r)),recent=db.runs.find(r=>r.status==='完成'&&r.type!=='外部自报')
   const deck=document.createElement('div')
   deck.className='desk11'
-  deck.innerHTML='<div><small>GUI Intelligence Lab　 /　 工作台</small><h1>网页理解评测</h1>'+hint('同题对照模型表现，回看落点与错例。')+line(action('new11','新建评测 →')+btn('demo11','示例报告')+(state.previous?btn('repeat11','复用上次选题'):''))+'</div><div class="recent11">'+[current,recent].map((r,i)=>r?'<button id="last11'+i+'"><small>'+(i?'最近完成':esc(r.status)+' · '+r.done+' / '+r.n)+'</small><b>'+esc(r.name+' · '+r.dim)+'</b><small>'+esc(r.source)+'　↗</small></button>':'').join('')+'</div>'
+  deck.innerHTML='<div><small>GUI Intelligence Lab　 /　 工作台</small><h1>网页理解评测</h1>'+hint('同题对照模型表现，回看落点与错例。')+line(action('new11','新建评测 →')+btn('demo11','示例报告')+'<a href="/review36" target="_blank" rel="noopener">五模型选型复验 ↗</a>'+(state.previous?btn('repeat11','复用上次选题'):''))+'</div><div class="recent11">'+[current,recent].map((r,i)=>r?'<button id="last11'+i+'"><small>'+(i?'最近完成':esc(r.status)+' · '+r.done+' / '+r.n)+'</small><b>'+esc(r.name+' · '+r.dim)+'</b><small>'+esc(r.source)+'　↗</small></button>':'').join('')+'</div>'
   if(!live){
    deck.innerHTML='<div><small>GUI Intelligence Lab　 /　 在线体验</small><h1>模型能点对网页上的目标吗？</h1>'+hint('用同一批网页对比模型，再从分歧题回看误判。这里展示真实实验快照，在线操作不会启动推理。')+line(action('demo11','查看 40 题同题对比 →')+btn('sites26','浏览公开题库'))+'</div><div class="recent11"><button id="case26"><small>受控实验 · 对象消歧</small><b>同名按钮，点对了哪一行？ ↗</b></button><button id="risk26"><small>选型助手</small><b>设置业务风险门槛 ↗</b></button></div>'
   }

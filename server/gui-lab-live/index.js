@@ -17,6 +17,7 @@ async function infer(i,task,url){
  const r=await fetch('https://api.openai-proxy.org/v1/chat/completions',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+process.env.CLOSEAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model,messages:[{role:'user',content}],max_tokens:i===2?2048:512,...extra}),signal:AbortSignal.timeout(68000)})
  if(!r.ok)throw Error('upstream-'+r.status)
  const data=await r.json(),choice=data.choices?.[0]
+ if(choice?.message?.refusal||choice?.finish_reason==='content_filter')throw Error('refusal')
  if(!choice||choice.finish_reason!=='stop'||typeof choice.message?.content!=='string')throw Error('incomplete')
  return {...parse(choice.message.content,task.ids,task.page.targets),ms:Date.now()-t,at:new Date().toISOString(),tokens:Number(data.usage?.total_tokens)||null}
 }
@@ -47,7 +48,12 @@ exports.main=async event=>{
   if(claim.state!=='new')return reply({...claim,cached:true})
   let result
   try{result=await infer(i,task,url)}
-  catch{return reply(await meter('failed',job))}
+  catch(e){
+   const code=e.name==='TimeoutError'?'timeout':e.name==='TypeError'?'network':
+     ['refusal','empty_response','duplicate_id','parse_failure','incomplete'].includes(e.message)?e.message:
+     /^upstream-/.test(e.message)?'upstream':'parse_failure'
+   return reply({...await meter('failed',job,{code,at:new Date().toISOString()}),cached:false})
+  }
   return reply({...await meter('done',job,result),cached:false})
  }catch(e){return reply({error:stage,code:/^meter-\d+$/.test(e.message)?e.message:undefined},503)}
 }

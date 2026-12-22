@@ -6,6 +6,18 @@ from pro_bank import banks
 import public_web
 
 def export(site):
+ import os
+ if os.getenv('LAB_ARCHIVE_WEB'):
+  from plan36 import catalog
+  src=Path(os.environ['LAB_ARCHIVE_WEB'])
+  data=list(catalog())
+  (site/'web').mkdir(exist_ok=True)
+  for r in json.loads(Path('server/gui-lab-live/pages.json').read_bytes()):
+   raw=(src/'web'/r['file']).read_bytes()
+   if sha256(raw).hexdigest()!=r['digest']:raise ValueError('unexpected WebP digest')
+   (site/'web'/r['file']).write_bytes(raw)
+  for name in ('NOTICE.txt','Apache-2.0.txt'):shutil.copyfile(src/name,site/name)
+  return data
  pages=banks(Path('.v3/empty-release-directory'))
  public_web.attach(pages)
  out={}

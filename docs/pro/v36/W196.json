@@ -1,0 +1,10 @@
+{
+  "id":"W196",
+  "labelVersion":"ScreenSpot-v2@5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+  "status":"待确认",
+  "source":"仅有 W196 截图与公开答案框，两处入口的权限、对象和提交结果均未验证",
+  "approval":"未审批",
+  "allowed":["待确认","等价","不等价"],
+  "approvedAlternatives":[],
+  "policy":"仅记录复核意见。正式变更须另建版本，留存实站功能证据与批准依据，全模型统一重算。"
+}

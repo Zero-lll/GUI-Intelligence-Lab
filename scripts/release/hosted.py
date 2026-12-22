@@ -10,12 +10,12 @@ def build():
  end=' function present(node,groups,drill=false,extra=[])'
  renderer=Path('bank/pro.js').read_text('utf8')
  from report_sample import build_sample
- build_sample(site,renderer[renderer.index(start):renderer.index(end)])
  src=src[:src.index(start)]+renderer[renderer.index(start):renderer.index(end)]+src[src.index(end):]
  entry=" if(page==='datasets')datasets()"
  assert src.count(entry)==1
  from hosted_bank import export
  data=json.dumps(export(site),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+ build_sample(site,renderer[renderer.index(start):renderer.index(end)])
  src=src.replace(entry,Path('bank/online.js').read_text('utf-8-sig').replace('/*PUBLIC_BANK*/[]',data)+'\n'+entry)
  src=src.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'").replace("connect-src 'none'", "connect-src 'self' https://puny-constrictor-d4e04ky41bdc5c3-1564168487.ap-shanghai.app.tcloudbase.com/gui-lab-live; worker-src 'self'").replace("img-src data:", "img-src 'self' data: blob:")
  src=src.replace("link('compare','能力矩阵')","link('compare/examples','能力矩阵')")

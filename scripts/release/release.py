@@ -63,6 +63,7 @@ def local():
  for p in read('output/pro/suite.json')['pages']:
   f='output/pro/pages/'+p['id']+'.png';assert digest(Path(f))==p['sha'];names.append(f)
  names+=['docs/pro/'+k for k in 'protocol.md weights.json guide.md findings.md qa.md perf.json graphs6.png phone6.png home.png setup.png report.png proof.png mobile.png compare.png'.split()]
+ names+=['report_sample.py','measure.py','review.py','docs/pro/requests35.json','docs/pro/five-models.json','docs/pro/v36/W196.json','server/gui-lab-live/pages.json']
  result={}
  for name in names:
   p=Path(name)

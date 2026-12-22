@@ -127,6 +127,16 @@ async def guard(request:Request,call_next):
  host=request.headers.get('host','')
  if not re.fullmatch(r'(127\.0\.0\.1|localhost):\d+',host) or request.headers.get('origin','http://'+host)!='http://'+host or (request.method=='POST' and request.headers.get('content-type')!='application/json'):return JSONResponse({},403)
  return await call_next(request)
+@app.get('/review36')
+def five_report():
+ from report_sample import build_sample
+ from tempfile import TemporaryDirectory
+ from fastapi.responses import HTMLResponse
+ src=Path('bank/pro.js').read_text('utf8')
+ with TemporaryDirectory() as tmp:
+  build_sample(Path(tmp),src[src.index(' function experiment(root,sets,state,host)'):src.index(' function present(node,groups,drill=false,extra=[])')],allow_missing=True)
+  return HTMLResponse((Path(tmp)/'comparison.html').read_bytes())
+
 @app.get('/')
 def index():return FileResponse('index.html')
 @app.get('/api')
