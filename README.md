@@ -4,13 +4,15 @@
 
 <div align="center">
 
-### [进入在线工作台 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=36)　｜　[打开真实实验报告 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=36)　｜　[浏览公开题库 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=36#6/datasets)　｜　[产品迭代历程](#06-产品迭代历程)
+### [进入在线工作台 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=36)　｜　[五模型选型报告 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=36)　｜　[浏览公开题库 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=36#6/datasets)　｜　[产品迭代历程](#06-产品迭代历程)
 
 </div>
 
 **网页助手上线前，产品经理和算法工程师该先复验哪两款模型？** 在实时助手示例里，DeepSeek V4.1 Flash 与 Kimi K2.5 都完成首轮 7/7 页，共同集各命中 14/16。DeepSeek 首轮正确交付多两题，Kimi 在论坛页找到了其他模型漏掉的入口。移除一个场景就可能改变领先者，两者都值得扩样。
 
 **30 秒体验 V36**　打开选型报告，切换「离线批处理」，把论坛权重调到 20，观察候选顺序并导出选型单。查看报告不消耗模型额度。
+
+**动手试一轮**　进入工作台，保留默认双模型，选「人工浏览」和「快速 · 每场景 5 张」。先看预计新请求数和预留金额。若显示 0 次，结果来自历史实测缓存。全站共享额度不足时可改用浏览器本地推理。
 
 [![V36 五模型选型首屏，交付、共同集、业务门槛与优先复验建议](docs/pro/v36/desktop.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=36)
 

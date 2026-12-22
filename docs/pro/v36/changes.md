@@ -96,6 +96,13 @@ accept36 运行 report_check、cloud_check 正常及单故障分支，再回放�
 
 日志中旧测试的 `PASS False` 表示 `live=False`，即模拟模式的断言通过。页面显示的模拟金额和速度不作为模型证据。真实推理、实际扣费、真人试用、第三方入口功能等价均未验证。本轮没有观察到归档模型能力变化。
 
+## V36 公网验收
+
+[Pages 发布记录](https://github.com/Zero-lll/GUI-Intelligence-Lab-Demo/actions/runs/50940822324) · [源码首次验收](https://github.com/Zero-lll/GUI-Intelligence-Lab/actions/runs/50940861718) · [保留的 V35 报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison-v35.html)
+
+- Pages 版本 `545b295`，云函数沿用原配置，仅更新代码。浏览器通过真实状态接口核对预估，没有发起新推理。默认双模型人工浏览在验收时快速模式 5 页 22 个目标，预计全部复用。标准模式 15 页 59 个目标，预留 0.40 元超过当时剩余 0.29 元，提交被拦截。额度和缓存会变化。
+- 公网报告验证导出、权重变化、无候选、复核标记和 390 px 布局。首次在断网状态刷新公网 URL 失败，脚本现仅在公网刷新前恢复网络，本地文件仍断网刷新。两种路径均复测通过。公网地址不保证离线重载。
+
 ## 同步与回退
 
 源码仓库与 [Pages 仓库](https://github.com/Zero-lll/GUI-Intelligence-Lab-Demo)分离。发布前先对比 .workbench/dist/hosted 的 index.html、comparison.html、web 摘要与许可，保留演示仓库的 .nojekyll、pair.html、video.html 和 media。云函数单独审核、测试和发布，不带入服务端凭据。在线入口为[工作台](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=36)和[选型报告](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=36)。

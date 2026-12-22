@@ -45,6 +45,10 @@ def check(p,url,out):
     p.select_option('#status36',label='等价')
     assert export()['opinion']['approval']=='未审批'
     assert export()['rows']==first['rows']
+    # A hosted document needs the network for a fresh navigation.
+    # The file build must still reload entirely offline.
+    if url.startswith(('http://','https://')):
+        p.context.set_offline(False)
     p.reload()
     p.wait_for_selector('#decision36')
     p.set_viewport_size({'width':390,'height':844})
