@@ -30,6 +30,12 @@ function parse(content,ids,questions={},adapter={}){
   if(start>=0&&end>start)try{data=JSON.parse(clean.slice(start,end+1))}catch{}
  }
  if(typeof data==='string')try{data=JSON.parse(data)}catch{}
+ if(adapter.ordered){
+  if((clean.match(/"points"\s*:/g)||[]).length>1)throw Error('duplicate_id')
+  const list=Array.isArray(data)?data:data?.points
+  if(!Array.isArray(list)||list.length!==ids.length||!list.every(v=>v===null||Array.isArray(v)))throw Error('parse_failure')
+  data=Object.fromEntries(list.map((v,i)=>['T'+(i+1),v]))
+ }
  const wrapped=data?.points??data?.results??data?.predictions??data?.answer
  if(wrapped&&typeof wrapped==='object')data=wrapped
  const tag=x=>typeof x==='string'?x.trim().replace(/^t([1-5])$/i,'T$1'):x

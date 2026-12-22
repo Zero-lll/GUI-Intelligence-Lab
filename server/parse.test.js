@@ -25,3 +25,10 @@ assert.deepEqual(parse(JSON.stringify('{"answer":{"T1":[9,8]}}'),ids).points[ids
 assert.throws(()=>parse('{"t1":[1,2],"T1":[3,4]}',ids),/duplicate_id/)
 assert.throws(()=>parse('[{"T1":[3,4]}',ids),/parse_failure/)
 assert.throws(()=>parse('[{"point":[3,4]}]',ids),/parse_failure/)
+
+const ordered=s=>parse(s,ids,{}, {ordered:true})
+assert.deepEqual(ordered('{"points":[[22,33],null,[0,0]]}').points,{[ids[0]]:[22,33],[ids[1]]:null,[ids[2]]:[0,0]})
+assert.throws(()=>ordered('{"points":[[1,2]]}'),/parse_failure/)
+assert.throws(()=>ordered('{"points":[],"points":[]}'),/duplicate_id/)
+assert.throws(()=>ordered('[{"id":"T2"},null,null]'),/parse_failure/)
+assert.equal(ordered('[[1000,1],[2,3],[4,5]]').status[ids[0]],'out_of_image')
