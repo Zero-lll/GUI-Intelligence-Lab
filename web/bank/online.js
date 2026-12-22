@@ -443,7 +443,7 @@ function board27(){
   el.innerHTML='<div class="head24"><h1>工作台</h1>'+line(link('','新建评测')+link('compare/examples','历史报告'))+'</div>'+
   pane('<h2>评测队列</h2>'+(j?'<p>'+(j.stop?'正在停止':esc(j.current+' · '+j.status))+' · '+j.done+' / '+j.total+' 页次</p><progress style="width:100%" max="'+j.total+'" value="'+j.done+'"></progress>'+hint(j.methods.map(k=>methods27[k]).join(' · '))+(j.preview?hint(esc(j.preview)):'')+btn('stop27','停止评测'):hint(esc(lab27.error)||'当前没有运行中的任务。'))+hint('浏览器测试记录保留在本标签页，刷新后清空。可下载报告留存。'))+'<div id="online27"></div>'
   on('stop27',()=>{j.stop=true;j.cancel?.();repaint()})
-  if(!j&&lab27.history.length&&!(lab27.error&&lab27.selected<0))experiment($('online27'),lab27.history,{index:lab27.selected||0,a:0,b:1},{download,publicImages:uri=>fetch(uri,{signal:AbortSignal.timeout(5000)}),image:id=>images28.get(id)})
+  if(!j&&lab27.history.length&&!(lab27.error&&lab27.selected<0))experiment($('online27'),lab27.history,{index:lab27.selected||0,a:0,b:1},{download,publicImages:(uri,attempt)=>fetch(uri,{cache:attempt?'reload':'default',signal:AbortSignal.timeout(attempt?15000:8000)}),image:id=>images28.get(id)})
   else if(!j)$('online27').innerHTML=line(action('start27','开始在线测试 →')+btn('sample27','查看 40 题公开复验'))
   on('start27',()=>route(''));on('sample27',()=>route('compare/examples'))
  }

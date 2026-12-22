@@ -700,15 +700,30 @@ window.mountPro=async function({el,page,live,esc,fmt,sec,unique,btn,table,link,d
     if(host.publicImages&&multi){
      button.disabled=true;button.textContent='正在整理截图…'
      const pictures={}
-     for(const q of [...new Map(d.rows.map(q=>[q.page,q])).values()].slice(0,20)){
-      try{
-       const uri=host.image(q.id)
+     const uniquePages=[...new Map(d.rows.map(q=>[q.page,q])).values()]
+     const selected=uniquePages.slice(0,20)
+     let cursor=0
+     async function collect(){
+      while(cursor<selected.length){
+       const q=selected[cursor++],uri=host.image(q.id)
        if(!/^web\/[a-f0-9]{64}\.webp$/.test(uri))continue
-       const response=await host.publicImages(uri)
-       if(!response.ok)continue
-       const blob=await response.blob()
-       pictures[q.page]=await new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsDataURL(blob)})
-      }catch{}
+       for(let attempt=0;attempt<3;attempt++){
+        try{
+         const response=await host.publicImages(uri,attempt)
+         if(!response.ok)continue
+         const blob=await response.blob()
+         const bitmap=await createImageBitmap(blob)
+         bitmap.close()
+         pictures[q.page]=await new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsDataURL(blob)})
+         break
+        }catch{ /* Retry only public image reads. */ }
+       }
+      }
+     }
+     await Promise.all(Array.from({length:4},collect))
+     const n=Object.keys(pictures).length
+     if(n<uniquePages.length&&!confirm('共 '+uniquePages.length+' 张网页，离线报告将附带 '+n+' 张截图（最多 20 张）。成绩完整。继续下载？取消后可重试。')){
+      button.disabled=false;button.textContent='重新下载报告 ↓';return
      }
      exported[0]={...d,pictures}
      button.disabled=false;button.textContent='下载交互报告 ↓'

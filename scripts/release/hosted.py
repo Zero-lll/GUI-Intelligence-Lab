@@ -1,7 +1,23 @@
 """Build the Pages edition from the standalone release plus local WebAssembly assets."""
 from pathlib import Path
 from hashlib import sha256
-import json,shutil
+import json,shutil,base64
+def split_pictures(src,site):
+ # Only Pages can resolve separate files. Keep standalone releases self-contained.
+ head,marker,tail=src.partition('window.PICTURES=')
+ if not marker:raise ValueError('missing picture registry')
+ pictures,end=json.JSONDecoder().raw_decode(tail)
+ folder=site/'history'
+ folder.mkdir(exist_ok=True)
+ for key,uri in pictures.items():
+  prefix,encoded=uri.split(',',1)
+  if prefix!='data:image/png;base64':raise ValueError('unexpected archive format')
+  raw=base64.b64decode(encoded,validate=True)
+  path=folder/(sha256(raw).hexdigest()+'.png')
+  path.write_bytes(raw)
+  pictures[key]=path.relative_to(site).as_posix()
+ return head+marker+json.dumps(pictures,separators=(',',':'))+tail[end:]
+
 def build():
  site=Path('dist/hosted')
  site.mkdir(parents=True,exist_ok=True)
@@ -26,6 +42,7 @@ def build():
   assert srcfile.name==n and sha256(srcfile.read_bytes()).hexdigest()==h
   shutil.copyfile(srcfile,site/'vlm'/n)
  shutil.copyfile('bank/vision.js',site/'vlm/vision.js')
+ src=split_pictures(src,site)
  (site/'index.html').write_text(src,'utf8',newline='\n')
  shutil.copyfile('browser-ocr/manifest.json',site/'manifest.json')
  for n,expected in json.loads(Path('browser-ocr/manifest.json').read_text('utf8')).items():
