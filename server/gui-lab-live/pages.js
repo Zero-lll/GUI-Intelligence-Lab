@@ -16,6 +16,13 @@ function parse(content,ids,questions={},adapter={}){
  if(typeof content!=='string'||!content.trim())throw Error('empty_response')
  if(/^(I (cannot|can't)|sorry|拒绝|无法回答)/i.test(content.trim()))throw Error('refusal')
  const status={}
+ const vector=value=>{
+  if(typeof value==='string'&&/^\s*\[.*\]\s*$/.test(value)){
+   try{value=JSON.parse(value)}catch{}
+  }
+  if(!Array.isArray(value)||!value.every(n=>typeof n==='string'))return value
+  return value.map(n=>typeof n==='string'&&/^\d+(?:\.\d+)?$/.test(n)?Number(n):n)
+ }
  const {unit='auto',width,height}=adapter
  if(!['auto','pixel','fraction','grid'].includes(unit))throw Error('unit')
  if(unit==='pixel'&&![width,height].every(n=>Number.isInteger(n)&&n>0))throw Error('size')
@@ -71,11 +78,9 @@ function parse(content,ids,questions={},adapter={}){
   if(!Array.isArray(data)&&xy===undefined&&uniqueLabel(id))xy=data?.[questions[id]]
   const present=xy!==undefined||Object.hasOwn(data||{},key)||Object.hasOwn(data||{},id)
   if(present)recognized++
-  if(typeof xy==='string'&&/^\s*\[\s*\d+(?:\s*,\s*\d+){1,3}\s*\]\s*$/.test(xy)){
-   try{xy=JSON.parse(xy)}catch{}
-  }
+  xy=vector(xy)
   status[id]=!present?'missing_target':xy?.refusal?'refusal':'invalid_coordinate'
-  const box=xy?.bbox_2d??xy?.bbox??(Array.isArray(xy)&&xy.length===4?xy:null)
+  const box=vector(xy?.bbox_2d??xy?.bbox??(Array.isArray(xy)&&xy.length===4?xy:null))
   const bounds=(fraction)=>unit==='pixel'?[width,height]:fraction?[1,1]:[1000,1000]
   if(box){
    points[id]=null
@@ -91,6 +96,7 @@ function parse(content,ids,questions={},adapter={}){
   }
   xy=xy?.point_2d??xy?.point??xy?.coordinates??xy
   if(xy&&Object.hasOwn(xy,'x')&&Object.hasOwn(xy,'y'))xy=[xy.x,xy.y]
+  xy=vector(xy)
   points[id]=null
   if(!Array.isArray(xy)||xy.length!==2)continue
   if(!xy.every(Number.isFinite))continue

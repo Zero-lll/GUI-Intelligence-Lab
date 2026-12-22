@@ -30,14 +30,19 @@ async function infer(i,task,url){
  const text=Array.isArray(raw)&&raw.every(x=>x?.type==='text'&&typeof x.text==='string')?raw.map(x=>x.text).join(''):raw
  if(typeof text!=='string')throw Error('incomplete')
  const usage={format:ordered?'labeled-box-v1':'keyed',ms:Date.now()-t,at:new Date().toISOString(),tokens:Number(data.usage?.total_tokens)||null}
- try{
-  return {...parse(text,task.ids,task.page.targets,{ordered}),...usage}
- }catch(e){
+ const describe=()=>{
   // Only retain structure, allowed protocol fields and coordinates, never arbitrary output.
   const allow=new Set(['label','task','task_id','id','bbox_2d','bbox','point','point_2d','points','results','x','y','coordinates','T1','T2','T3','T4','T5','null'])
   const shape=text.slice(0,2048).replace(/[a-zA-Z_][a-zA-Z_0-9]*/g,k=>allow.has(k)?k:'_')
    .replace(/[^a-zA-Z_0-9{}[\],:."\s-]/g,'_').replace(/\d{5,}/g,'_')
-  e.diagnostic={...usage,shape}
+  return shape
+ }
+ try{
+  const parsed=parse(text,task.ids,task.page.targets,{ordered})
+  if(Object.values(parsed.status).some(x=>x!=='valid'))usage.shape=describe()
+  return {...parsed,...usage}
+ }catch(e){
+  e.diagnostic={...usage,shape:describe()}
   throw e
  }
 }

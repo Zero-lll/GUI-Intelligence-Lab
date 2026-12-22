@@ -32,3 +32,7 @@ assert.throws(()=>ordered('{"points":[[1,2]]}'),/parse_failure/)
 assert.throws(()=>ordered('{"points":[],"points":[]}'),/duplicate_id/)
 assert.throws(()=>ordered('[{"id":"T2"},null,null]'),/parse_failure/)
 assert.equal(ordered('[[1000,1],[2,3],[4,5]]').status[ids[0]],'out_of_image')
+
+assert.deepEqual(parse('{"T1":{"bbox_2d":"[10,20,30,40]"}}',ids).points[ids[0]],[20,30])
+assert.deepEqual(parse('{"T1":{"point_2d":["5","7"]}}',ids).points[ids[0]],[5,7])
+assert.equal(parse('{"T1":["",true]}',ids).points[ids[0]],null)
