@@ -9,6 +9,14 @@ returns jsonb language plpgsql security definer set search_path=pg_catalog as $$
 declare rec public.gui_lab_multi; used int; cost int;
 begin
  if proof is null or encode(sha256(convert_to(proof,'UTF8')),'hex')<>'REPLACE_HASH' then raise exception 'denied'; end if;
+ if op='batch' then
+  if jsonb_typeof(result) is distinct from 'array' or jsonb_array_length(result) not between 1 and 64 then
+   raise exception 'invalid batch';
+  end if;
+  return jsonb_build_object('items',(select coalesce(jsonb_object_agg(slot,payload-'shape'-'reason'),'{}'::jsonb)
+   from public.gui_lab_multi where state='done' and slot in (select jsonb_array_elements_text(result))
+   and slot ~ '^v3-[0-4]-[WC0-9-]{4,8}([+][WC0-9-]{4,8}){0,4}$'));
+ end if;
  perform pg_advisory_xact_lock(786531205);
  select coalesce(sum(reserved),0) into used from (select reserved from public.gui_lab_meter union all select reserved from public.gui_lab_pages union all select reserved from public.gui_lab_multi) charges;
  if op='status' then return jsonb_build_object('remaining',2000-used,'states',(select coalesce(jsonb_object_agg(slot,state),'{}'::jsonb) from public.gui_lab_multi where slot like 'v3-%'),'costs',array[3,1,25,8,25]);end if;

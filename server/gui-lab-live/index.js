@@ -50,7 +50,25 @@ exports.main=async event=>{
  let stage='meter'
  try{
   if(!event||!Object.keys(event).length)return reply({ok:true})
-  if(event.check===true)return reply({...await meter('status'),enabled:!!process.env.CLOSEAI_API_KEY})
+  if(event.check===true)return reply({...await meter('status'),batchSize:64,enabled:!!process.env.CLOSEAI_API_KEY})
+  if(Object.hasOwn(event,'batch')){
+   const keys=event.batch
+   if(Object.keys(event).length!==1||!Array.isArray(keys)||!keys.length||keys.length>64||
+      new Set(keys).size!==keys.length||!keys.every(key=>{
+       if(typeof key!=='string'||!/^v3-[0-4]-[WC0-9-]{4,8}([+][WC0-9-]{4,8}){0,4}$/.test(key))return false
+       const task=resolve(key.slice(5).split('+'))
+       return task&&task.ids.join('+')===key.slice(5)
+      }))return reply({error:'invalid'},400)
+   const {items}=await meter('batch','',keys)
+   const batch={}
+   for(const key of keys){
+    const value=items?.[key]
+    if(!value?.points)continue
+    const {points,status,ms,tokens,at,boxes,fractions,format}=value
+    batch[key]={points,status,ms,tokens,at,boxes,fractions,format}
+   }
+   return reply({batch})
+  }
   const input=event
   const i=models.indexOf(input.model)
   if(i<0)return reply({error:'invalid'},400)

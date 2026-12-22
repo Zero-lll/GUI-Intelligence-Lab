@@ -1,10 +1,10 @@
 # GUI Intelligence Lab
 
-[![GUI Intelligence Lab · 5 款云端模型 · 7 个场景 · 585 张真实网页 · 1,763 个标注目标](docs/pro/overview.svg)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=36)
+[![GUI Intelligence Lab · 5 款云端模型 · 7 个场景 · 585 张真实网页 · 1,763 个标注目标](docs/pro/overview.svg)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?rev=19880cc)
 
 <div align="center">
 
-### [进入在线工作台 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=36)　｜　[五模型选型报告 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=36)　｜　[浏览公开题库 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=36#6/datasets)　｜　[产品迭代历程](#06-产品迭代历程)
+### [进入在线工作台 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?rev=19880cc)　｜　[五模型选型报告 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/comparison.html?v=36)　｜　[浏览公开题库 ↗](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?rev=19880cc#6/datasets)　｜　[产品迭代历程](#06-产品迭代历程)
 
 </div>
 
@@ -34,7 +34,7 @@
 | **Kimi K2.5** | `kimi-k2.5` |
 | **GLM 5.3 Flash** | `glm-5.3-flash` |
 
-[![在线工作台实拍，完整展示五款模型和可多选的模型列表](docs/pro/select-models.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=36)
+[![在线工作台实拍，完整展示五款模型和可多选的模型列表](docs/pro/select-models.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?rev=19880cc)
 
 归档实验选择 **全部五款模型**，沿用同一套英文目标指令、网页截图、坐标格式和评分规则。每页目标合并请求，每个模型各答一次。
 
@@ -42,7 +42,7 @@
 
 在「全部场景」选择 **试用 · 每场景 1 张** 和 **控件定位**，抽样编号 **32**。首轮 7 张网页共 16 个目标，其中日历一页有 5 题，社区论坛一页只有 1 题。仅看总命中率会让日历场景的影响放大五倍。
 
-[![五模型与全部七场景，首轮配置、选图、元素量与请求记录](docs/pro/select-scenes.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?v=36)
+[![五模型与全部七场景，首轮配置、选图、元素量与请求记录](docs/pro/select-scenes.png)](https://zero-lll.github.io/GUI-Intelligence-Lab-Demo/?rev=19880cc)
 
 **为什么保留两套分母？** 首轮有两次请求失败。固定首轮全部 16 个目标衡量实际交付，未返回也算未交付。为了比较定位能力，再按同一顺序补测 3 页，每个场景取首张五款模型均完成请求的网页。日历取第 3 页，电商取第 2 页，其余取首张。共同集也是 7 页 16 题，**题目发生了变化**。报告保留全部失败，未按分数选页。
 
