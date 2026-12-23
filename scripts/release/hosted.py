@@ -43,6 +43,10 @@ def build():
   shutil.copyfile(srcfile,site/'vlm'/n)
  shutil.copyfile('bank/vision.js',site/'vlm/vision.js')
  src=split_pictures(src,site)
+ # Warm only the public gateway origin. No evaluation, budget or user data.
+ origin=src.split("remote31='",1)[1].split('/gui-lab-live',1)[0]
+ assert origin.startswith('https://') and origin.endswith('.tcloudbase.com') and len(origin)<150
+ src=src.replace('<title>',f'<link rel="dns-prefetch" href="{origin}"><link rel="preconnect" href="{origin}" crossorigin><title>',1)
  (site/'index.html').write_text(src,'utf8',newline='\n')
  shutil.copyfile('browser-ocr/manifest.json',site/'manifest.json')
  for n,expected in json.loads(Path('browser-ocr/manifest.json').read_text('utf8')).items():
